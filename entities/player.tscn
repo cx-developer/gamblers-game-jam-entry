@@ -253,7 +253,7 @@ mesh = SubResource("CylinderMesh_1c2mv")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1381914966]
 physics_interpolation_mode = 2
-transform = Transform3D(-0.70710677, 0.40824828, -0.57735026, 0, 0.8164966, 0.57735026, 0.70710677, 0.40824828, -0.57735026, -8.577351, 8.577351, -8.577351)
+transform = Transform3D(-0.7071044, 0.4055778, -0.57922584, 0, 0.819148, 0.5735743, 0.7071044, 0.4055778, -0.57922584, -13.792279, 13.735764, -13.792278)
 top_level = true
 projection = 1
 size = 22.0
@@ -265,13 +265,18 @@ script = ExtResource("2_qly61")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=754350050 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(-0.7071067, 0.40824828, -0.5773503, 0, 0.8164966, 0.5773503, 0.7071067, 0.40824828, -0.5773503, -8.577351, 8.577351, -8.577351)
+transform = Transform3D(-0.7071044, 0.4055778, -0.57922584, 0, 0.819148, 0.5735743, 0.7071044, 0.4055778, -0.57922584, -13.792279, 13.735764, -13.792278)
 script = ExtResource("3_qsoyl")
 follow_mode = 6
 follow_target = NodePath("..")
 tween_resource = SubResource("Resource_qly61")
 camera_3d_resource = SubResource("Resource_qsoyl")
 follow_offset = Vector3(-8, 8, -8)
-vertical_rotation_offset = 0.6154797086703874
+follow_distance = 10.0
+vertical_rotation_offset = 0.6108652381980153
 horizontal_rotation_offset = 2.356194490192345
+spring_length = 10.0
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"

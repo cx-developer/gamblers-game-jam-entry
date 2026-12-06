@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://c0bg3jwtldmhr" path="res://test_grid.tscn" id="1_1c2mv"]
 [ext_resource type="PackedScene" uid="uid://b4pmj8nclkb61" path="res://entities/player.tscn" id="2_f7g2b"]
-[ext_resource type="Texture2D" uid="uid://cfx0hajkh4xol" path="res://Sprite-0002.png" id="3_hud"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_f7g2b"]
 
@@ -39,17 +38,3 @@ environment = SubResource("Environment_hunv0")
 
 [node name="VehicleBody3D" parent="." unique_id=1592271742 instance=ExtResource("2_f7g2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8945808, 0)
-
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1852571110]
-
-[node name="Overlay" type="TextureRect" parent="HUD" unique_id=395754137]
-texture_filter = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("3_hud")
-expand_mode = 1
-stretch_mode = 5

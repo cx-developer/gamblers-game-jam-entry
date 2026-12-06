@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://tfpcuhypvtep"]
+
+[ext_resource type="PackedScene" uid="uid://dvdaoo1xhpxdd" path="res://test_level.tscn" id="1_t2nh1"]
+[ext_resource type="Texture2D" uid="uid://cfx0hajkh4xol" path="res://Sprite-0002.png" id="2_rbxnt"]
+
+[node name="SubViewportContainer" type="SubViewportContainer" unique_id=1122763293]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 7.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 3
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1602860802]
+handle_input_locally = false
+size = Vector2i(384, 216)
+render_target_update_mode = 4
+
+[node name="TestLevel" parent="SubViewport" unique_id=961388499 instance=ExtResource("1_t2nh1")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1574261918]
+
+[node name="Overlay" type="TextureRect" parent="HUD" unique_id=1630648733]
+z_index = 1
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_rbxnt")
+expand_mode = 1
+stretch_mode = 5

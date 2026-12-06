@@ -222,6 +222,8 @@ shape = SubResource("BoxShape3D_gxoi5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0006526, 0.5111592, 1.6121777)
 use_as_steering = true
 suspension_stiffness = 30.0
+damping_compression = 4.0
+damping_relaxation = 4.0
 
 [node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D" unique_id=1350292958]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
@@ -231,6 +233,8 @@ mesh = SubResource("CylinderMesh_1c2mv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0876403, 0.5111592, 1.6121777)
 use_as_steering = true
 suspension_stiffness = 30.0
+damping_compression = 4.0
+damping_relaxation = 4.0
 
 [node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D2" unique_id=424672659]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
@@ -240,6 +244,8 @@ mesh = SubResource("CylinderMesh_1c2mv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0876403, 0.5111592, -1.5770301)
 use_as_traction = true
 suspension_stiffness = 30.0
+damping_compression = 4.0
+damping_relaxation = 4.0
 
 [node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D3" unique_id=973188712]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
@@ -249,6 +255,8 @@ mesh = SubResource("CylinderMesh_1c2mv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1045884, 0.5111592, -1.611684)
 use_as_traction = true
 suspension_stiffness = 30.0
+damping_compression = 4.0
+damping_relaxation = 4.0
 
 [node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D4" unique_id=711710447]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0bg3jwtldmhr"]
 
-[ext_resource type="Texture2D" uid="uid://t04jtjktigw" path="res://icon.svg" id="1_chfgd"]
+[ext_resource type="Texture2D" uid="uid://b4m116xk7s8jn" path="res://images.jpg" id="1_chfgd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73fth"]
 albedo_texture = ExtResource("1_chfgd")

@@ -203,6 +203,8 @@ script = ExtResource("4_6nm46")
 
 [sub_resource type="Resource" id="Resource_qsoyl"]
 script = ExtResource("5_i623q")
+projection = 1
+size = 22.0
 
 [node name="Player" type="VehicleBody3D" unique_id=1592271742]
 mass = 60.0
@@ -251,8 +253,10 @@ mesh = SubResource("CylinderMesh_1c2mv")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1381914966]
 physics_interpolation_mode = 2
-transform = Transform3D(-1, -7.117219e-08, 5.076663e-08, 0, 0.58070254, 0.8141149, -8.742278e-08, 0.8141149, -0.58070254, 5.0766666e-08, 14.819116, -3.975703)
+transform = Transform3D(-0.70710677, 0.40824828, -0.57735026, 0, 0.8164966, 0.57735026, 0.70710677, 0.40824828, -0.57735026, -8.577351, 8.577351, -8.577351)
 top_level = true
+projection = 1
+size = 22.0
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1898935853]
 process_priority = 300
@@ -261,16 +265,13 @@ script = ExtResource("2_qly61")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=754350050 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(-1, -7.117219e-08, 5.076663e-08, 0, 0.58070254, 0.8141149, -8.742278e-08, 0.8141149, -0.58070254, 5.0766666e-08, 14.819116, -3.975703)
+transform = Transform3D(-0.7071067, 0.40824828, -0.5773503, 0, 0.8164966, 0.5773503, 0.7071067, 0.40824828, -0.5773503, -8.577351, 8.577351, -8.577351)
 script = ExtResource("3_qsoyl")
 follow_mode = 6
 follow_target = NodePath("..")
 tween_resource = SubResource("Resource_qly61")
 camera_3d_resource = SubResource("Resource_qsoyl")
-follow_offset = Vector3(0, 14.005, -3.395)
-vertical_rotation_offset = 0.9512044423369096
-horizontal_rotation_offset = 3.141592653589793
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()
+follow_offset = Vector3(-8, 8, -8)
+vertical_rotation_offset = 0.6154797086703874
+horizontal_rotation_offset = 2.356194490192345
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"

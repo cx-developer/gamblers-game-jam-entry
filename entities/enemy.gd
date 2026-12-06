@@ -18,8 +18,7 @@ func _ready() -> void:
 func _physics_process(dt: float) -> void:
 	var dir = (nav_agent.get_next_path_position() - global_position).normalized()
 	velocity = dir * speed
+	velocity.y = ProjectSettings.get_setting("physics/3d/default_gravity") * -fall_time
 	if ground_ray_cast.is_colliding(): fall_time = 0
-	else:
-		fall_time += dt
-		velocity.y = ProjectSettings.get_setting("physics/3d/default_gravity") * -fall_time
+	else: fall_time += dt
 	move_and_slide()

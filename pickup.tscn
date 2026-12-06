@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://ct0sn6txgxifs"]
-
-[ext_resource type="PackedScene" uid="uid://c7x4ocpea1u4f" path="res://assets/cars/Pickup.fbx" id="1_iqk3k"]
-
-[node name="Pickup" unique_id=1396638743 instance=ExtResource("1_iqk3k")]

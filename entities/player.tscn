@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://b4pmj8nclkb61"]
 
-[ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://vehicle_body_3d.gd" id="1_merdl"]
+[ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="1_merdl"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_qly61"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_qsoyl"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_6nm46"]
@@ -204,7 +204,7 @@ script = ExtResource("4_6nm46")
 [sub_resource type="Resource" id="Resource_qsoyl"]
 script = ExtResource("5_i623q")
 
-[node name="VehicleBody3D" type="VehicleBody3D" unique_id=1592271742]
+[node name="Player" type="VehicleBody3D" unique_id=1592271742]
 mass = 60.0
 script = ExtResource("1_merdl")
 power = 600

@@ -6,7 +6,7 @@ A post-apocalyptic "vampire survivor" game where you drive a car trying not to d
 ### Game Mechanics
 - overdrive gauge
     - invincibility/speed boost when full
-    - goes up when car doesn't stop or try to brake for a long enough period of time
+	- goes up when car doesn't stop or try to brake for a long enough period of time
 - driving in procedurally generated open world
 - shooting enemies
 

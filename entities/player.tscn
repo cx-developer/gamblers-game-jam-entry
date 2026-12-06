@@ -194,6 +194,9 @@ top_radius = 0.36865234
 bottom_radius = 0.36865234
 height = 0.41448975
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_hunv0"]
+size = Vector3(2.062317, 2.1218262, 5.757324)
+
 [node name="Player" type="VehicleBody3D" unique_id=1592271742]
 collision_layer = 2
 collision_mask = 3
@@ -240,3 +243,9 @@ use_as_traction = true
 [node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D4" unique_id=711710447]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_1c2mv")
+
+[node name="PlayerArea" type="Area3D" parent="." unique_id=1392674421]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerArea" unique_id=559742385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036895752, 1.0860596, 0.10424805)
+shape = SubResource("BoxShape3D_hunv0")

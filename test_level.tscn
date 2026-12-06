@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c0bg3jwtldmhr" path="res://test_grid.tscn" id="1_1c2mv"]
 [ext_resource type="PackedScene" uid="uid://b4pmj8nclkb61" path="res://entities/player.tscn" id="2_f7g2b"]
-[ext_resource type="Script" uid="uid://do1tgkp1xd21t" path="res://camera/framed_camera.gd" id="3_f7g2b"]
+[ext_resource type="Script" uid="uid://cdepq4jo65vu0" path="res://camera/framed_camera.gd" id="3_f7g2b"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7b218"]
 size = Vector3(293.29654, 1.0577393, 178.91888)
@@ -15,6 +15,9 @@ sky_material = SubResource("ProceduralSkyMaterial_73fth")
 [sub_resource type="Environment" id="Environment_hunv0"]
 background_mode = 2
 sky = SubResource("Sky_7b218")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hunv0"]
+size = Vector3(28.901733, 12.164124, 21.92051)
 
 [node name="TestLevel" type="Node3D" unique_id=961388499]
 
@@ -46,10 +49,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8945808, 0)
 [node name="FollowTarget" type="Node3D" parent="VehicleBody3D" unique_id=336708502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.02309227)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=910734335 node_paths=PackedStringArray("follow_target")]
-physics_interpolation_mode = 2
-transform = Transform3D(-1, 0, 0, 0, 0.44638696, 0.89484006, 0, 0.89484006, -0.44638696, 0, 23.789392, -10.446373)
+[node name="FramedCamera" type="Node3D" parent="." unique_id=905225764 node_paths=PackedStringArray("player")]
 script = ExtResource("3_f7g2b")
-follow_target = NodePath("../VehicleBody3D")
-frame_width = 0.672
-frame_height = 0.343
+player = NodePath("../VehicleBody3D")
+
+[node name="Frame" type="Area3D" parent="FramedCamera" unique_id=958398487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FramedCamera/Frame" unique_id=1986271672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.058410645, 2.3524246, 4.796261)
+shape = SubResource("BoxShape3D_hunv0")
+
+[node name="Camera3D" type="Camera3D" parent="FramedCamera" unique_id=1444338453]
+transform = Transform3D(-1, 6.879604e-08, -5.3942994e-08, -4.7582405e-09, 0.57329005, 0.8193525, 8.729319e-08, 0.8193525, -0.57329005, 0, 20, -13.72507)
+
+[connection signal="area_entered" from="FramedCamera/Frame" to="FramedCamera" method="_on_frame_area_entered"]
+[connection signal="area_exited" from="FramedCamera/Frame" to="FramedCamera" method="_on_frame_area_exited"]

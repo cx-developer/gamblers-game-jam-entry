@@ -38,6 +38,3 @@ item/1/navigation_layers = 1
 
 [node name="TestGrid" type="GridMap" unique_id=1519890680]
 mesh_library = SubResource("MeshLibrary_hunv0")
-data = {
-"cells": PackedInt32Array(0, 0, 1)
-}

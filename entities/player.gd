@@ -30,6 +30,7 @@ func _unhandled_key_input(_event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	steering = move_toward(steering, Input.get_axis("turn_right", "turn_left") * steer, delta * steering_speed)
 	engine_force = Input.get_axis("move_back", "move_forward") * power
+	#print(linear_velocity)
 
 
 func update_values() -> void:

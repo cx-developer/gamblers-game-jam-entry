@@ -1,10 +1,6 @@
 [gd_scene format=4 uid="uid://b4pmj8nclkb61"]
 
 [ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="1_merdl"]
-[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_qly61"]
-[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_qsoyl"]
-[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_6nm46"]
-[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_i623q"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e0tqf"]
 resource_name = "body dark green"
@@ -198,13 +194,9 @@ top_radius = 0.36865234
 bottom_radius = 0.36865234
 height = 0.41448975
 
-[sub_resource type="Resource" id="Resource_qly61"]
-script = ExtResource("4_6nm46")
-
-[sub_resource type="Resource" id="Resource_qsoyl"]
-script = ExtResource("5_i623q")
-
 [node name="Player" type="VehicleBody3D" unique_id=1592271742]
+collision_layer = 2
+collision_mask = 3
 mass = 60.0
 script = ExtResource("1_merdl")
 power = 600
@@ -248,29 +240,3 @@ use_as_traction = true
 [node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D4" unique_id=711710447]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_1c2mv")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1381914966]
-physics_interpolation_mode = 2
-transform = Transform3D(-1, -7.117219e-08, 5.076663e-08, 0, 0.58070254, 0.8141149, -8.742278e-08, 0.8141149, -0.58070254, 5.0766666e-08, 14.819116, -3.975703)
-top_level = true
-
-[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1898935853]
-process_priority = 300
-process_physics_priority = 300
-script = ExtResource("2_qly61")
-metadata/_custom_type_script = "uid://bd046eokvcnu2"
-
-[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=754350050 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(-1, -7.117219e-08, 5.076663e-08, 0, 0.58070254, 0.8141149, -8.742278e-08, 0.8141149, -0.58070254, 5.0766666e-08, 14.819116, -3.975703)
-script = ExtResource("3_qsoyl")
-follow_mode = 6
-follow_target = NodePath("..")
-tween_resource = SubResource("Resource_qly61")
-camera_3d_resource = SubResource("Resource_qsoyl")
-follow_offset = Vector3(0, 14.005, -3.395)
-vertical_rotation_offset = 0.9512044423369096
-horizontal_rotation_offset = 3.141592653589793
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()
-metadata/_custom_type_script = "uid://csjccrhj5wnx7"

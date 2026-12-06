@@ -2,9 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://c0bg3jwtldmhr" path="res://test_grid.tscn" id="1_1c2mv"]
 [ext_resource type="PackedScene" uid="uid://b4pmj8nclkb61" path="res://entities/player.tscn" id="2_f7g2b"]
+[ext_resource type="Script" uid="uid://do1tgkp1xd21t" path="res://camera/framed_camera.gd" id="3_f7g2b"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7b218"]
-size = Vector3(39.97473, 1.0577393, 36.849884)
+size = Vector3(293.29654, 1.0577393, 178.91888)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_73fth"]
 
@@ -26,9 +27,11 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1661971591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6788225, 28.98256)
+collision_layer = 2
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1590872502]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.864441, 0.028869629, -12.542984)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.801285, 0.028869629, -19.349655)
 shape = SubResource("BoxShape3D_7b218")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1997953511]
@@ -39,3 +42,14 @@ environment = SubResource("Environment_hunv0")
 
 [node name="VehicleBody3D" parent="." unique_id=1592271742 instance=ExtResource("2_f7g2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8945808, 0)
+
+[node name="FollowTarget" type="Node3D" parent="VehicleBody3D" unique_id=336708502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.02309227)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=910734335 node_paths=PackedStringArray("follow_target")]
+physics_interpolation_mode = 2
+transform = Transform3D(-1, 0, 0, 0, 0.44638696, 0.89484006, 0, 0.89484006, -0.44638696, 0, 23.789392, -10.446373)
+script = ExtResource("3_f7g2b")
+follow_target = NodePath("../VehicleBody3D")
+frame_width = 0.672
+frame_height = 0.343

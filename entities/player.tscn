@@ -191,35 +191,37 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_kwxt8")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gxoi5"]
-size = Vector3(6.641369, 1.6882324, 6.379532)
+size = Vector3(2.386559, 1.545105, 5.0970325)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_1c2mv"]
 top_radius = 0.36865234
 bottom_radius = 0.36865234
 height = 0.41448975
 
-[sub_resource type="Resource" id="Resource_qly61"]
+[sub_resource type="Resource" id="Resource_rfe5m"]
 script = ExtResource("4_6nm46")
 
-[sub_resource type="Resource" id="Resource_qsoyl"]
+[sub_resource type="Resource" id="Resource_qly61"]
 script = ExtResource("5_i623q")
 
 [node name="Player" type="VehicleBody3D" unique_id=1592271742]
-mass = 60.0
+mass = 1500.0
+center_of_mass_mode = 1
 script = ExtResource("1_merdl")
-power = 600
+power = 4000
 
 [node name="Pickup2" type="MeshInstance3D" parent="." unique_id=273127831]
 transform = Transform3D(100.00001, 0, 0, 0, -4.3711393e-06, 100, 0, -100.00001, -4.371139e-06, 0, 0.6, 0)
 mesh = SubResource("ArrayMesh_1c2mv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1761379904]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17004585, 1.2171693, 0.07167816)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004132509, 1.288733, 0.045039177)
 shape = SubResource("BoxShape3D_gxoi5")
 
 [node name="VehicleWheel3D" type="VehicleWheel3D" parent="." unique_id=1596758591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0006526, 0.5111592, 1.6121777)
 use_as_steering = true
+suspension_stiffness = 30.0
 
 [node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D" unique_id=1350292958]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
@@ -228,6 +230,7 @@ mesh = SubResource("CylinderMesh_1c2mv")
 [node name="VehicleWheel3D2" type="VehicleWheel3D" parent="." unique_id=1596892869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0876403, 0.5111592, 1.6121777)
 use_as_steering = true
+suspension_stiffness = 30.0
 
 [node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D2" unique_id=424672659]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
@@ -236,6 +239,7 @@ mesh = SubResource("CylinderMesh_1c2mv")
 [node name="VehicleWheel3D3" type="VehicleWheel3D" parent="." unique_id=1753950327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0876403, 0.5111592, -1.5770301)
 use_as_traction = true
+suspension_stiffness = 30.0
 
 [node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D3" unique_id=973188712]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
@@ -244,33 +248,26 @@ mesh = SubResource("CylinderMesh_1c2mv")
 [node name="VehicleWheel3D4" type="VehicleWheel3D" parent="." unique_id=1532257134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1045884, 0.5111592, -1.611684)
 use_as_traction = true
+suspension_stiffness = 30.0
 
 [node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D4" unique_id=711710447]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_1c2mv")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1381914966]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1459151639]
 physics_interpolation_mode = 2
-transform = Transform3D(-1, -7.117219e-08, 5.076663e-08, 0, 0.58070254, 0.8141149, -8.742278e-08, 0.8141149, -0.58070254, 5.0766666e-08, 14.819116, -3.975703)
+transform = Transform3D(-1, 0, 8.742278e-08, 6.181724e-08, 0.70710677, 0.70710677, -6.181724e-08, 0.70710677, -0.70710677, 0, 15.182999, -10.718031)
 top_level = true
 
-[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1898935853]
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1527955326]
 process_priority = 300
 process_physics_priority = 300
 script = ExtResource("2_qly61")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
-[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=754350050 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(-1, -7.117219e-08, 5.076663e-08, 0, 0.58070254, 0.8141149, -8.742278e-08, 0.8141149, -0.58070254, 5.0766666e-08, 14.819116, -3.975703)
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1025741792]
+transform = Transform3D(-1, 0, 8.742278e-08, 6.181724e-08, 0.70710677, 0.70710677, -6.181724e-08, 0.70710677, -0.70710677, 0, 15.182999, -10.718031)
 script = ExtResource("3_qsoyl")
-follow_mode = 6
-follow_target = NodePath("..")
-tween_resource = SubResource("Resource_qly61")
-camera_3d_resource = SubResource("Resource_qsoyl")
-follow_offset = Vector3(0, 14.005, -3.395)
-vertical_rotation_offset = 0.9512044423369096
-horizontal_rotation_offset = 3.141592653589793
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()
+tween_resource = SubResource("Resource_rfe5m")
+camera_3d_resource = SubResource("Resource_qly61")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"

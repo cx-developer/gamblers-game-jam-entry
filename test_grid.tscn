@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c0bg3jwtldmhr"]
+
+[ext_resource type="Texture2D" uid="uid://t04jtjktigw" path="res://icon.svg" id="1_chfgd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73fth"]
+albedo_texture = ExtResource("1_chfgd")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7b218"]
+material = SubResource("StandardMaterial3D_73fth")
+
+[sub_resource type="MeshLibrary" id="MeshLibrary_hunv0"]
+item/0/name = ""
+item/0/mesh = SubResource("PlaneMesh_7b218")
+item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/mesh_cast_shadow = 1
+item/0/shapes = []
+item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/navigation_layers = 1
+
+[node name="TestGrid" type="GridMap" unique_id=1519890680]
+mesh_library = SubResource("MeshLibrary_hunv0")

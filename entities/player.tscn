@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_qsoyl"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_6nm46"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_i623q"]
+[ext_resource type="Script" uid="uid://d3m72tfwwcfm1" path="res://scripts/debug_ui.gd" id="6_qsoyl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e0tqf"]
 resource_name = "body dark green"
@@ -208,7 +209,6 @@ script = ExtResource("5_i623q")
 mass = 1500.0
 center_of_mass_mode = 1
 script = ExtResource("1_merdl")
-power = 4000
 
 [node name="Pickup2" type="MeshInstance3D" parent="." unique_id=273127831]
 transform = Transform3D(100.00001, 0, 0, 0, -4.3711393e-06, 100, 0, -100.00001, -4.371139e-06, 0, 0.6, 0)
@@ -271,3 +271,39 @@ script = ExtResource("3_qsoyl")
 tween_resource = SubResource("Resource_rfe5m")
 camera_3d_resource = SubResource("Resource_qly61")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=454235621]
+
+[node name="DebugUI" type="Control" parent="CanvasLayer" unique_id=1082631881]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_qsoyl")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/DebugUI" unique_id=1633449296]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 130.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/DebugUI/PanelContainer" unique_id=589849423]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.9, 0.9)
+
+[node name="ScrapLabel" type="Label" parent="CanvasLayer/DebugUI/PanelContainer/VBoxContainer" unique_id=610880516]
+layout_mode = 2
+text = "Scrap: null"
+
+[node name="PowerLabel" type="Label" parent="CanvasLayer/DebugUI/PanelContainer/VBoxContainer" unique_id=187671464]
+layout_mode = 2
+text = "Current Power: null"
+
+[node name="HealthLabel" type="Label" parent="CanvasLayer/DebugUI/PanelContainer/VBoxContainer" unique_id=977570429]
+layout_mode = 2
+text = "Current Health: null"
+
+[node name="WeaponLabel" type="Label" parent="CanvasLayer/DebugUI/PanelContainer/VBoxContainer" unique_id=392834192]
+layout_mode = 2
+text = "Current Weapons:
+- null"

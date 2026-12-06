@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_6nm46"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_i623q"]
 [ext_resource type="Script" uid="uid://d3m72tfwwcfm1" path="res://scripts/debug_ui.gd" id="6_qsoyl"]
+[ext_resource type="Script" uid="uid://ofdsi4kpisrr" path="res://scripts/shop_ui.gd" id="7_6nm46"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e0tqf"]
 resource_name = "body dark green"
@@ -272,6 +273,13 @@ tween_resource = SubResource("Resource_rfe5m")
 camera_3d_resource = SubResource("Resource_qly61")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
+[node name="InteractArea3D" type="Area3D" parent="." unique_id=2054945057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 1.289, 0.045)
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea3D" unique_id=1737310329]
+shape = SubResource("BoxShape3D_gxoi5")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=454235621]
 
 [node name="DebugUI" type="Control" parent="CanvasLayer" unique_id=1082631881]
@@ -307,3 +315,133 @@ text = "Current Health: null"
 layout_mode = 2
 text = "Current Weapons:
 - null"
+
+[node name="PromptUI" type="Control" parent="CanvasLayer" unique_id=679108858]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PromptUI" unique_id=1471134064]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PromptUI/PanelContainer" unique_id=577651362]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.9, 0.9)
+alignment = 1
+
+[node name="PromptLabel" type="Label" parent="CanvasLayer/PromptUI/PanelContainer/VBoxContainer" unique_id=216762894]
+layout_mode = 2
+text = "Press E to interact"
+
+[node name="ShopUI" type="Control" parent="CanvasLayer" unique_id=1190828975]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_6nm46")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/ShopUI" unique_id=1858849914]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -206.0
+offset_top = -212.0
+offset_right = 206.0
+offset_bottom = 106.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ShopUI/PanelContainer" unique_id=2147060221]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.9, 0.9)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer" unique_id=363878087]
+layout_mode = 2
+
+[node name="ShopLabel" type="Label" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/VBoxContainer" unique_id=1061142442]
+layout_mode = 2
+text = "This is the most amazing shop ever"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer" unique_id=178293510]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 3
+
+[node name="PowerButton" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=1905259325]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Buy power"
+
+[node name="HealthButton" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=2021800680]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Buy health"
+
+[node name="Button3" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=1909572192]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Test 3"
+
+[node name="Button4" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=300660842]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Test 4"
+
+[node name="Button5" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=1011747373]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Test 5"
+
+[node name="Button6" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=2114549009]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Test 6"
+
+[node name="Button7" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=276246408]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Test 7"
+
+[node name="Button8" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=968707173]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Test 8"
+
+[node name="Button9" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=2001490113]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Test 9"
+
+[connection signal="area_entered" from="InteractArea3D" to="." method="_on_interact_area_3d_area_entered"]
+[connection signal="area_exited" from="InteractArea3D" to="." method="_on_interact_area_3d_area_exited"]
+[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/PowerButton" to="CanvasLayer/ShopUI" method="_on_power_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/HealthButton" to="CanvasLayer/ShopUI" method="_on_health_button_pressed"]

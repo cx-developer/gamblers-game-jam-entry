@@ -5,9 +5,8 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_hunv0"]
 size = Vector3(28.901733, 12.164124, 21.92051)
 
-[node name="FramedCamera" type="Node3D" unique_id=999882176 node_paths=PackedStringArray("player")]
+[node name="FramedCamera" type="Node3D" unique_id=999882176]
 script = ExtResource("1_v8y7v")
-player = NodePath("")
 
 [node name="Frame" type="Area3D" parent="." unique_id=57841819]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
@@ -18,6 +17,7 @@ shape = SubResource("BoxShape3D_hunv0")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1249504341]
 transform = Transform3D(-1, 6.879604e-08, -5.3942994e-08, -4.7582405e-09, 0.57329005, 0.8193525, 8.729319e-08, 0.8193525, -0.57329005, 0, 20, -13.72507)
+current = true
 
 [connection signal="area_entered" from="Frame" to="." method="_on_frame_area_entered"]
 [connection signal="area_exited" from="Frame" to="." method="_on_frame_area_exited"]

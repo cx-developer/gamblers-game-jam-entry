@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://d4fqirgc3y243" path="res://shaders/cel_shader.gdshader" id="1_m6tes"]
 [ext_resource type="Shader" uid="uid://6pj2yg54gf08" path="res://shaders/edge_detection.gdshader" id="1_sqrdx"]
 [ext_resource type="PackedScene" uid="uid://dvdaoo1xhpxdd" path="res://test_level.tscn" id="3_jkp3o"]
+[ext_resource type="Shader" uid="uid://b522ghfjsder1" path="res://shaders/manga.gdshader" id="4_mvquf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cwj6y"]
 
@@ -41,13 +42,10 @@ shadow_mesh = SubResource("ArrayMesh_6y5u0")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mvquf"]
 render_priority = 0
 shader = ExtResource("1_sqrdx")
-shader_parameter/shadows_enabled = true
-shader_parameter/highlights_enabled = false
-shader_parameter/shadow_strength = 0.999999977648
-shader_parameter/highlight_strength = 0.0
-shader_parameter/highlight_color = Color(1, 1, 1, 1)
-shader_parameter/shadow_color = Color(0, 0, 0, 1)
-shader_parameter/threshold = 50.0
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 1.0000000475
+shader_parameter/fade_start = 0.0
+shader_parameter/fade_end = 55.5050026364875
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jkp3o"]
 render_priority = 0
@@ -83,6 +81,22 @@ sky_material = SubResource("ProceduralSkyMaterial_73fth")
 background_mode = 2
 sky = SubResource("Sky_7b218")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2rsx7"]
+shader = ExtResource("4_mvquf")
+shader_parameter/keep_color = 1.0
+shader_parameter/paper_color = Color(0.97, 0.96, 0.92, 1)
+shader_parameter/ink_color = Color(0.06, 0.06, 0.08, 1)
+shader_parameter/tone_steps = 6
+shader_parameter/brightness = 0.5
+shader_parameter/pattern = 0
+shader_parameter/pattern_size = 6.0
+shader_parameter/pattern_angle = 45.0
+shader_parameter/pattern_reach = 0.5
+shader_parameter/pattern_strength = 0.9
+shader_parameter/outline_strength = 0.8170000388075
+shader_parameter/outline_threshold = 0.63600002951148
+shader_parameter/outline_width = 0.9890000232275
+
 [node name="JoshTest" type="Node3D" unique_id=989713603]
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1480712822]
@@ -93,11 +107,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 stretch = true
-stretch_shrink = 4
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1106331348]
 handle_input_locally = false
-size = Vector2i(288, 162)
+size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
 [node name="Cube" type="MeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=1887211330]
@@ -105,15 +118,24 @@ transform = Transform3D(0.35275763, 0, 0, 0, 1, 0, 0, 0, 0.090287454, 0, 1.01205
 mesh = SubResource("ArrayMesh_sqrdx")
 surface_material_override/0 = SubResource("ShaderMaterial_jkp3o")
 
-[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=569614753]
-transform = Transform3D(0.8957247, -0.14198312, 0.42132887, 0, 0.9476389, 0.31934375, -0.44460908, -0.2860441, 0.8488236, 11.573353, 6.894498, 6.126243)
-near = 0.007
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=950575316]
 environment = SubResource("Environment_hunv0")
 
 [node name="TestLevel" parent="SubViewportContainer/SubViewport" unique_id=961388499 instance=ExtResource("3_jkp3o")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=274554711]
-transform = Transform3D(0.17636156, -0.47405374, 0.8626527, 0.20114313, 0.8752531, 0.43985617, -0.9635549, 0.09594291, 0.2497137, 0, 0, 0)
+transform = Transform3D(-0.047615662, 0.45723885, -0.8880684, 0.20114315, 0.8752532, 0.43985617, 0.9784039, -0.15768477, -0.1336462, 0, 0, 0)
 light_energy = 3.286
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1632156274]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2007679202]
+visible = false
+material = SubResource("ShaderMaterial_2rsx7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

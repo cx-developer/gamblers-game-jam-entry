@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c0bg3jwtldmhr" path="res://test_grid.tscn" id="1_1c2mv"]
 [ext_resource type="Script" uid="uid://r41ol8oeimib" path="res://nodes/place_ctx.gd" id="1_4ptq8"]
 [ext_resource type="PackedScene" uid="uid://b4pmj8nclkb61" path="res://entities/player.tscn" id="2_f7g2b"]
+[ext_resource type="PackedScene" uid="uid://dkx7b0q66m0qg" path="res://camera/framed_camera.tscn" id="3_4ptq8"]
 [ext_resource type="PackedScene" uid="uid://cqw4nhm17vj7" path="res://entities/enemy.tscn" id="3_f7g2b"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_73fth"]
@@ -43,6 +44,10 @@ environment = SubResource("Environment_hunv0")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1364726431]
 navigation_mesh = SubResource("NavigationMesh_n87sp")
+
+[node name="FramedCamera" parent="." unique_id=999882176 node_paths=PackedStringArray("player") instance=ExtResource("3_4ptq8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.603458, 0, -32.967247)
+player = NodePath("../VehicleBody3D")
 
 [node name="TempEnemy" parent="." unique_id=1540411463 node_paths=PackedStringArray("target") instance=ExtResource("3_f7g2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.737915, 24.784964)

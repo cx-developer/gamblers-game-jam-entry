@@ -2,7 +2,7 @@ extends CollisionObject3D
 class_name Interactable
 
 
-@export var prompt_message: String = "Empty"
+@export var prompt_message: String = ""
 
 
 func interact(object: Node) -> void:

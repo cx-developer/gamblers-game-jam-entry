@@ -3,11 +3,14 @@ extends VehicleBody3D
 
 @export var steer : float = 0.7
 @export var steering_speed:float = 1.5
+@export var weapon_scenes: Dictionary[String, PackedScene]
+@export var weapon_slots: Dictionary[String, Marker3D]
 
 var power : int
 var health: int
 var can_interact: bool = false
 var current_interactable: Interactable
+var installed_weapons: Dictionary[String, Node3D] = {}
 
 @onready var prompt_ui: Control = $CanvasLayer/PromptUI
 @onready var prompt_label: Label = $CanvasLayer/PromptUI/PanelContainer/VBoxContainer/PromptLabel
@@ -17,6 +20,12 @@ var current_interactable: Interactable
 func _ready() -> void:
 	update_values()
 	GameState.values_changed.connect(update_values)
+	GameState.weapon_added.connect(install_weapon)
+	GameState.weapon_removed.connect(uninstall_weapon)
+	
+	for weapon_id in GameState.owned_weapons:
+		if GameState.get_weapon_ownership(weapon_id):
+			install_weapon(weapon_id)
 
 
 func _unhandled_key_input(_event: InputEvent) -> void:
@@ -36,6 +45,35 @@ func _physics_process(delta: float) -> void:
 func update_values() -> void:
 	power = GameState.get_engine_power()
 	health = GameState.get_health()
+
+
+func install_weapon(weapon_id: String) -> void:
+	if !GameState.get_weapon_ownership(weapon_id):
+		return
+	
+	if installed_weapons.has(weapon_id):
+		return
+	
+	var weapon_scene: PackedScene = weapon_scenes[weapon_id]
+	var weapon_slot: Marker3D = weapon_slots[weapon_id]
+	var weapon: Node3D = weapon_scene.instantiate()
+	
+	weapon_slot.add_child(weapon)
+	weapon.global_position = weapon_slot.global_position
+	
+	installed_weapons[weapon_id] = weapon
+
+
+func uninstall_weapon(weapon_id: String) -> void:
+	if GameState.get_weapon_ownership(weapon_id):
+		return
+	
+	if !installed_weapons.has(weapon_id):
+		return
+	
+	var weapon: Node3D = installed_weapons[weapon_id]
+	
+	weapon.queue_free()
 
 
 func _on_interact_area_3d_area_entered(area: Interactable) -> void:

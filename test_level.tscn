@@ -49,8 +49,13 @@ transform = Transform3D(0.9840447, 0.027111515, -0.17584373, 0, 0.98832214, 0.15
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=337696778]
 environment = SubResource("Environment_hunv0")
 
-[node name="VehicleBody3D" parent="." unique_id=1592271742 instance=ExtResource("2_f7g2b")]
+[node name="VehicleBody3D" parent="." unique_id=1592271742 node_paths=PackedStringArray("weapon_slots") instance=ExtResource("2_f7g2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.278488, 2.8945808, -31.848503)
+weapon_slots = {
+"weapon1": NodePath("WeaponAttachPoints/AttachPoint1"),
+"weapon2": NodePath("WeaponAttachPoints/AttachPoint2"),
+"weapon3": NodePath("WeaponAttachPoints/AttachPoint3")
+}
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1364726431]
 navigation_mesh = SubResource("NavigationMesh_n87sp")

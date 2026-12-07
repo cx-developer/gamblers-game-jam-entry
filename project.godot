@@ -17,7 +17,6 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-PhantomCameraManager="*uid://duq6jhf6unyis"
 GameState="*uid://xj81i5eh3iye"
 
 [display]
@@ -31,7 +30,7 @@ project/assembly_name="Gamblers Game Jam Entry"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/phantom_camera/plugin.cfg")
+enabled=PackedStringArray()
 
 [input]
 

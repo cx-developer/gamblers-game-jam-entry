@@ -11,12 +11,9 @@ config_version=5
 [application]
 
 config/name="Gamblers Game Jam Entry"
+run/main_scene="uid://bvngb1y4bpwlx"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
-
-[autoload]
-
-PhantomCameraManager="*uid://duq6jhf6unyis"
 
 [display]
 
@@ -26,10 +23,6 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="Gamblers Game Jam Entry"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/phantom_camera/plugin.cfg")
 
 [input]
 

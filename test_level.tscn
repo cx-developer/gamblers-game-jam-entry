@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c0bg3jwtldmhr" path="res://test_grid.tscn" id="1_1c2mv"]
 [ext_resource type="PackedScene" uid="uid://b4pmj8nclkb61" path="res://entities/player.tscn" id="2_f7g2b"]
 [ext_resource type="PackedScene" uid="uid://cqw4nhm17vj7" path="res://entities/enemy.tscn" id="3_f7g2b"]
+[ext_resource type="PackedScene" uid="uid://cv8mo0lkml1wk" path="res://scenes/shop_area.tscn" id="4_4ptq8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7b218"]
 size = Vector3(39.97473, 1.0577393, 36.849884)
@@ -57,3 +58,6 @@ navigation_mesh = SubResource("NavigationMesh_n87sp")
 [node name="TempEnemy" parent="." unique_id=1540411463 node_paths=PackedStringArray("target") instance=ExtResource("3_f7g2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.737915, 24.784964)
 target = NodePath("../VehicleBody3D")
+
+[node name="ShopArea" parent="." unique_id=1768783372 instance=ExtResource("4_4ptq8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1, -42)

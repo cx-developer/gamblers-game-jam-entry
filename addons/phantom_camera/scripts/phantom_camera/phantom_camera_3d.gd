@@ -1941,7 +1941,7 @@ func _should_follow_checker() -> void:
 
 func _follow_targets_size_check() -> void:
 	_lookahead_follow_reset = true
-	_reset_()
+	_reset_follow_lookahead()
 	var targets_size: int = 0
 	_follow_targets = []
 	for i in follow_targets.size():

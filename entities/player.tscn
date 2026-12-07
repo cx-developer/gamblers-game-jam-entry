@@ -1,13 +1,9 @@
 [gd_scene format=4 uid="uid://b4pmj8nclkb61"]
 
 [ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="1_merdl"]
-[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_qly61"]
 [ext_resource type="PackedScene" uid="uid://h757jyx0qyy3" path="res://assets/weapons/test_weapon_1.tscn" id="2_tjdhl"]
-[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_qsoyl"]
 [ext_resource type="PackedScene" uid="uid://dt4kriwks4xog" path="res://assets/weapons/test_weapon_2.tscn" id="3_x08pd"]
-[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_6nm46"]
 [ext_resource type="PackedScene" uid="uid://b5utew8eckvn0" path="res://assets/weapons/test_weapon_3.tscn" id="4_dchgp"]
-[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_i623q"]
 [ext_resource type="Script" uid="uid://d3m72tfwwcfm1" path="res://scripts/debug_ui.gd" id="6_qsoyl"]
 [ext_resource type="Script" uid="uid://ofdsi4kpisrr" path="res://scripts/shop_ui.gd" id="7_6nm46"]
 
@@ -203,12 +199,6 @@ top_radius = 0.36865234
 bottom_radius = 0.36865234
 height = 0.41448975
 
-[sub_resource type="Resource" id="Resource_rfe5m"]
-script = ExtResource("4_6nm46")
-
-[sub_resource type="Resource" id="Resource_qly61"]
-script = ExtResource("5_i623q")
-
 [node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots")]
 mass = 1500.0
 center_of_mass_mode = 1
@@ -275,24 +265,6 @@ damping_relaxation = 4.0
 [node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D4" unique_id=711710447]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_1c2mv")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1459151639]
-physics_interpolation_mode = 2
-transform = Transform3D(-1, 0, 8.742278e-08, 6.181724e-08, 0.70710677, 0.70710677, -6.181724e-08, 0.70710677, -0.70710677, 0, 15.182999, -10.718031)
-top_level = true
-
-[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1527955326]
-process_priority = 300
-process_physics_priority = 300
-script = ExtResource("2_qly61")
-metadata/_custom_type_script = "uid://bd046eokvcnu2"
-
-[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1025741792]
-transform = Transform3D(-1, 0, 8.742278e-08, 6.181724e-08, 0.70710677, 0.70710677, -6.181724e-08, 0.70710677, -0.70710677, 0, 15.182999, -10.718031)
-script = ExtResource("3_qsoyl")
-tween_resource = SubResource("Resource_rfe5m")
-camera_3d_resource = SubResource("Resource_qly61")
-metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="WeaponAttachPoints" type="Node3D" parent="." unique_id=1987655962]
 

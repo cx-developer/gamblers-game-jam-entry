@@ -2,17 +2,30 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<<< HEAD:assets/props/rusty_metal.png.import
 uid="uid://drrhxdn6obh0f"
 path.s3tc="res://.godot/imported/rusty_metal.png-89d79ed66a535cf780803dbb15720daa.s3tc.ctex"
+========
+uid="uid://cdtik40j4pnxy"
+path.s3tc="res://.godot/imported/SM_Car_Overdriver_Car_texturing_BODY_BaseColor.png-5596d5f39e8e0b2bfa76750cd01941e4.s3tc.ctex"
+>>>>>>>> main:assets/cars/player-car/SM_Car_Overdriver_Car_texturing_BODY_BaseColor.png.import
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "340d32c6670b74816d7467a5fef1c692"
+}
 
 [deps]
 
+<<<<<<<< HEAD:assets/props/rusty_metal.png.import
 source_file="res://assets/props/rusty_metal.png"
 dest_files=["res://.godot/imported/rusty_metal.png-89d79ed66a535cf780803dbb15720daa.s3tc.ctex"]
+========
+source_file="res://assets/cars/player-car/SM_Car_Overdriver_Car_texturing_BODY_BaseColor.png"
+dest_files=["res://.godot/imported/SM_Car_Overdriver_Car_texturing_BODY_BaseColor.png-5596d5f39e8e0b2bfa76750cd01941e4.s3tc.ctex"]
+>>>>>>>> main:assets/cars/player-car/SM_Car_Overdriver_Car_texturing_BODY_BaseColor.png.import
 
 [params]
 

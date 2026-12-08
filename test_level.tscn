@@ -1,10 +1,17 @@
 [gd_scene format=3 uid="uid://dvdaoo1xhpxdd"]
 
 [ext_resource type="PackedScene" uid="uid://c0bg3jwtldmhr" path="res://test_grid.tscn" id="1_1c2mv"]
-[ext_resource type="Script" uid="uid://r41ol8oeimib" path="res://nodes/place_ctx.gd" id="1_4ptq8"]
 [ext_resource type="PackedScene" uid="uid://b4pmj8nclkb61" path="res://entities/player.tscn" id="2_f7g2b"]
-[ext_resource type="PackedScene" uid="uid://dkx7b0q66m0qg" path="res://camera/framed_camera.tscn" id="3_4ptq8"]
 [ext_resource type="PackedScene" uid="uid://cqw4nhm17vj7" path="res://entities/enemy.tscn" id="3_f7g2b"]
+[ext_resource type="PackedScene" uid="uid://cv8mo0lkml1wk" path="res://scenes/shop_area.tscn" id="4_4ptq8"]
+[ext_resource type="PackedScene" uid="uid://cfcf4dmjirx3e" path="res://entities/player_new.tscn" id="5_lnbra"]
+[ext_resource type="PackedScene" uid="uid://h757jyx0qyy3" path="res://assets/weapons/test_weapon_1.tscn" id="6_6emce"]
+[ext_resource type="PackedScene" uid="uid://dt4kriwks4xog" path="res://assets/weapons/test_weapon_2.tscn" id="7_lowby"]
+[ext_resource type="PackedScene" uid="uid://b5utew8eckvn0" path="res://assets/weapons/test_weapon_3.tscn" id="8_58smv"]
+[ext_resource type="PackedScene" uid="uid://dkx7b0q66m0qg" path="res://camera/framed_camera.tscn" id="9_6emce"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7b218"]
+size = Vector3(39.97473, 1.0577393, 36.849884)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_73fth"]
 
@@ -24,10 +31,7 @@ agent_radius = 1.5
 filter_baking_aabb = AABB(0, 0, 0, 500, 1, 500)
 filter_baking_aabb_offset = Vector3(-250, 0, -250)
 
-[node name="TestLevel" type="Node3D" unique_id=961388499 node_paths=PackedStringArray("bullets", "player")]
-script = ExtResource("1_4ptq8")
-bullets = NodePath("Bullets")
-player = NodePath("Player")
+[node name="TestLevel" type="Node3D" unique_id=961388499]
 
 [node name="TestGrid" parent="." unique_id=1519890680 groups=["navigation_mesh_source_group"] instance=ExtResource("1_1c2mv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 29.98256)
@@ -36,24 +40,50 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1661971591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6788225, 28.98256)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1590872502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.864441, 0.028869629, -12.542984)
+shape = SubResource("BoxShape3D_7b218")
+disabled = true
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1997953511]
 transform = Transform3D(0.9840447, 0.027111515, -0.17584373, 0, 0.98832214, 0.15237911, 0.17792147, -0.14994785, 0.97255313, 0, 0, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=337696778]
 environment = SubResource("Environment_hunv0")
 
+[node name="VehicleBody3D" parent="." unique_id=1592271742 node_paths=PackedStringArray("weapon_slots") instance=ExtResource("2_f7g2b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.278488, 2.8945808, -31.848503)
+weapon_slots = {
+"weapon1": NodePath("WeaponAttachPoints/AttachPoint1"),
+"weapon2": NodePath("WeaponAttachPoints/AttachPoint2"),
+"weapon3": NodePath("WeaponAttachPoints/AttachPoint3")
+}
+
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1364726431]
 navigation_mesh = SubResource("NavigationMesh_n87sp")
 
-[node name="FramedCamera" parent="." unique_id=999882176 instance=ExtResource("3_4ptq8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.603458, 0, -32.967247)
-
 [node name="TempEnemy" parent="." unique_id=1540411463 node_paths=PackedStringArray("target") instance=ExtResource("3_f7g2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.737915, 24.784964)
-target = NodePath("../Player")
+target = NodePath("../VehicleBody3D")
 
-[node name="Player" parent="." unique_id=1592271742 node_paths=PackedStringArray("place_ctx") instance=ExtResource("2_f7g2b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.523457, 4.9227057, -30.545238)
-place_ctx = NodePath("..")
+[node name="ShopArea" parent="." unique_id=1768783372 instance=ExtResource("4_4ptq8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1, -42)
 
-[node name="Bullets" type="Node3D" parent="." unique_id=492518722]
+[node name="Player" parent="." unique_id=1568555581 node_paths=PackedStringArray("weapon_slots") instance=ExtResource("5_lnbra")]
+weapon_scenes = Dictionary[String, PackedScene]({
+"weapon1": ExtResource("6_6emce"),
+"weapon2": ExtResource("7_lowby"),
+"weapon3": ExtResource("8_58smv")
+})
+weapon_slots = {
+"weapon1": NodePath("../VehicleBody3D/WeaponAttachPoints/AttachPoint1"),
+"weapon2": NodePath("../VehicleBody3D/WeaponAttachPoints/AttachPoint2"),
+"weapon3": NodePath("../VehicleBody3D/WeaponAttachPoints/AttachPoint3")
+}
+
+[node name="FramedCamera" parent="." unique_id=999882176 node_paths=PackedStringArray("player") instance=ExtResource("9_6emce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.278488, 4.3137627, -31.848503)
+player = NodePath("../Player")

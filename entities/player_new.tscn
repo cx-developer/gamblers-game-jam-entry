@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://cfcf4dmjirx3e"]
 
 [ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="1_hqm4q"]
-[ext_resource type="Texture2D" uid="uid://cdtik40j4pnxy" path="res://assets/cars/player-car/SM_Car_Overdriver_Car_texturing_BODY_BaseColor.png" id="2_1i3cp"]
 [ext_resource type="Texture2D" uid="uid://ggs3r0y1oxao" path="res://assets/cars/player-car/SM_Car_Overdriver_Car_texturing_BODY_Emissive.png" id="3_0c4rm"]
 [ext_resource type="Texture2D" uid="uid://b22eg2u3gh613" path="res://assets/cars/player-car/SM_Wheel_Overdriver_Car_texturing_BODY_BaseColor.png" id="4_lfke3"]
 [ext_resource type="Texture2D" uid="uid://cdoaq88wrgj5g" path="res://assets/cars/player-car/SM_Wheel_Overdriver_Car_texturing_BODY_Emissive.png" id="5_vpiuv"]
@@ -11,7 +10,7 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accj7"]
 resource_name = "BODY"
 cull_mode = 2
-albedo_texture = ExtResource("2_1i3cp")
+albedo_texture = ExtResource("4_lfke3")
 roughness = 0.5
 emission_enabled = true
 emission = Color(1, 1, 1, 1)

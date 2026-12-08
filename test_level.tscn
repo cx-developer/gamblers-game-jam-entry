@@ -4,6 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://b4pmj8nclkb61" path="res://entities/player.tscn" id="2_f7g2b"]
 [ext_resource type="PackedScene" uid="uid://cqw4nhm17vj7" path="res://entities/enemy.tscn" id="3_f7g2b"]
 [ext_resource type="PackedScene" uid="uid://cv8mo0lkml1wk" path="res://scenes/shop_area.tscn" id="4_4ptq8"]
+[ext_resource type="PackedScene" uid="uid://cfcf4dmjirx3e" path="res://entities/player_new.tscn" id="5_lnbra"]
+[ext_resource type="PackedScene" uid="uid://h757jyx0qyy3" path="res://assets/weapons/test_weapon_1.tscn" id="6_6emce"]
+[ext_resource type="PackedScene" uid="uid://dt4kriwks4xog" path="res://assets/weapons/test_weapon_2.tscn" id="7_lowby"]
+[ext_resource type="PackedScene" uid="uid://b5utew8eckvn0" path="res://assets/weapons/test_weapon_3.tscn" id="8_58smv"]
+[ext_resource type="PackedScene" uid="uid://dkx7b0q66m0qg" path="res://camera/framed_camera.tscn" id="9_6emce"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7b218"]
 size = Vector3(39.97473, 1.0577393, 36.849884)
@@ -66,3 +71,19 @@ target = NodePath("../VehicleBody3D")
 
 [node name="ShopArea" parent="." unique_id=1768783372 instance=ExtResource("4_4ptq8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1, -42)
+
+[node name="Player" parent="." unique_id=1568555581 node_paths=PackedStringArray("weapon_slots") instance=ExtResource("5_lnbra")]
+weapon_scenes = Dictionary[String, PackedScene]({
+"weapon1": ExtResource("6_6emce"),
+"weapon2": ExtResource("7_lowby"),
+"weapon3": ExtResource("8_58smv")
+})
+weapon_slots = {
+"weapon1": NodePath("../VehicleBody3D/WeaponAttachPoints/AttachPoint1"),
+"weapon2": NodePath("../VehicleBody3D/WeaponAttachPoints/AttachPoint2"),
+"weapon3": NodePath("../VehicleBody3D/WeaponAttachPoints/AttachPoint3")
+}
+
+[node name="FramedCamera" parent="." unique_id=999882176 node_paths=PackedStringArray("player") instance=ExtResource("9_6emce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.278488, 4.3137627, -31.848503)
+player = NodePath("../Player")

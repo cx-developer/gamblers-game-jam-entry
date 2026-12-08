@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://1huxtol3nx2c"]
+
+[ext_resource type="Shader" uid="uid://b1ayby22qlnyx" path="res://shaders/sand.gdshader" id="1_fkyml"]
+[ext_resource type="PackedScene" uid="uid://dkx7b0q66m0qg" path="res://camera/framed_camera.tscn" id="2_d7py6"]
+[ext_resource type="PackedScene" uid="uid://cfcf4dmjirx3e" path="res://entities/player_new.tscn" id="3_u2dfc"]
+[ext_resource type="PackedScene" uid="uid://h757jyx0qyy3" path="res://assets/weapons/test_weapon_1.tscn" id="4_d7py6"]
+[ext_resource type="PackedScene" uid="uid://cv8mo0lkml1wk" path="res://scenes/shop_area.tscn" id="5_u2dfc"]
+[ext_resource type="PackedScene" uid="uid://cqw4nhm17vj7" path="res://entities/enemy.tscn" id="6_khros"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8a1ph"]
+noise_type = 5
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_khros"]
+width = 64
+noise = SubResource("FastNoiseLite_8a1ph")
+seamless = true
+seamless_blend_skirt = 0.694
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7b218"]
+render_priority = 0
+shader = ExtResource("1_fkyml")
+shader_parameter/noise = SubResource("NoiseTexture2D_khros")
+shader_parameter/basic_color = Color(0.5411765, 0.32156864, 0.21176471, 1)
+shader_parameter/noise_scale = 8.18999981693712
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dkcjq"]
+material = SubResource("ShaderMaterial_7b218")
+size = Vector2(1000, 1000)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_uq21c"]
+
+[node name="JoshTestScene" type="Node3D" unique_id=1875401842]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1592789580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36492348, 0)
+mesh = SubResource("PlaneMesh_dkcjq")
+
+[node name="FramedCamera" parent="." unique_id=999882176 node_paths=PackedStringArray("player") instance=ExtResource("2_d7py6")]
+player = NodePath("../Player")
+
+[node name="Camera3D" parent="FramedCamera" index="1" unique_id=1249504341]
+transform = Transform3D(-0.86287576, 0.4141139, -0.28975, -4.7582405e-09, 0.57329005, 0.8193525, 0.50541604, 0.7069994, -0.49467808, -17.825382, 43.018738, -18.524532)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1053704933]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1009614612]
+shape = SubResource("WorldBoundaryShape3D_uq21c")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1426780859]
+transform = Transform3D(0.8416888, 0.26466832, -0.4706492, 0, 0.8716324, 0.49016017, 0.53996295, -0.41256234, 0.73364323, 0, 0, 0)
+light_color = Color(1, 0.972549, 0.8, 1)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1592271742 node_paths=PackedStringArray("weapon_slots") instance=ExtResource("3_u2dfc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3280258, 0)
+mass = 300.0
+weapon_scenes = Dictionary[String, PackedScene]({
+"weapon1": ExtResource("4_d7py6")
+})
+weapon_slots = {
+"weapon1": NodePath("TurretPositions/Incendiary weapon")
+}
+
+[node name="ShopArea" parent="." unique_id=1768783372 instance=ExtResource("5_u2dfc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 61.280563)
+
+[node name="Enemy" parent="." unique_id=1540411463 node_paths=PackedStringArray("target") instance=ExtResource("6_khros")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.709461, 0.5, -35.763702)
+target = NodePath("../Player")
+
+[editable path="FramedCamera"]
+[editable path="Player"]

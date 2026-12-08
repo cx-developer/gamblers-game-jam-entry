@@ -45,9 +45,8 @@ environment = SubResource("Environment_hunv0")
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1364726431]
 navigation_mesh = SubResource("NavigationMesh_n87sp")
 
-[node name="FramedCamera" parent="." unique_id=999882176 node_paths=PackedStringArray("player") instance=ExtResource("3_4ptq8")]
+[node name="FramedCamera" parent="." unique_id=999882176 instance=ExtResource("3_4ptq8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.603458, 0, -32.967247)
-player = NodePath("../VehicleBody3D")
 
 [node name="TempEnemy" parent="." unique_id=1540411463 node_paths=PackedStringArray("target") instance=ExtResource("3_f7g2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.737915, 24.784964)

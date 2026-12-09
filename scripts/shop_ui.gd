@@ -4,6 +4,7 @@ extends Control
 var shop_prices: Dictionary[String, int] = {
 	"power": 10,
 	"health": 5,
+	"weapon1": 10,
 	"weapon2": 20,
 	"weapon3": 50,
 	"weapon4": 75,
@@ -34,12 +35,12 @@ func _on_health_button_pressed() -> void:
 
 
 func _on_weapon_button_1_pressed() -> void:
-	if GameState.get_weapon_ownership("weapon2"):
+	if GameState.get_weapon_ownership("weapon1"):
 		return
 	
-	if GameState.get_scrap_amount() >= shop_prices.get("weapon2"):
-		GameState.subtract_scrap(shop_prices.get("weapon2"))
-		GameState.add_weapon("weapon2")
+	if GameState.get_scrap_amount() >= shop_prices.get("weapon1"):
+		GameState.subtract_scrap(shop_prices.get("weapon1"))
+		GameState.add_weapon("weapon1")
 	else:
 		print("Not enough scrap") #TODO Change to actual text
 

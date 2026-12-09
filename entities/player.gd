@@ -1,7 +1,6 @@
 class_name Player
 extends VehicleBody3D
 
-
 @export var steer : float = 0.7
 @export var steering_speed:float = 1.5
 @export var weapon_scenes: Dictionary[String, PackedScene]
@@ -12,11 +11,11 @@ var health: int
 var can_interact: bool = false
 var current_interactable: Interactable
 var installed_weapons: Dictionary[String, Node3D] = {}
+var selected_weapon : String
 
 @onready var prompt_ui: Control = $CanvasLayer/PromptUI
 @onready var prompt_label: Label = $CanvasLayer/PromptUI/PanelContainer/VBoxContainer/PromptLabel
 @onready var shop_ui: Control = $CanvasLayer/ShopUI
-
 
 func _ready() -> void:
 	update_values()
@@ -44,6 +43,17 @@ func _unhandled_key_input(_event: InputEvent) -> void:
 @export var weapon_barrel:Node3D
 @export var weapon_direction:Node3D
 
+func _process(delta : float) -> void:
+	var camera : Camera3D = place_ctx.camera
+	var mouse_pos := get_viewport().get_mouse_position()
+	var origin := camera.project_ray_origin(mouse_pos)
+	var end := origin + camera.project_ray_normal(mouse_pos) * 2000
+	var hit := get_world_3d().direct_space_state.intersect_ray(
+		PhysicsRayQueryParameters3D.create(origin, end)
+	)
+	
+	Global.mouse_world_position = hit.position
+
 func _physics_process(delta: float) -> void:
 	steering = move_toward(steering, Input.get_axis("turn_right", "turn_left") * steer, delta * steering_speed)
 	engine_force = Input.get_axis("move_back", "move_forward") * power
@@ -56,11 +66,9 @@ func _physics_process(delta: float) -> void:
 		new_bullet.fire(dir)
 	#print(linear_velocity)
 
-
 func update_values() -> void:
 	power = GameState.get_engine_power()
 	health = GameState.get_health()
-
 
 func install_weapon(weapon_id: String) -> void:
 	if !GameState.get_weapon_ownership(weapon_id):
@@ -74,10 +82,9 @@ func install_weapon(weapon_id: String) -> void:
 	var weapon: Node3D = weapon_scene.instantiate()
 	
 	weapon_slot.add_child(weapon)
-	weapon.global_position = weapon_slot.global_position
+	#weapon.global_position = weapon_slot.global_position
 	
 	installed_weapons[weapon_id] = weapon
-
 
 func uninstall_weapon(weapon_id: String) -> void:
 	if GameState.get_weapon_ownership(weapon_id):

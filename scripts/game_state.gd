@@ -4,7 +4,6 @@ signal values_changed
 signal weapon_added(weapon_id: String)
 signal weapon_removed(weapon_id: String)
 
-
 # These are the default values used when the game starts
 
 var scrap: int = 500 # Scrap is the currency used to buy upgrades
@@ -12,7 +11,7 @@ var engine_power: int = 4000
 var player_health: int = 100
 
 var owned_weapons: Dictionary[String, bool] = {
-	"weapon1": true,
+	"weapon1": false,
 	"weapon2": false,
 	"weapon3": false,
 	"weapon4": false,
@@ -25,13 +24,11 @@ var owned_weapons: Dictionary[String, bool] = {
 	"weapon11": false
 }
 
-
 # Scrap functions
 
 func add_scrap(amount: int) -> void:
 	scrap += amount
 	emit_signal("values_changed")
-
 
 func subtract_scrap(amount: int) -> void:
 	scrap -= amount

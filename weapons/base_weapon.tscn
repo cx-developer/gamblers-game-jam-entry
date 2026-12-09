@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://co7eibp71airb"]
+
+[ext_resource type="Script" uid="uid://cxb8h6dnf35hc" path="res://weapons/base_weapon.gd" id="1_1ji47"]
+
+[node name="BaseWeapon" type="Node3D" unique_id=1582325268]
+script = ExtResource("1_1ji47")

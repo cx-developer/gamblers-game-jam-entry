@@ -8,9 +8,18 @@ signal weapon_removed(weapon_id: String)
 # These are the default values used when the game starts
 
 var scrap: int = 500 # Scrap is the currency used to buy upgrades
+
+var min_engine_power: int = 4000
+var max_engine_power: int = 6000
 var engine_power: int = 4000
+
+var min_player_health: int = 100
+var max_player_health: int = 500
 var player_health: int = 100
 
+var min_weapon_count: int = 1
+var max_weapon_count: int = 5
+var owned_weapons_count: int = 1
 var owned_weapons: Dictionary[String, bool] = {
 	"weapon1": true,
 	"weapon2": false,
@@ -23,6 +32,20 @@ var owned_weapons: Dictionary[String, bool] = {
 	"weapon9": false,
 	"weapon10": false,
 	"weapon11": false
+}
+
+var weapon_names: Dictionary[String, String] = {
+	"weapon1": "Energy weapon",
+	"weapon2": "Grenade launcher",
+	"weapon3": "Heavy machine gun",
+	"weapon4": "Incendiary weapon",
+	"weapon5": "Rocket launcher",
+	"weapon6": "Shotgun",
+	"weapon7": "Sniper rifle",
+	"weapon8": "Submachine gun",
+	"weapon9": "Tar gun",
+	"weapon10": "Tow harpoon",
+	"weapon11": "empty" #TODO Replace with weapon name when it gets added
 }
 
 
@@ -95,11 +118,16 @@ func get_weapon_ownership(weapon_id: String) -> bool:
 	return owned_weapons.get(weapon_id)
 
 
+func get_weapon_name(weapon_id: String) -> String:
+	return weapon_names.get(weapon_id)
+
+
 func add_weapon(weapon_id: String) -> void:
 	if get_weapon_ownership(weapon_id):
 		return
 	
 	owned_weapons.set(weapon_id, true)
+	owned_weapons_count += 1
 	emit_signal("weapon_added", weapon_id)
 
 
@@ -108,4 +136,5 @@ func remove_weapon(weapon_id: String) -> void:
 		return
 	
 	owned_weapons.set(weapon_id, false)
+	owned_weapons_count -= 1
 	emit_signal("weapon_removed", weapon_id)

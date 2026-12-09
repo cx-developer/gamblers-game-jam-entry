@@ -5,9 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://cqw4nhm17vj7" path="res://entities/enemy.tscn" id="3_f7g2b"]
 [ext_resource type="PackedScene" uid="uid://cv8mo0lkml1wk" path="res://scenes/shop_area.tscn" id="4_4ptq8"]
 [ext_resource type="PackedScene" uid="uid://cfcf4dmjirx3e" path="res://entities/player_new.tscn" id="5_lnbra"]
-[ext_resource type="PackedScene" uid="uid://h757jyx0qyy3" path="res://assets/weapons/test_weapon_1.tscn" id="6_6emce"]
-[ext_resource type="PackedScene" uid="uid://dt4kriwks4xog" path="res://assets/weapons/test_weapon_2.tscn" id="7_lowby"]
-[ext_resource type="PackedScene" uid="uid://b5utew8eckvn0" path="res://assets/weapons/test_weapon_3.tscn" id="8_58smv"]
 [ext_resource type="PackedScene" uid="uid://dkx7b0q66m0qg" path="res://camera/framed_camera.tscn" id="9_6emce"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7b218"]
@@ -59,7 +56,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.278488, 2.8945808, -31.84
 weapon_slots = {
 "weapon1": NodePath("WeaponAttachPoints/AttachPoint1"),
 "weapon2": NodePath("WeaponAttachPoints/AttachPoint2"),
-"weapon3": NodePath("WeaponAttachPoints/AttachPoint3")
+"weapon3": NodePath("WeaponAttachPoints/AttachPoint3"),
+"weapon4": NodePath("WeaponAttachPoints/AttachPoint4"),
+"weapon5": NodePath("WeaponAttachPoints/AttachPoint5"),
+"weapon6": NodePath("WeaponAttachPoints/AttachPoint6")
 }
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1364726431]
@@ -73,15 +73,13 @@ target = NodePath("../VehicleBody3D")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1, -42)
 
 [node name="Player" parent="." unique_id=1568555581 node_paths=PackedStringArray("weapon_slots") instance=ExtResource("5_lnbra")]
-weapon_scenes = Dictionary[String, PackedScene]({
-"weapon1": ExtResource("6_6emce"),
-"weapon2": ExtResource("7_lowby"),
-"weapon3": ExtResource("8_58smv")
-})
 weapon_slots = {
-"weapon1": NodePath("../VehicleBody3D/WeaponAttachPoints/AttachPoint1"),
-"weapon2": NodePath("../VehicleBody3D/WeaponAttachPoints/AttachPoint2"),
-"weapon3": NodePath("../VehicleBody3D/WeaponAttachPoints/AttachPoint3")
+"weapon1": NodePath("TurretPositions/Energy weapon"),
+"weapon2": NodePath("TurretPositions/Grenade launcher"),
+"weapon3": NodePath("TurretPositions/Heavy machine gun"),
+"weapon4": NodePath("TurretPositions/Incendiary weapon"),
+"weapon5": NodePath("TurretPositions/Rocket launcher"),
+"weapon6": NodePath("TurretPositions/Shotgun")
 }
 
 [node name="FramedCamera" parent="." unique_id=999882176 node_paths=PackedStringArray("player") instance=ExtResource("9_6emce")]

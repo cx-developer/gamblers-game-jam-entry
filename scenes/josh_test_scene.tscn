@@ -3,7 +3,6 @@
 [ext_resource type="Shader" uid="uid://b1ayby22qlnyx" path="res://shaders/sand.gdshader" id="1_fkyml"]
 [ext_resource type="PackedScene" uid="uid://dkx7b0q66m0qg" path="res://camera/framed_camera.tscn" id="2_d7py6"]
 [ext_resource type="PackedScene" uid="uid://cfcf4dmjirx3e" path="res://entities/player_new.tscn" id="3_u2dfc"]
-[ext_resource type="PackedScene" uid="uid://h757jyx0qyy3" path="res://assets/weapons/test_weapon_1.tscn" id="4_d7py6"]
 [ext_resource type="PackedScene" uid="uid://cv8mo0lkml1wk" path="res://scenes/shop_area.tscn" id="5_u2dfc"]
 [ext_resource type="PackedScene" uid="uid://cqw4nhm17vj7" path="res://entities/enemy.tscn" id="6_khros"]
 
@@ -54,11 +53,13 @@ shadow_enabled = true
 [node name="Player" parent="." unique_id=1592271742 node_paths=PackedStringArray("weapon_slots") instance=ExtResource("3_u2dfc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3280258, 0)
 mass = 300.0
-weapon_scenes = Dictionary[String, PackedScene]({
-"weapon1": ExtResource("4_d7py6")
-})
 weapon_slots = {
-"weapon1": NodePath("TurretPositions/Incendiary weapon")
+"weapon1": NodePath("TurretPositions/Energy weapon"),
+"weapon2": NodePath("TurretPositions/Grenade launcher"),
+"weapon3": NodePath("TurretPositions/Heavy machine gun"),
+"weapon4": NodePath("TurretPositions/Incendiary weapon"),
+"weapon5": NodePath("TurretPositions/Rocket launcher"),
+"weapon6": NodePath("TurretPositions/Shotgun")
 }
 
 [node name="ShopArea" parent="." unique_id=1768783372 instance=ExtResource("5_u2dfc")]

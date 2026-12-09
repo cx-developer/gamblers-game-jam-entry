@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b4xs88trn7r6t"]
+
+[ext_resource type="Script" uid="uid://d3m72tfwwcfm1" path="res://scripts/debug_ui.gd" id="1_loc82"]
+
+[node name="DebugUI" type="Control" unique_id=1203520927]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_loc82")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1574611670]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 130.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1689254489]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.9, 0.9)
+
+[node name="ScrapLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=268763953]
+layout_mode = 2
+text = "Scrap: null"
+
+[node name="PowerLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1419269789]
+layout_mode = 2
+text = "Current Power: null"
+
+[node name="HealthLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=171698754]
+layout_mode = 2
+text = "Current Health: null"
+
+[node name="WeaponLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=991712912]
+layout_mode = 2
+text = "Current Weapons:"

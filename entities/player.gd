@@ -7,7 +7,8 @@ extends VehicleBody3D
 @export var weapon_slots: Dictionary[String, Marker3D]
 
 var power : int
-var health: int
+var max_health: int
+var current_health: int
 var can_interact: bool = false
 var current_interactable: Interactable
 var installed_weapons: Dictionary[String, Node3D] = {}
@@ -19,6 +20,7 @@ var installed_weapons: Dictionary[String, Node3D] = {}
 
 func _ready() -> void:
 	update_values()
+	current_health = max_health
 	GameState.values_changed.connect(update_values)
 	GameState.weapon_added.connect(install_weapon)
 	GameState.weapon_removed.connect(uninstall_weapon)
@@ -44,7 +46,7 @@ func _physics_process(delta: float) -> void:
 
 func update_values() -> void:
 	power = GameState.get_engine_power()
-	health = GameState.get_health()
+	max_health = GameState.get_health()
 
 
 func install_weapon(weapon_id: String) -> void:
@@ -74,6 +76,7 @@ func uninstall_weapon(weapon_id: String) -> void:
 	var weapon: Node3D = installed_weapons[weapon_id]
 	
 	weapon.queue_free()
+	installed_weapons.erase(weapon_id)
 
 
 func _on_interact_area_3d_area_entered(area: Interactable) -> void:

@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://glwv4uxkyt7y"]
+
+[ext_resource type="Script" uid="uid://ofdsi4kpisrr" path="res://scripts/shop_ui.gd" id="1_fs6yy"]
+
+[node name="ShopUI" type="Control" unique_id=398490992]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fs6yy")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1902566346]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -206.0
+offset_top = -212.0
+offset_right = 206.0
+offset_bottom = 106.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1931480053]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.9, 0.9)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1221208744]
+layout_mode = 2
+
+[node name="ShopLabel" type="Label" parent="PanelContainer/VBoxContainer/VBoxContainer" unique_id=1874434360]
+layout_mode = 2
+theme_override_constants/line_spacing = -12
+text = "Welcome to the most amazing shop ever
+
+
+LMB to buy - RMB to sell
+
+Selling gives half of the scrap back
+
+
+Warning: There are currently no models for weapons 6, 7, 8, 9, 10
+
+Buying them will cause an error
+
+
+Also, there are 10 weapons because one is already given at the start"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/VBoxContainer" unique_id=764464614]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 3
+
+[node name="PowerButton" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=656425302]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+button_mask = 3
+text = "Buy power"
+
+[node name="HealthButton" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1259561243]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+button_mask = 3
+text = "Buy health"
+
+[node name="WeaponButton1" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=189826186]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+button_mask = 3
+text = "Weapon 1"
+
+[node name="WeaponButton2" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=653284702]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+button_mask = 3
+text = "Weapon 2"
+
+[node name="WeaponButton3" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1008404220]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+button_mask = 3
+text = "Weapon 3"
+
+[node name="WeaponButton4" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1813998633]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+button_mask = 3
+text = "Weapon 4"
+
+[node name="WeaponButton5" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=424465941]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+button_mask = 3
+text = "Weapon 5"
+
+[node name="WeaponButton6" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1164202000]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+button_mask = 3
+text = "Weapon 6"
+
+[node name="WeaponButton7" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=69376226]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+button_mask = 3
+text = "Weapon 7"
+
+[node name="WeaponButton8" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=450945227]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+button_mask = 3
+text = "Weapon 8"
+
+[node name="WeaponButton9" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=280507371]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+button_mask = 3
+text = "Weapon 9"
+
+[node name="WeaponButton10" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1474098771]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+button_mask = 3
+text = "Weapon 10"
+
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/PowerButton" to="." method="_on_power_button_gui_input"]
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/HealthButton" to="." method="_on_health_button_gui_input"]
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton1" to="." method="_on_weapon_button_1_gui_input"]
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton2" to="." method="_on_weapon_button_2_gui_input"]
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton3" to="." method="_on_weapon_button_3_gui_input"]
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton4" to="." method="_on_weapon_button_4_gui_input"]
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton5" to="." method="_on_weapon_button_5_gui_input"]
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton6" to="." method="_on_weapon_button_6_gui_input"]
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton7" to="." method="_on_weapon_button_7_gui_input"]
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton8" to="." method="_on_weapon_button_8_gui_input"]
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton9" to="." method="_on_weapon_button_9_gui_input"]
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton10" to="." method="_on_weapon_button_10_gui_input"]

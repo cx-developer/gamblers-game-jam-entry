@@ -1,7 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled;
 
-// Read the painted artwork as a value mask. The lifetime ramp supplies the pigment.
 uniform sampler2D puff_art : filter_nearest_mipmap, repeat_disable;
 varying float tail;
 

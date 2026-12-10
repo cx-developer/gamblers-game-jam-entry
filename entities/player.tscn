@@ -1,17 +1,18 @@
 [gd_scene format=4 uid="uid://b4pmj8nclkb61"]
 
-[ext_resource type="PackedScene" path="res://entities/rear_wheel_dust.tscn" id="6_dust"]
-
 [ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="1_merdl"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_qly61"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_qsoyl"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_6nm46"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_i623q"]
-
-[ext_resource type="Shader" path="res://entities/pickup_outline.gdshader" id="7_outline"]
+[ext_resource type="PackedScene" path="res://entities/rear_wheel_dust.tscn" id="6_dust"]
+[ext_resource type="Shader" uid="uid://bvu0jr8oa4jrx" path="res://entities/pickup_outline.gdshader" id="7_outline"]
 
 [sub_resource type="ShaderMaterial" id="Material_outline"]
+render_priority = 0
 shader = ExtResource("7_outline")
+shader_parameter/ink = Color(0.37, 0.25, 0.16, 0.4)
+shader_parameter/width_pixels = 0.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e0tqf"]
 resource_name = "body dark green"
@@ -205,6 +206,56 @@ top_radius = 0.36865234
 bottom_radius = 0.36865234
 height = 0.41448975
 
+[sub_resource type="Gradient" id="Gradient_lifetime"]
+offsets = PackedFloat32Array(0, 0.1, 0.45, 0.68, 0.86, 1)
+colors = PackedColorArray(1, 0.82, 0.68, 0.82, 0.99, 0.78, 0.63, 0.89, 0.93, 0.69, 0.55, 0.67, 0.84, 0.61, 0.49, 0.28, 0.82, 0.6, 0.49, 0.045, 0.82, 0.6, 0.49, 0)
+
+[sub_resource type="GradientTexture1D" id="Texture_lifetime"]
+gradient = SubResource("Gradient_lifetime")
+
+[sub_resource type="Curve" id="Curve_billow"]
+_data = [Vector2(0, 0.09), 0.0, 1.0, 0, 0, Vector2(0.24, 0.38), 1.5, 1.5, 0, 0, Vector2(0.64, 0.87), 0.65, 0.65, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="Texture_billow"]
+curve = SubResource("Curve_billow")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6nm46"]
+resource_local_to_scene = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -24.0
+angle_max = 24.0
+direction = Vector3(0, 1, 0)
+spread = 7.0
+initial_velocity_min = 2.8
+initial_velocity_max = 4.8
+gravity = Vector3(0, -1.5, 0)
+damping_min = 1.6
+damping_max = 2.8
+scale_min = 0.95
+scale_max = 1.35
+scale_curve = SubResource("Texture_billow")
+color_ramp = SubResource("Texture_lifetime")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i623q"]
+resource_local_to_scene = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -24.0
+angle_max = 24.0
+direction = Vector3(0, 1, 0)
+spread = 7.0
+initial_velocity_min = 2.8
+initial_velocity_max = 4.8
+gravity = Vector3(0, -1.5, 0)
+damping_min = 1.6
+damping_max = 2.8
+scale_min = 0.95
+scale_max = 1.35
+scale_curve = SubResource("Texture_billow")
+color_ramp = SubResource("Texture_lifetime")
+
 [sub_resource type="Resource" id="Resource_qly61"]
 script = ExtResource("4_6nm46")
 
@@ -219,8 +270,8 @@ script = ExtResource("1_merdl")
 power = 600
 
 [node name="Pickup2" type="MeshInstance3D" parent="." unique_id=273127831]
-material_overlay = SubResource("Material_outline")
 transform = Transform3D(100.00001, 0, 0, 0, -4.3711393e-06, 100, 0, -100.00001, -4.371139e-06, 0, 0.6, 0)
+material_overlay = SubResource("Material_outline")
 mesh = SubResource("ArrayMesh_1c2mv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1761379904]
@@ -251,7 +302,8 @@ use_as_traction = true
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_1c2mv")
 
-[node name="Dust" parent="VehicleWheel3D3" instance=ExtResource("6_dust")]
+[node name="Dust" parent="VehicleWheel3D3" unique_id=1132640992 instance=ExtResource("6_dust")]
+process_material = SubResource("ParticleProcessMaterial_6nm46")
 
 [node name="VehicleWheel3D4" type="VehicleWheel3D" parent="." unique_id=1532257134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1045884, 0.5111592, -1.611684)
@@ -261,7 +313,8 @@ use_as_traction = true
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_1c2mv")
 
-[node name="Dust" parent="VehicleWheel3D4" instance=ExtResource("6_dust")]
+[node name="Dust" parent="VehicleWheel3D4" unique_id=1263650995 instance=ExtResource("6_dust")]
+process_material = SubResource("ParticleProcessMaterial_i623q")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1381914966]
 physics_interpolation_mode = 2

@@ -51,11 +51,12 @@ func _process(delta : float) -> void:
 	var mouse_pos := get_viewport().get_mouse_position()
 	var origin := camera.project_ray_origin(mouse_pos)
 	var end := origin + camera.project_ray_normal(mouse_pos) * 2000
+	
 	var hit := get_world_3d().direct_space_state.intersect_ray(
 		PhysicsRayQueryParameters3D.create(origin, end)
 	)
 	
-	Global.mouse_world_position = hit.position
+	if hit: Global.mouse_world_position = hit.position
 
 func handle_weapon_selection() -> void:
 	if Input.is_action_just_pressed("1") && weapon_ui_slot[1]:

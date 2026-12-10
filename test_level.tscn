@@ -6,6 +6,11 @@
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_f7g2b"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_73fth"]
+sky_top_color = Color(0.34, 0.42, 0.54, 1)
+sky_horizon_color = Color(0.84, 0.65, 0.52, 1)
+ground_bottom_color = Color(0.4, 0.27, 0.23, 1)
+ground_horizon_color = Color(0.84, 0.65, 0.52, 1)
+sun_angle_max = 8.0
 
 [sub_resource type="Sky" id="Sky_7b218"]
 sky_material = SubResource("ProceduralSkyMaterial_73fth")
@@ -13,6 +18,20 @@ sky_material = SubResource("ProceduralSkyMaterial_73fth")
 [sub_resource type="Environment" id="Environment_hunv0"]
 background_mode = 2
 sky = SubResource("Sky_7b218")
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.67, 0.74, 1)
+ambient_light_sky_contribution = 0.12
+ambient_light_energy = 0.66
+tonemap_mode = 3
+tonemap_exposure = 0.84
+tonemap_white = 5.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.82, 0.64, 0.5, 1)
+fog_density = 0.18
+fog_sky_affect = 0.12
+fog_depth_begin = 44.0
+fog_depth_end = 175.0
 
 [node name="TestLevel" type="Node3D" unique_id=961388499]
 
@@ -31,7 +50,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.864441, 0.56562614, -12.542
 shape = SubResource("WorldBoundaryShape3D_f7g2b")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1997953511]
-transform = Transform3D(0.9840447, 0.027111515, -0.17584373, 0, 0.98832214, 0.15237911, 0.17792147, -0.14994785, 0.97255313, 0, 0, 0)
+transform = Transform3D(-0.5639851, -0.48650688, 0.66725695, 0, 0.8080275, 0.58914477, -0.8257849, 0.33226886, -0.45571548, 0, 0, 0)
+light_color = Color(1, 0.94, 0.86, 1)
+light_energy = 1.13
+shadow_enabled = true
+shadow_bias = 0.035
+directional_shadow_max_distance = 85.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=337696778]
 environment = SubResource("Environment_hunv0")

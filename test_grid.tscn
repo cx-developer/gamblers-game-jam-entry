@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://c0bg3jwtldmhr"]
 
-[ext_resource type="Texture2D" uid="uid://b4m116xk7s8jn" path="res://images.jpg" id="1_chfgd"]
+[ext_resource type="Shader" path="res://desert_ground.gdshader" id="1_sand"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73fth"]
-albedo_texture = ExtResource("1_chfgd")
+[sub_resource type="ShaderMaterial" id="Material_sand"]
+shader = ExtResource("1_sand")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_7b218"]
-material = SubResource("StandardMaterial3D_73fth")
+material = SubResource("Material_sand")
 
 [sub_resource type="MeshLibrary" id="MeshLibrary_hunv0"]
 item/0/name = ""

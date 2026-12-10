@@ -1,10 +1,17 @@
 [gd_scene format=4 uid="uid://b4pmj8nclkb61"]
 
+[ext_resource type="PackedScene" path="res://entities/rear_wheel_dust.tscn" id="6_dust"]
+
 [ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="1_merdl"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_qly61"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_qsoyl"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_6nm46"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_i623q"]
+
+[ext_resource type="Shader" path="res://entities/pickup_outline.gdshader" id="7_outline"]
+
+[sub_resource type="ShaderMaterial" id="Material_outline"]
+shader = ExtResource("7_outline")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e0tqf"]
 resource_name = "body dark green"
@@ -212,6 +219,7 @@ script = ExtResource("1_merdl")
 power = 600
 
 [node name="Pickup2" type="MeshInstance3D" parent="." unique_id=273127831]
+material_overlay = SubResource("Material_outline")
 transform = Transform3D(100.00001, 0, 0, 0, -4.3711393e-06, 100, 0, -100.00001, -4.371139e-06, 0, 0.6, 0)
 mesh = SubResource("ArrayMesh_1c2mv")
 
@@ -243,6 +251,8 @@ use_as_traction = true
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_1c2mv")
 
+[node name="Dust" parent="VehicleWheel3D3" instance=ExtResource("6_dust")]
+
 [node name="VehicleWheel3D4" type="VehicleWheel3D" parent="." unique_id=1532257134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1045884, 0.5111592, -1.611684)
 use_as_traction = true
@@ -250,6 +260,8 @@ use_as_traction = true
 [node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D4" unique_id=711710447]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_1c2mv")
+
+[node name="Dust" parent="VehicleWheel3D4" instance=ExtResource("6_dust")]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1381914966]
 physics_interpolation_mode = 2

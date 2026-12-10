@@ -2,8 +2,13 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<<< HEAD:assets/cars/player-car/SM_Wheel_Overdriver_Car_texturing_BODY_BaseColor.png.import
 uid="uid://b22eg2u3gh613"
 path.s3tc="res://.godot/imported/SM_Wheel_Overdriver_Car_texturing_BODY_BaseColor.png-7bd3c157b918b003cafd6de90a15bd90.s3tc.ctex"
+========
+uid="uid://bmi0jegncxygi"
+path.s3tc="res://.godot/imported/sand_puff.svg-a6f6c8f1c28abe25c1df71fbce02baea.s3tc.ctex"
+>>>>>>>> HUD-UI:entities/sand_puff.svg.import
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +19,13 @@ generator_parameters={
 
 [deps]
 
+<<<<<<<< HEAD:assets/cars/player-car/SM_Wheel_Overdriver_Car_texturing_BODY_BaseColor.png.import
 source_file="res://assets/cars/player-car/SM_Wheel_Overdriver_Car_texturing_BODY_BaseColor.png"
 dest_files=["res://.godot/imported/SM_Wheel_Overdriver_Car_texturing_BODY_BaseColor.png-7bd3c157b918b003cafd6de90a15bd90.s3tc.ctex"]
+========
+source_file="res://entities/sand_puff.svg"
+dest_files=["res://.godot/imported/sand_puff.svg-a6f6c8f1c28abe25c1df71fbce02baea.s3tc.ctex"]
+>>>>>>>> HUD-UI:entities/sand_puff.svg.import
 
 [params]
 

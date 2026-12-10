@@ -1,8 +1,8 @@
 shader_type spatial;
 render_mode cull_front, unshaded, shadows_disabled;
 
-uniform vec4 ink : source_color = vec4(0.18, 0.12, 0.12, 1.0);
-uniform float width_pixels = 1.2;
+uniform vec4 ink : source_color = vec4(0.37, 0.25, 0.16, 0.40);
+uniform float width_pixels = 0.8;
 
 void vertex() {
 	vec4 clip = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
@@ -13,4 +13,5 @@ void vertex() {
 
 void fragment() {
 	ALBEDO = ink.rgb;
+	ALPHA = ink.a;
 }

@@ -27,7 +27,7 @@ func _physics_process(delta: float) -> void:
 
 	var travel_direction := ground_velocity.normalized()
 	var outward := car.global_basis.x.slide(normal).normalized() * wheel_side
-	var slide := car.dust_slide_strength
+	var slide := car.drift_intensity
 	var plume := car.dust_plume_strength
 	# At speed the widening spray angles into the truck's wake.
 	var kick := normal + outward * lerpf(0.10, -0.32, plume) - travel_direction * 0.85

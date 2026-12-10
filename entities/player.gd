@@ -50,11 +50,12 @@ func _process(delta : float) -> void:
 	var mouse_pos := get_viewport().get_mouse_position()
 	var origin := camera.project_ray_origin(mouse_pos)
 	var end := origin + camera.project_ray_normal(mouse_pos) * 2000
+	
 	var hit := get_world_3d().direct_space_state.intersect_ray(
 		PhysicsRayQueryParameters3D.create(origin, end)
 	)
 	
-	Global.mouse_world_position = hit.position
+	if hit: Global.mouse_world_position = hit.position
 
 func _physics_process(delta: float) -> void:
 	steering = move_toward(steering, Input.get_axis("turn_right", "turn_left") * steer, delta * steering_speed)

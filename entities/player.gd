@@ -12,11 +12,18 @@ var current_health: int
 var can_interact: bool = false
 var current_interactable: Interactable
 var installed_weapons: Dictionary[String, Node3D] = {}
-var selected_weapon : String
+var weapon_ui_slot : Dictionary[int, String] = {}
+var selected_weapon : BaseWeapon
 
 @onready var prompt_ui: Control = $CanvasLayer/PromptUI
 @onready var prompt_label: Label = $CanvasLayer/PromptUI/PanelContainer/VBoxContainer/PromptLabel
 @onready var shop_ui: Control = $CanvasLayer/ShopUI
+@export var bullet:PackedScene
+
+@export_category("Nodes")
+@export var place_ctx:PlaceContext
+@export var weapon_barrel:Node3D
+@export var weapon_direction:Node3D
 
 func _ready() -> void:
 	update_values()
@@ -38,12 +45,6 @@ func _unhandled_key_input(_event: InputEvent) -> void:
 		current_interactable.interact(shop_ui)
 
 
-@export var bullet:PackedScene
-
-@export_category("Nodes")
-@export var place_ctx:PlaceContext
-@export var weapon_barrel:Node3D
-@export var weapon_direction:Node3D
 
 func _process(delta : float) -> void:
 	var camera : Camera3D = place_ctx.camera
@@ -55,6 +56,18 @@ func _process(delta : float) -> void:
 	)
 	
 	Global.mouse_world_position = hit.position
+
+func handle_weapon_selection() -> void:
+	if Input.is_action_just_pressed("1") && weapon_ui_slot[1]:
+		selected_weapon = weapon_slots[weapon_ui_slot[1]].get_children()[0]
+	if Input.is_action_just_pressed("2") && weapon_ui_slot[2]:
+		selected_weapon = weapon_slots[weapon_ui_slot[2]].get_children()[0]
+	if Input.is_action_just_pressed("3") && weapon_ui_slot[3]:
+		selected_weapon = weapon_slots[weapon_ui_slot[3]].get_children()[0]
+	if Input.is_action_just_pressed("4") && weapon_ui_slot[4]:
+		selected_weapon = weapon_slots[weapon_ui_slot[4]].get_children()[0]
+	if Input.is_action_just_pressed("5") && weapon_ui_slot[5]:
+		selected_weapon = weapon_slots[weapon_ui_slot[5]].get_children()[0]
 
 func _physics_process(delta: float) -> void:
 	steering = move_toward(steering, Input.get_axis("turn_right", "turn_left") * steer, delta * steering_speed)

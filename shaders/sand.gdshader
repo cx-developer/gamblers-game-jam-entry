@@ -16,7 +16,6 @@ float value_noise(vec2 p) {
     vec2 cell = floor(p);
     vec2 f = fract(p);
 
-    // Smooth interpolation within each grid cell.
     f = f * f * (3.0 - 2.0 * f);
 
     float a = hash21(cell);

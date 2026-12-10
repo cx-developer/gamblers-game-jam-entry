@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://c72uvt1j02p78" path="res://weapons/submachine_gun.tscn" id="9_cf4he"]
 [ext_resource type="PackedScene" uid="uid://cpl4exy8vut4a" path="res://weapons/tar_gun.tscn" id="10_pduck"]
 [ext_resource type="PackedScene" uid="uid://cx1rcnvn3bvtf" path="res://weapons/tow_harpoon.tscn" id="11_sy3ls"]
+[ext_resource type="PackedScene" uid="uid://2g4ewo78gfsa" path="res://weapons/pistol.tscn" id="12_ttbd2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accj7"]
 resource_name = "BODY"
@@ -116,8 +117,9 @@ mass = 1500.0
 center_of_mass_mode = 1
 script = ExtResource("1_hqm4q")
 weapon_scenes = Dictionary[String, PackedScene]({
-"weapon1": ExtResource("4_0c4rm"),
+"weapon1": ExtResource("12_ttbd2"),
 "weapon10": ExtResource("11_sy3ls"),
+"weapon11": ExtResource("4_0c4rm"),
 "weapon2": ExtResource("3_s4pgu"),
 "weapon3": ExtResource("4_ttbd2"),
 "weapon4": ExtResource("4_vpiuv"),
@@ -128,8 +130,9 @@ weapon_scenes = Dictionary[String, PackedScene]({
 "weapon9": ExtResource("10_pduck")
 })
 weapon_slots = {
-"weapon1": NodePath("TurretPositions/Energy weapon"),
+"weapon1": NodePath("TurretPositions/pistol"),
 "weapon10": NodePath("TurretPositions/tow harpoon"),
+"weapon11": NodePath("TurretPositions/Energy weapon"),
 "weapon2": NodePath("TurretPositions/Grenade launcher"),
 "weapon3": NodePath("TurretPositions/Heavy machine gun"),
 "weapon4": NodePath("TurretPositions/Incendiary weapon"),
@@ -233,6 +236,7 @@ monitorable = false
 shape = SubResource("BoxShape3D_vpiuv")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2111731478]
+visible = false
 
 [node name="DebugUI" type="Control" parent="CanvasLayer" unique_id=452755335]
 layout_mode = 3

@@ -35,7 +35,7 @@ var owned_weapons: Dictionary[String, bool] = {
 }
 
 var weapon_names: Dictionary[String, String] = {
-	"weapon1": "Energy weapon",
+	"weapon1": "Pistol",
 	"weapon2": "Grenade launcher",
 	"weapon3": "Heavy machine gun",
 	"weapon4": "Incendiary weapon",
@@ -45,7 +45,7 @@ var weapon_names: Dictionary[String, String] = {
 	"weapon8": "Submachine gun",
 	"weapon9": "Tar gun",
 	"weapon10": "Tow harpoon",
-	"weapon11": "empty" #TODO Replace with weapon name when it gets added
+	"weapon11": "Energy Weapon" #TODO Replace with weapon name when it gets added
 }
 
 

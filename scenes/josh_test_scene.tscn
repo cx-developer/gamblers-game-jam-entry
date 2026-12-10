@@ -29,9 +29,10 @@ size = Vector2(1000, 1000)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_uq21c"]
 
-[node name="JoshTestScene" type="Node3D" unique_id=1875401842 node_paths=PackedStringArray("bullets", "camera")]
+[node name="JoshTestScene" type="Node3D" unique_id=1875401842 node_paths=PackedStringArray("bullets", "player", "camera")]
 script = ExtResource("1_dkcjq")
 bullets = NodePath("SubViewportContainer/SubViewport/Node3D")
+player = NodePath("SubViewportContainer/SubViewport/Player")
 camera = NodePath("SubViewportContainer/SubViewport/FramedCamera/Camera3D")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=583256304]
@@ -77,11 +78,11 @@ target = NodePath("../Player")
 [node name="Node3D" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=236723984]
 
 [node name="Player" parent="SubViewportContainer/SubViewport" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots", "place_ctx") instance=ExtResource("3_u2dfc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.131034, 0)
 mass = 300.0
 weapon_slots = {
-"weapon1": NodePath("TurretPositions/Energy weapon"),
+"weapon1": NodePath("TurretPositions/pistol"),
 "weapon10": NodePath("TurretPositions/tow harpoon"),
+"weapon11": NodePath("TurretPositions/Energy weapon"),
 "weapon2": NodePath("TurretPositions/Grenade launcher"),
 "weapon3": NodePath("TurretPositions/Heavy machine gun"),
 "weapon4": NodePath("TurretPositions/Incendiary weapon"),

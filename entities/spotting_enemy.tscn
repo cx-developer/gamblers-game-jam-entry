@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cfxtqiqtqwdok"]
+
+[ext_resource type="Script" uid="uid://c83gvi7v51k6n" path="res://entities/enemy.gd" id="1_aj6kp"]
+[ext_resource type="Texture2D" uid="uid://t04jtjktigw" path="res://icon.svg" id="2_pp0rx"]
+[ext_resource type="Script" uid="uid://vjahw4gxlxoa" path="res://nodes/hurtbox.gd" id="3_pp0rx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7g5j"]
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("2_pp0rx")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n87sp"]
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1540411463 node_paths=PackedStringArray("ground_ray_cast", "nav_agent", "nav_agent_update_timer")]
+script = ExtResource("1_aj6kp")
+ground_ray_cast = NodePath("GroundRaycast")
+nav_agent = NodePath("NavigationAgent3D")
+nav_agent_update_timer = NodePath("NavigationAgent3D/Timer")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=506031385]
+material = SubResource("StandardMaterial3D_p7g5j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1964376933]
+shape = SubResource("BoxShape3D_n87sp")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1982578631]
+avoidance_enabled = true
+
+[node name="Timer" type="Timer" parent="NavigationAgent3D" unique_id=1519658809]
+wait_time = 0.3
+
+[node name="GroundRaycast" type="RayCast3D" parent="." unique_id=1640763210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1665212655]
+script = ExtResource("3_pp0rx")
+metadata/_custom_type_script = "uid://vjahw4gxlxoa"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=269128735]
+shape = SubResource("BoxShape3D_n87sp")

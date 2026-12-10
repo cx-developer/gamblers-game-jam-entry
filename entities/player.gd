@@ -84,7 +84,6 @@ func install_weapon(weapon_id: String) -> void:
 	var weapon: Node3D = weapon_scene.instantiate()
 	
 	weapon_slot.add_child(weapon)
-	#weapon.global_position = weapon_slot.global_position
 	
 	installed_weapons[weapon_id] = weapon
 

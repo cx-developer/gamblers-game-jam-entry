@@ -1,6 +1,5 @@
 extends Control
 
-
 var shop_prices: Dictionary[String, int] = {
 	"power": 10,
 	"health": 5,
@@ -16,7 +15,6 @@ var shop_prices: Dictionary[String, int] = {
 	"weapon11": 500
 }
 
-
 func buy_weapon(weapon_id: String):
 	if GameState.owned_weapons_count >= GameState.max_weapon_count:
 		print("Too many weapons owned") #TODO Add message on screen
@@ -30,7 +28,6 @@ func buy_weapon(weapon_id: String):
 		GameState.add_weapon(weapon_id)
 	else:
 		print("Not enough scrap") #TODO Add message on screen
-
 
 func sell_weapon(weapon_id: String):
 	if !GameState.get_weapon_ownership(weapon_id):
@@ -128,7 +125,6 @@ func _on_weapon_button_3_gui_input(event: InputEvent) -> void:
 		buy_weapon("weapon4")
 	elif event.button_index == MOUSE_BUTTON_RIGHT:
 		sell_weapon("weapon4")
-
 
 func _on_weapon_button_4_gui_input(event: InputEvent) -> void:
 	if event is not InputEventMouseButton:

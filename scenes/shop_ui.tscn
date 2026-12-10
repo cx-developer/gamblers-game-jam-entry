@@ -76,70 +76,70 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 button_mask = 3
-text = "Weapon 1"
+text = "Grenade launcher"
 
 [node name="WeaponButton2" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=653284702]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 button_mask = 3
-text = "Weapon 2"
+text = "Heavy machine gun"
 
 [node name="WeaponButton3" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1008404220]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 button_mask = 3
-text = "Weapon 3"
+text = "Incendiary weapon"
 
 [node name="WeaponButton4" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1813998633]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 button_mask = 3
-text = "Weapon 4"
+text = "Rocket launcher"
 
 [node name="WeaponButton5" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=424465941]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 button_mask = 3
-text = "Weapon 5"
+text = "Shotgun"
 
 [node name="WeaponButton6" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1164202000]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 button_mask = 3
-text = "Weapon 6"
+text = "Sniper Rifle"
 
 [node name="WeaponButton7" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=69376226]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 button_mask = 3
-text = "Weapon 7"
+text = "Submachine Gun"
 
 [node name="WeaponButton8" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=450945227]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 button_mask = 3
-text = "Weapon 8"
+text = "Tar Gun"
 
 [node name="WeaponButton9" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=280507371]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 button_mask = 3
-text = "Weapon 9"
+text = "Tow harpoon"
 
 [node name="WeaponButton10" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1474098771]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 button_mask = 3
-text = "Weapon 10"
+text = "Tow harpoon"
 
 [connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/PowerButton" to="." method="_on_power_button_gui_input"]
 [connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/HealthButton" to="." method="_on_health_button_gui_input"]

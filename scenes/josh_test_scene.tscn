@@ -6,8 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://cfcf4dmjirx3e" path="res://entities/player_new.tscn" id="3_u2dfc"]
 [ext_resource type="PackedScene" uid="uid://cv8mo0lkml1wk" path="res://scenes/shop_area.tscn" id="5_u2dfc"]
 [ext_resource type="PackedScene" uid="uid://cqw4nhm17vj7" path="res://entities/enemy.tscn" id="6_khros"]
-[ext_resource type="PackedScene" uid="uid://m0w6hiosth1u" path="res://nodes/bullet.tscn" id="6_uq21c"]
-[ext_resource type="PackedScene" uid="uid://2g4ewo78gfsa" path="res://weapons/pistol.tscn" id="7_raqn3"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_8a1ph"]
 noise_type = 5
@@ -31,53 +29,68 @@ size = Vector2(1000, 1000)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_uq21c"]
 
-[node name="JoshTestScene" type="Node3D" unique_id=1875401842 node_paths=PackedStringArray("bullets", "player", "camera")]
+[node name="JoshTestScene" type="Node3D" unique_id=1875401842 node_paths=PackedStringArray("bullets", "camera")]
 script = ExtResource("1_dkcjq")
-bullets = NodePath("Node3D")
-player = NodePath("Player")
-camera = NodePath("FramedCamera/Camera3D")
+bullets = NodePath("SubViewportContainer/SubViewport/Node3D")
+camera = NodePath("SubViewportContainer/SubViewport/FramedCamera/Camera3D")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1592789580]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=583256304]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1893603817]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=1592789580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36492348, 0)
 mesh = SubResource("PlaneMesh_dkcjq")
 
-[node name="FramedCamera" parent="." unique_id=999882176 node_paths=PackedStringArray("player") instance=ExtResource("2_d7py6")]
+[node name="FramedCamera" parent="SubViewportContainer/SubViewport" unique_id=999882176 node_paths=PackedStringArray("player") instance=ExtResource("2_d7py6")]
 player = NodePath("../Player")
 
-[node name="Camera3D" parent="FramedCamera" index="1" unique_id=1249504341]
-transform = Transform3D(-0.86287576, 0.4141139, -0.28975, -4.7582405e-09, 0.57329005, 0.8193525, 0.50541604, 0.7069994, -0.49467808, -17.825382, 43.018738, -18.524532)
-fov = 26.9
+[node name="Camera3D" parent="SubViewportContainer/SubViewport/FramedCamera" index="1" unique_id=1249504341]
+transform = Transform3D(-0.7144728, 0.5731306, -0.40131038, 0, 0.57357645, 0.81915206, 0.6996633, 0.5852618, -0.40980476, -14.001923, 29.70309, -14.732318)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1053704933]
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewportContainer/SubViewport" unique_id=1053704933]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1009614612]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/StaticBody3D" unique_id=1009614612]
 shape = SubResource("WorldBoundaryShape3D_uq21c")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1426780859]
-transform = Transform3D(0.8416888, 0.26466832, -0.4706492, 0, 0.8716324, 0.49016017, 0.53996295, -0.41256234, 0.73364323, 0, 0, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=1426780859]
+transform = Transform3D(0.8416888, 0.26466832, -0.47064918, 0, 0.8716324, 0.4901602, 0.53996295, -0.41256234, 0.73364323, 0, 0, 0)
 light_color = Color(1, 0.972549, 0.8, 1)
 shadow_enabled = true
 
-[node name="Player" parent="." unique_id=1592271742 node_paths=PackedStringArray("weapon_slots", "place_ctx") instance=ExtResource("3_u2dfc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3280258, 0)
-mass = 300.0
-weapon_scenes = Dictionary[String, PackedScene]({
-"weapon1": ExtResource("7_raqn3")
-})
-weapon_slots = {
-"weapon1": NodePath("TurretPositions/pistol")
-}
-bullet = ExtResource("6_uq21c")
-place_ctx = NodePath("..")
+[node name="ShopArea" parent="SubViewportContainer/SubViewport" unique_id=1768783372 instance=ExtResource("5_u2dfc")]
 
-[node name="ShopArea" parent="." unique_id=1768783372 instance=ExtResource("5_u2dfc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 61.280563)
-
-[node name="Enemy" parent="." unique_id=1540411463 node_paths=PackedStringArray("target") instance=ExtResource("6_khros")]
+[node name="Enemy" parent="SubViewportContainer/SubViewport" unique_id=1540411463 node_paths=PackedStringArray("target") instance=ExtResource("6_khros")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.709461, 0.5, -35.763702)
 target = NodePath("../Player")
 
-[node name="Node3D" type="Node3D" parent="." unique_id=236723984]
+[node name="Node3D" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=236723984]
 
-[editable path="FramedCamera"]
-[editable path="Player"]
+[node name="Player" parent="SubViewportContainer/SubViewport" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots", "place_ctx") instance=ExtResource("3_u2dfc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.131034, 0)
+mass = 300.0
+weapon_slots = {
+"weapon1": NodePath("TurretPositions/Energy weapon"),
+"weapon10": NodePath("TurretPositions/tow harpoon"),
+"weapon2": NodePath("TurretPositions/Grenade launcher"),
+"weapon3": NodePath("TurretPositions/Heavy machine gun"),
+"weapon4": NodePath("TurretPositions/Incendiary weapon"),
+"weapon5": NodePath("TurretPositions/Rocket launcher"),
+"weapon6": NodePath("TurretPositions/Shotgun"),
+"weapon7": NodePath("TurretPositions/Sniper rifle "),
+"weapon8": NodePath("TurretPositions/submachine gun"),
+"weapon9": NodePath("TurretPositions/tar gun")
+}
+place_ctx = NodePath("../../..")
+
+[editable path="SubViewportContainer/SubViewport/FramedCamera"]

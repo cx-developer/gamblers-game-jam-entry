@@ -2,10 +2,20 @@
 
 [ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="1_hqm4q"]
 [ext_resource type="Texture2D" uid="uid://ggs3r0y1oxao" path="res://assets/cars/player-car/SM_Car_Overdriver_Car_texturing_BODY_Emissive.png" id="3_0c4rm"]
+[ext_resource type="PackedScene" uid="uid://cmx8w5cdptoat" path="res://weapons/grenade_launcher.tscn" id="3_s4pgu"]
+[ext_resource type="PackedScene" uid="uid://c2jkoxnhvnfj5" path="res://weapons/energy_weapon.tscn" id="4_0c4rm"]
 [ext_resource type="Texture2D" uid="uid://b22eg2u3gh613" path="res://assets/cars/player-car/SM_Wheel_Overdriver_Car_texturing_BODY_BaseColor.png" id="4_lfke3"]
+[ext_resource type="PackedScene" uid="uid://dpormoksostsx" path="res://weapons/heavy_machine_gun.tscn" id="4_ttbd2"]
+[ext_resource type="PackedScene" uid="uid://8ygo5qi738eb" path="res://weapons/incendiary.tscn" id="4_vpiuv"]
 [ext_resource type="Texture2D" uid="uid://cdoaq88wrgj5g" path="res://assets/cars/player-car/SM_Wheel_Overdriver_Car_texturing_BODY_Emissive.png" id="5_vpiuv"]
 [ext_resource type="Script" uid="uid://d3m72tfwwcfm1" path="res://scripts/debug_ui.gd" id="6_0c4rm"]
-[ext_resource type="Script" uid="uid://ofdsi4kpisrr" path="res://scripts/shop_ui.gd" id="7_lfke3"]
+[ext_resource type="PackedScene" uid="uid://glwv4uxkyt7y" path="res://scenes/shop_ui.tscn" id="6_1i3cp"]
+[ext_resource type="PackedScene" uid="uid://dxy4tydlig7oi" path="res://weapons/rocket_launcher.tscn" id="6_5661n"]
+[ext_resource type="PackedScene" uid="uid://rblenuwpeo6u" path="res://weapons/shotgun.tscn" id="7_rxkba"]
+[ext_resource type="PackedScene" uid="uid://bryb736ugi54e" path="res://weapons/sniper_rifle.tscn" id="8_g6msb"]
+[ext_resource type="PackedScene" uid="uid://c72uvt1j02p78" path="res://weapons/submachine_gun.tscn" id="9_cf4he"]
+[ext_resource type="PackedScene" uid="uid://cpl4exy8vut4a" path="res://weapons/tar_gun.tscn" id="10_pduck"]
+[ext_resource type="PackedScene" uid="uid://cx1rcnvn3bvtf" path="res://weapons/tow_harpoon.tscn" id="11_sy3ls"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accj7"]
 resource_name = "BODY"
@@ -101,10 +111,34 @@ shadow_mesh = SubResource("ArrayMesh_gfy1x")
 [sub_resource type="BoxShape3D" id="BoxShape3D_vpiuv"]
 size = Vector3(2.386559, 1.545105, 5.0970325)
 
-[node name="Player" type="VehicleBody3D" unique_id=1592271742]
+[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots")]
 mass = 1500.0
 center_of_mass_mode = 1
 script = ExtResource("1_hqm4q")
+weapon_scenes = Dictionary[String, PackedScene]({
+"weapon1": ExtResource("4_0c4rm"),
+"weapon10": ExtResource("11_sy3ls"),
+"weapon2": ExtResource("3_s4pgu"),
+"weapon3": ExtResource("4_ttbd2"),
+"weapon4": ExtResource("4_vpiuv"),
+"weapon5": ExtResource("6_5661n"),
+"weapon6": ExtResource("7_rxkba"),
+"weapon7": ExtResource("8_g6msb"),
+"weapon8": ExtResource("9_cf4he"),
+"weapon9": ExtResource("10_pduck")
+})
+weapon_slots = {
+"weapon1": NodePath("TurretPositions/Energy weapon"),
+"weapon10": NodePath("TurretPositions/tow harpoon"),
+"weapon2": NodePath("TurretPositions/Grenade launcher"),
+"weapon3": NodePath("TurretPositions/Heavy machine gun"),
+"weapon4": NodePath("TurretPositions/Incendiary weapon"),
+"weapon5": NodePath("TurretPositions/Rocket launcher"),
+"weapon6": NodePath("TurretPositions/Shotgun"),
+"weapon7": NodePath("TurretPositions/Sniper rifle "),
+"weapon8": NodePath("TurretPositions/submachine gun"),
+"weapon9": NodePath("TurretPositions/tar gun")
+}
 
 [node name="BODY" type="MeshInstance3D" parent="." unique_id=548858248]
 transform = Transform3D(0, -8.9938265e-11, -0.0020575477, -0.0020575477, 0, 0, 0, 0.0020575477, -8.9938265e-11, -2.1756965e-07, 1.502681, 3.0574713)
@@ -129,7 +163,7 @@ transform = Transform3D(-4.8082527e-10, 0, -0.011, 0, 0.011, 0, 0.011, 0, -4.808
 transform = Transform3D(-0.010999999, 0, -1.4861281e-09, 0, 0.011, 0, 1.4861281e-09, 0, -0.010999999, 0.84402233, 2.2599034, -2.5818737)
 
 [node name="Heavy machine gun" type="Marker3D" parent="TurretPositions" unique_id=1416544388]
-transform = Transform3D(-0.010999999, 0, -1.4861281e-09, 0, 0.011, 0, 1.4861281e-09, 0, -0.010999999, 1.7247899e-09, 2.4730604, -0.03945859)
+transform = Transform3D(-0.010999999, 0, -1.6609537e-09, 0, 0.011, 0, 1.6609537e-09, 0, -0.010999999, 1.7247899e-09, 2.4730604, -0.03945859)
 
 [node name="Incendiary weapon" type="Marker3D" parent="TurretPositions" unique_id=479483766]
 transform = Transform3D(-0.011, 0, 4.8082527e-10, 0, 0.011, 0, -4.8082527e-10, 0, -0.011, 0.36418143, 1.0631447, 4.3178167)
@@ -263,131 +297,8 @@ alignment = 1
 layout_mode = 2
 text = "Press E to interact"
 
-[node name="ShopUI" type="Control" parent="CanvasLayer" unique_id=315415086]
+[node name="ShopUI" parent="CanvasLayer" unique_id=398490992 instance=ExtResource("6_1i3cp")]
 visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("7_lfke3")
-
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/ShopUI" unique_id=1151617060]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -206.0
-offset_top = -212.0
-offset_right = 206.0
-offset_bottom = 106.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ShopUI/PanelContainer" unique_id=541333413]
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_scale = Vector2(0.9, 0.9)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer" unique_id=1096087555]
-layout_mode = 2
-
-[node name="ShopLabel" type="Label" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/VBoxContainer" unique_id=1249849643]
-layout_mode = 2
-text = "This is the most amazing shop ever"
-horizontal_alignment = 1
-
-[node name="GridContainer" type="GridContainer" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer" unique_id=1483579308]
-layout_mode = 2
-size_flags_vertical = 3
-columns = 3
-
-[node name="PowerButton" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=550959217]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Buy power"
-
-[node name="HealthButton" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=1762592016]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Buy health"
-
-[node name="WeaponButton1" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=791069015]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Weapon 1"
-
-[node name="WeaponButton2" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=494971640]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Weapon 2"
-
-[node name="WeaponButton3" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=671129411]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Weapon 3"
-
-[node name="WeaponButton4" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=811739029]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Weapon 4"
-
-[node name="WeaponButton5" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=624478981]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Weapon 5"
-
-[node name="WeaponButton6" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=671504968]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Weapon 6"
-
-[node name="WeaponButton7" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=967670468]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Weapon 7"
-
-[node name="WeaponButton8" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=1795229851]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Weapon 8"
-
-[node name="WeaponButton9" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=89939024]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Weapon 9"
-
-[node name="WeaponButton10" type="Button" parent="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer" unique_id=396033031]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Weapon 10"
 
 [connection signal="area_entered" from="InteractArea3D" to="." method="_on_interact_area_3d_area_entered"]
 [connection signal="area_exited" from="InteractArea3D" to="." method="_on_interact_area_3d_area_exited"]
-[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/PowerButton" to="CanvasLayer/ShopUI" method="_on_power_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/HealthButton" to="CanvasLayer/ShopUI" method="_on_health_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/WeaponButton1" to="CanvasLayer/ShopUI" method="_on_weapon_button_1_pressed"]
-[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/WeaponButton2" to="CanvasLayer/ShopUI" method="_on_weapon_button_2_pressed"]
-[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/WeaponButton3" to="CanvasLayer/ShopUI" method="_on_weapon_button_3_pressed"]
-[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/WeaponButton4" to="CanvasLayer/ShopUI" method="_on_weapon_button_4_pressed"]
-[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/WeaponButton5" to="CanvasLayer/ShopUI" method="_on_weapon_button_5_pressed"]
-[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/WeaponButton6" to="CanvasLayer/ShopUI" method="_on_weapon_button_6_pressed"]
-[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/WeaponButton7" to="CanvasLayer/ShopUI" method="_on_weapon_button_7_pressed"]
-[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/WeaponButton8" to="CanvasLayer/ShopUI" method="_on_weapon_button_8_pressed"]
-[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/WeaponButton9" to="CanvasLayer/ShopUI" method="_on_weapon_button_9_pressed"]
-[connection signal="pressed" from="CanvasLayer/ShopUI/PanelContainer/VBoxContainer/GridContainer/WeaponButton10" to="CanvasLayer/ShopUI" method="_on_weapon_button_10_pressed"]

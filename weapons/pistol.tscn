@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://2g4ewo78gfsa"]
 
-[ext_resource type="Script" uid="uid://dfewlt5ayroso" path="res://pistol.gd" id="1_1ohd4"]
+[ext_resource type="Script" uid="uid://dfewlt5ayroso" path="res://weapons/pistol.gd" id="1_1ohd4"]
 [ext_resource type="Texture2D" uid="uid://d0eukchcajmxp" path="res://assets/cars/player-car/weapons/SM_Pistol_Overdriver_Car_texturing_WEAPONS_BaseColor.png" id="2_5icxk"]
 [ext_resource type="PackedScene" uid="uid://b4pc4osdcr72h" path="res://weapons/bullets/pistol_bullet.tscn" id="2_f30ot"]
 

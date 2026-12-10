@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://tfpcuhypvtep"]
 
 [ext_resource type="PackedScene" uid="uid://dvdaoo1xhpxdd" path="res://test_level.tscn" id="1_t2nh1"]
-[ext_resource type="Texture2D" uid="uid://cfx0hajkh4xol" path="res://Sprite-0002.png" id="2_rbxnt"]
+[ext_resource type="Texture2D" uid="uid://cfx0hajkh4xol" path="res://assets/ui/Sprite-0002.png" id="2_rbxnt"]
 
 [node name="SubViewportContainer" type="SubViewportContainer" unique_id=1122763293]
 texture_filter = 1

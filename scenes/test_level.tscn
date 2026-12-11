@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="2_tmr53"]
 [ext_resource type="Texture2D" uid="uid://jux3woyucb4o" path="res://entities/dust_puff.png" id="3_qcd3b"]
 [ext_resource type="Texture2D" uid="uid://c1xrtqe1patsk" path="res://assets/testingHUD.png" id="4_88ety"]
+[ext_resource type="Texture2D" uid="uid://cqvh3w5afsqs" path="res://assets/tire_trail.png" id="4_tmr53"]
 
 [sub_resource type="Gradient" id="Gradient_gbhdq"]
 offsets = PackedFloat32Array(0, 0.45348838, 1)
@@ -272,6 +273,27 @@ billboard_keep_scale = true
 [sub_resource type="QuadMesh" id="DustPuff"]
 material = SubResource("DustMaterial")
 
+[sub_resource type="Gradient" id="Gradient_tmr53"]
+colors = PackedColorArray(1, 1, 1, 0.45490196, 1, 1, 1, 0.16862746)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qcd3b"]
+gradient = SubResource("Gradient_tmr53")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3gngh"]
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_qcd3b")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d0u6y"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.2509804)
+albedo_texture = ExtResource("4_tmr53")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_57qmd"]
+material = SubResource("StandardMaterial3D_d0u6y")
+size = Vector2(0.8, 1.5)
+
 [node name="SubViewportContainer" type="SubViewportContainer" unique_id=1122763293]
 texture_filter = 1
 anchors_preset = 15
@@ -290,7 +312,7 @@ render_target_update_mode = 4
 [node name="TestLevel" type="Node3D" parent="SubViewport" unique_id=961388499]
 
 [node name="SandFloor" type="CSGBox3D" parent="SubViewport/TestLevel" unique_id=635938727]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48608398, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.686084, 0)
 use_collision = true
 size = Vector3(1000, 0.97216797, 1000)
 material = SubResource("SandMaterial")
@@ -362,7 +384,7 @@ process_material = SubResource("DustMotion")
 draw_pass_1 = SubResource("DustPuff")
 
 [node name="RightDust" type="GPUParticles3D" parent="SubViewport/TestLevel/Car" unique_id=407900743]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.09, 0.15, -1.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.09, 0.14999998, -1.7)
 cast_shadow = 0
 emitting = false
 amount = 56
@@ -377,6 +399,22 @@ top_level = true
 projection = 1
 current = true
 size = 22.0
+
+[node name="LeftTrack" type="GPUParticles3D" parent="SubViewport/TestLevel/Car" unique_id=724139109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.4, -1.7)
+emitting = false
+amount = 200
+lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_3gngh")
+draw_pass_1 = SubResource("PlaneMesh_57qmd")
+
+[node name="RightTrack" type="GPUParticles3D" parent="SubViewport/TestLevel/Car" unique_id=1785451825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.4, -1.7)
+emitting = false
+amount = 200
+lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_3gngh")
+draw_pass_1 = SubResource("PlaneMesh_57qmd")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1574261918]
 

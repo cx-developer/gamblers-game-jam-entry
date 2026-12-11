@@ -15,6 +15,7 @@ func _physics_process(delta: float) -> void:
 		dust_ratio = 1.0
 	$LeftDust.amount_ratio = dust_ratio
 	$RightDust.amount_ratio = dust_ratio
-	
+	$LeftTrack.emitting = linear_velocity.length() > 1.0 and $VehicleWheel3D4.is_in_contact()
+	$RightTrack.emitting = linear_velocity.length() > 1.0 and $VehicleWheel3D4.is_in_contact()
 	
 	$Camera3D.global_position = global_position + Vector3(-14, 14, -14)

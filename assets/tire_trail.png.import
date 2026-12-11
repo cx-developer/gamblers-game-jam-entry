@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4m116xk7s8jn"
-path.s3tc="res://.godot/imported/images.jpg-828aec76970545e387c8e5ec74aa0b53.s3tc.ctex"
+uid="uid://cqvh3w5afsqs"
+path.s3tc="res://.godot/imported/tire_trail.png-44cdfae982f315405b2a39023456d738.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://images.jpg"
-dest_files=["res://.godot/imported/images.jpg-828aec76970545e387c8e5ec74aa0b53.s3tc.ctex"]
+source_file="res://assets/tire_trail.png"
+dest_files=["res://.godot/imported/tire_trail.png-44cdfae982f315405b2a39023456d738.s3tc.ctex"]
 
 [params]
 

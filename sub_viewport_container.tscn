@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://tfpcuhypvtep"]
-
-[ext_resource type="PackedScene" path="res://test_level.tscn" id="1_level"]
-
-[node name="SubViewportContainer" instance=ExtResource("1_level")]

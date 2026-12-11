@@ -1,18 +1,49 @@
-[gd_scene format=4 uid="uid://b4pmj8nclkb61"]
+[gd_scene format=4 uid="uid://dvdaoo1xhpxdd"]
 
-[ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="1_merdl"]
-[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_qly61"]
-[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_qsoyl"]
-[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_6nm46"]
-[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_i623q"]
-[ext_resource type="PackedScene" path="res://entities/rear_wheel_dust.tscn" id="6_dust"]
-[ext_resource type="Shader" uid="uid://bvu0jr8oa4jrx" path="res://entities/pickup_outline.gdshader" id="7_outline"]
+[ext_resource type="Texture2D" uid="uid://b88a8iykbaey4" path="res://assets/sand_details.png" id="1_x4b8f"]
+[ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="2_tmr53"]
+[ext_resource type="Texture2D" uid="uid://jux3woyucb4o" path="res://entities/dust_puff.png" id="3_qcd3b"]
+[ext_resource type="Texture2D" uid="uid://c1xrtqe1patsk" path="res://assets/testingHUD.png" id="4_88ety"]
+[ext_resource type="Texture2D" uid="uid://cqvh3w5afsqs" path="res://assets/tire_trail.png" id="4_tmr53"]
 
-[sub_resource type="ShaderMaterial" id="Material_outline"]
-render_priority = 0
-shader = ExtResource("7_outline")
-shader_parameter/ink = Color(0.37, 0.25, 0.16, 0.4)
-shader_parameter/width_pixels = 0.8
+[sub_resource type="Gradient" id="Gradient_gbhdq"]
+offsets = PackedFloat32Array(0, 0.45348838, 1)
+colors = PackedColorArray(0.78039217, 0.6039216, 0.5019608, 1, 0.8535089, 0.67335063, 0.56620055, 1, 0.9567848, 0.7750415, 0.6661231, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_y646j"]
+frequency = 0.015
+fractal_octaves = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sb12i"]
+height = 192
+noise = SubResource("FastNoiseLite_y646j")
+color_ramp = SubResource("Gradient_gbhdq")
+seamless = true
+seamless_blend_skirt = 0.592
+
+[sub_resource type="StandardMaterial3D" id="SandMaterial"]
+albedo_color = Color(0.85, 0.88, 0.9, 1)
+albedo_texture = SubResource("NoiseTexture2D_sb12i")
+metallic_specular = 0.0
+detail_enabled = true
+detail_albedo = ExtResource("1_x4b8f")
+uv1_scale = Vector3(55.046, 55.046, 1)
+texture_filter = 2
+
+[sub_resource type="Environment" id="DesertAir"]
+background_mode = 1
+background_color = Color(0.9, 0.84, 0.78, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.87, 0.95, 1)
+ambient_light_energy = 0.22
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.9, 0.84, 0.78, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 1.6
+fog_depth_begin = 46.0
+fog_depth_end = 160.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e0tqf"]
 resource_name = "body dark green"
@@ -206,142 +237,196 @@ top_radius = 0.36865234
 bottom_radius = 0.36865234
 height = 0.41448975
 
-[sub_resource type="Gradient" id="Gradient_lifetime"]
-offsets = PackedFloat32Array(0, 0.1, 0.45, 0.68, 0.86, 1)
-colors = PackedColorArray(1, 0.82, 0.68, 0.82, 0.99, 0.78, 0.63, 0.89, 0.93, 0.69, 0.55, 0.67, 0.84, 0.61, 0.49, 0.28, 0.82, 0.6, 0.49, 0.045, 0.82, 0.6, 0.49, 0)
+[sub_resource type="Gradient" id="Gradient_4ptq8"]
+colors = PackedColorArray(1, 1, 1, 0.84705883, 1, 1, 1, 0.3019608)
 
-[sub_resource type="GradientTexture1D" id="Texture_lifetime"]
-gradient = SubResource("Gradient_lifetime")
+[sub_resource type="GradientTexture1D" id="DustFade"]
+gradient = SubResource("Gradient_4ptq8")
 
-[sub_resource type="Curve" id="Curve_billow"]
-_data = [Vector2(0, 0.09), 0.0, 1.0, 0, 0, Vector2(0.24, 0.38), 1.5, 1.5, 0, 0, Vector2(0.64, 0.87), 0.65, 0.65, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 4
+[sub_resource type="Curve" id="DustGrowth"]
+_data = [Vector2(0, 0.1), 0.0, 1.1, 0, 0, Vector2(0.6, 0.88), 0.8, 0.8, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
 
-[sub_resource type="CurveTexture" id="Texture_billow"]
-curve = SubResource("Curve_billow")
+[sub_resource type="CurveTexture" id="DustScale"]
+curve = SubResource("DustGrowth")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6nm46"]
-resource_local_to_scene = true
-emission_shape = 3
-emission_box_extents = Vector3(1, 1, 1)
-angle_min = -24.0
-angle_max = 24.0
-direction = Vector3(0, 1, 0)
-spread = 7.0
-initial_velocity_min = 2.8
-initial_velocity_max = 4.8
-gravity = Vector3(0, -1.5, 0)
-damping_min = 1.6
-damping_max = 2.8
-scale_min = 0.95
-scale_max = 1.35
-scale_curve = SubResource("Texture_billow")
-color_ramp = SubResource("Texture_lifetime")
+[sub_resource type="ParticleProcessMaterial" id="DustMotion"]
+direction = Vector3(0, 0.8, -0.6)
+spread = 24.0
+initial_velocity_min = 0.8
+initial_velocity_max = 1.5
+gravity = Vector3(0, 0, 0)
+scale_min = 3.8
+scale_max = 5.0
+scale_curve = SubResource("DustScale")
+color_ramp = SubResource("DustFade")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i623q"]
-resource_local_to_scene = true
-emission_shape = 3
-emission_box_extents = Vector3(1, 1, 1)
-angle_min = -24.0
-angle_max = 24.0
-direction = Vector3(0, 1, 0)
-spread = 7.0
-initial_velocity_min = 2.8
-initial_velocity_max = 4.8
-gravity = Vector3(0, -1.5, 0)
-damping_min = 1.6
-damping_max = 2.8
-scale_min = 0.95
-scale_max = 1.35
-scale_curve = SubResource("Texture_billow")
-color_ramp = SubResource("Texture_lifetime")
+[sub_resource type="StandardMaterial3D" id="DustMaterial"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9209947, 0.92099464, 0.9209944, 0.35686275)
+albedo_texture = ExtResource("3_qcd3b")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
 
-[sub_resource type="Resource" id="Resource_qly61"]
-script = ExtResource("4_6nm46")
+[sub_resource type="QuadMesh" id="DustPuff"]
+material = SubResource("DustMaterial")
 
-[sub_resource type="Resource" id="Resource_qsoyl"]
-script = ExtResource("5_i623q")
-projection = 1
-size = 22.0
+[sub_resource type="Gradient" id="Gradient_tmr53"]
+colors = PackedColorArray(1, 1, 1, 0.45490196, 1, 1, 1, 0.16862746)
 
-[node name="Player" type="VehicleBody3D" unique_id=1592271742]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qcd3b"]
+gradient = SubResource("Gradient_tmr53")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3gngh"]
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_qcd3b")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d0u6y"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.2509804)
+albedo_texture = ExtResource("4_tmr53")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_57qmd"]
+material = SubResource("StandardMaterial3D_d0u6y")
+size = Vector2(0.8, 1.5)
+
+[node name="SubViewportContainer" type="SubViewportContainer" unique_id=1122763293]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1602860802]
+handle_input_locally = false
+size = Vector2i(360, 202)
+render_target_update_mode = 4
+
+[node name="TestLevel" type="Node3D" parent="SubViewport" unique_id=961388499]
+
+[node name="SandFloor" type="CSGBox3D" parent="SubViewport/TestLevel" unique_id=635938727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.686084, 0)
+use_collision = true
+size = Vector3(1000, 0.97216797, 1000)
+material = SubResource("SandMaterial")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport/TestLevel" unique_id=841058997]
+environment = SubResource("DesertAir")
+
+[node name="Sun" type="DirectionalLight3D" parent="SubViewport/TestLevel" unique_id=1510372257]
+transform = Transform3D(-0.5639851, -0.6203961, 0.54500407, 0, 0.6599831, 0.7512804, -0.8257849, 0.42371097, -0.37222064, 0, 0, 0)
+light_color = Color(1, 0.98, 0.95, 1)
+light_energy = 0.76
+shadow_enabled = true
+shadow_blur = 0.8
+directional_shadow_max_distance = 55.0
+
+[node name="Car" type="VehicleBody3D" parent="SubViewport/TestLevel" unique_id=1592271742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 mass = 60.0
-script = ExtResource("1_merdl")
-power = 600
+script = ExtResource("2_tmr53")
 
-[node name="Pickup2" type="MeshInstance3D" parent="." unique_id=273127831]
+[node name="Pickup2" type="MeshInstance3D" parent="SubViewport/TestLevel/Car" unique_id=273127831]
 transform = Transform3D(100.00001, 0, 0, 0, -4.3711393e-06, 100, 0, -100.00001, -4.371139e-06, 0, 0.6, 0)
-material_overlay = SubResource("Material_outline")
 mesh = SubResource("ArrayMesh_1c2mv")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1761379904]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewport/TestLevel/Car" unique_id=1761379904]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17004585, 1.2171693, 0.07167816)
 shape = SubResource("BoxShape3D_gxoi5")
 
-[node name="VehicleWheel3D" type="VehicleWheel3D" parent="." unique_id=1596758591]
+[node name="VehicleWheel3D" type="VehicleWheel3D" parent="SubViewport/TestLevel/Car" unique_id=1596758591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0006526, 0.5111592, 1.6121777)
 use_as_steering = true
 
-[node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D" unique_id=1350292958]
+[node name="Wheel" type="MeshInstance3D" parent="SubViewport/TestLevel/Car/VehicleWheel3D" unique_id=1350292958]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_1c2mv")
 
-[node name="VehicleWheel3D2" type="VehicleWheel3D" parent="." unique_id=1596892869]
+[node name="VehicleWheel3D2" type="VehicleWheel3D" parent="SubViewport/TestLevel/Car" unique_id=1596892869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0876403, 0.5111592, 1.6121777)
 use_as_steering = true
 
-[node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D2" unique_id=424672659]
+[node name="Wheel" type="MeshInstance3D" parent="SubViewport/TestLevel/Car/VehicleWheel3D2" unique_id=424672659]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_1c2mv")
 
-[node name="VehicleWheel3D3" type="VehicleWheel3D" parent="." unique_id=1753950327]
+[node name="VehicleWheel3D3" type="VehicleWheel3D" parent="SubViewport/TestLevel/Car" unique_id=1753950327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0876403, 0.5111592, -1.5770301)
 use_as_traction = true
 
-[node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D3" unique_id=973188712]
+[node name="Wheel" type="MeshInstance3D" parent="SubViewport/TestLevel/Car/VehicleWheel3D3" unique_id=973188712]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_1c2mv")
 
-[node name="Dust" parent="VehicleWheel3D3" unique_id=1132640992 instance=ExtResource("6_dust")]
-process_material = SubResource("ParticleProcessMaterial_6nm46")
-
-[node name="VehicleWheel3D4" type="VehicleWheel3D" parent="." unique_id=1532257134]
+[node name="VehicleWheel3D4" type="VehicleWheel3D" parent="SubViewport/TestLevel/Car" unique_id=1532257134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1045884, 0.5111592, -1.611684)
 use_as_traction = true
 
-[node name="Wheel" type="MeshInstance3D" parent="VehicleWheel3D4" unique_id=711710447]
+[node name="Wheel" type="MeshInstance3D" parent="SubViewport/TestLevel/Car/VehicleWheel3D4" unique_id=711710447]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_1c2mv")
 
-[node name="Dust" parent="VehicleWheel3D4" unique_id=1263650995 instance=ExtResource("6_dust")]
-process_material = SubResource("ParticleProcessMaterial_i623q")
+[node name="LeftDust" type="GPUParticles3D" parent="SubViewport/TestLevel/Car" unique_id=70078687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.15, -1.7)
+cast_shadow = 0
+emitting = false
+amount = 56
+lifetime = 0.85
+visibility_aabb = AABB(-90, -8, -90, 180, 16, 180)
+process_material = SubResource("DustMotion")
+draw_pass_1 = SubResource("DustPuff")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1381914966]
-physics_interpolation_mode = 2
-transform = Transform3D(-0.7071044, 0.4055778, -0.57922584, 0, 0.819148, 0.5735743, 0.7071044, 0.4055778, -0.57922584, -13.792279, 13.735764, -13.792278)
+[node name="RightDust" type="GPUParticles3D" parent="SubViewport/TestLevel/Car" unique_id=407900743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.09, 0.14999998, -1.7)
+cast_shadow = 0
+emitting = false
+amount = 56
+lifetime = 0.85
+visibility_aabb = AABB(-90, -8, -90, 180, 16, 180)
+process_material = SubResource("DustMotion")
+draw_pass_1 = SubResource("DustPuff")
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport/TestLevel/Car" unique_id=2031367780]
+transform = Transform3D(-0.7071036, 0.4082503, -0.57735276, 0, 0.81649643, 0.5773505, 0.70711, 0.4082466, -0.5773476, -14, 14, -14)
 top_level = true
 projection = 1
+current = true
 size = 22.0
 
-[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1898935853]
-process_priority = 300
-process_physics_priority = 300
-script = ExtResource("2_qly61")
-metadata/_custom_type_script = "uid://bd046eokvcnu2"
+[node name="LeftTrack" type="GPUParticles3D" parent="SubViewport/TestLevel/Car" unique_id=724139109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.4, -1.7)
+emitting = false
+amount = 200
+lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_3gngh")
+draw_pass_1 = SubResource("PlaneMesh_57qmd")
 
-[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=754350050 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(-0.7071044, 0.4055778, -0.57922584, 0, 0.819148, 0.5735743, 0.7071044, 0.4055778, -0.57922584, -13.792279, 13.735764, -13.792278)
-script = ExtResource("3_qsoyl")
-follow_mode = 6
-follow_target = NodePath("..")
-tween_resource = SubResource("Resource_qly61")
-camera_3d_resource = SubResource("Resource_qsoyl")
-follow_offset = Vector3(-8, 8, -8)
-follow_distance = 10.0
-vertical_rotation_offset = 0.6108652381980153
-horizontal_rotation_offset = 2.356194490192345
-spring_length = 10.0
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()
-metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+[node name="RightTrack" type="GPUParticles3D" parent="SubViewport/TestLevel/Car" unique_id=1785451825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.4, -1.7)
+emitting = false
+amount = 200
+lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_3gngh")
+draw_pass_1 = SubResource("PlaneMesh_57qmd")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1574261918]
+
+[node name="Overlay" type="TextureRect" parent="HUD" unique_id=1630648733]
+z_index = 1
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_88ety")
+expand_mode = 1
+stretch_mode = 5

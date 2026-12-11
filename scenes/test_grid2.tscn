@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b80d5oge0sk7k"]
+
+[ext_resource type="Shader" uid="uid://1n508lfyrmns" path="res://shaders/desert_ground.gdshader" id="1_sand"]
+
+[sub_resource type="ShaderMaterial" id="Material_sand"]
+render_priority = 0
+shader = ExtResource("1_sand")
+shader_parameter/dusty_tan = Color(0.67, 0.6, 0.5, 1)
+shader_parameter/ochre = Color(0.61, 0.52, 0.43, 1)
+shader_parameter/clay = Color(0.52, 0.43, 0.39, 1)
+shader_parameter/ink = Color(0.31, 0.22, 0.19, 1)
+shader_parameter/pale_sand = Color(0.76, 0.69, 0.57, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7b218"]
+material = SubResource("Material_sand")
+
+[sub_resource type="MeshLibrary" id="MeshLibrary_hunv0"]
+item/0/name = ""
+item/0/mesh = SubResource("PlaneMesh_7b218")
+item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/mesh_cast_shadow = 1
+item/0/shapes = []
+item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/navigation_layers = 1
+
+[node name="TestGrid" type="GridMap" unique_id=1519890680]
+mesh_library = SubResource("MeshLibrary_hunv0")

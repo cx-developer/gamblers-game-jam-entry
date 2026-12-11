@@ -12,8 +12,19 @@ var current_health: int
 var can_interact: bool = false
 var current_interactable: Interactable
 var installed_weapons: Dictionary[String, Node3D] = {}
-var weapon_ui_slot : Dictionary[int, String] = {}
-var selected_weapon : BaseWeapon
+var weapon_ui_slot : Dictionary[int, String] = {
+	1:"",
+	2:"",
+	3:"",
+	4:"",
+	5:""
+}
+var selected_weapon : BaseWeapon:
+	set(value):
+		if selected_weapon: 
+			selected_weapon.set_process(false)
+		selected_weapon = value
+		selected_weapon.set_process(true)
 
 @onready var prompt_ui: Control = $CanvasLayer/PromptUI
 @onready var prompt_label: Label = $CanvasLayer/PromptUI/PanelContainer/VBoxContainer/PromptLabel
@@ -24,6 +35,7 @@ var selected_weapon : BaseWeapon
 @export var place_ctx:PlaceContext
 @export var weapon_barrel:Node3D
 @export var weapon_direction:Node3D
+@export var bullet_node : Node3D
 
 func _ready() -> void:
 	update_values()
@@ -35,7 +47,8 @@ func _ready() -> void:
 	for weapon_id in GameState.owned_weapons:
 		if GameState.get_weapon_ownership(weapon_id):
 			install_weapon(weapon_id)
-
+	
+	selected_weapon = weapon_slots[weapon_ui_slot[1]].get_children()[0]
 
 func _unhandled_key_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact"):
@@ -44,9 +57,8 @@ func _unhandled_key_input(_event: InputEvent) -> void:
 		
 		current_interactable.interact(shop_ui)
 
-
-
 func _process(delta : float) -> void:
+	handle_weapon_selection()
 	var camera : Camera3D = place_ctx.camera
 	var mouse_pos := get_viewport().get_mouse_position()
 	var origin := camera.project_ray_origin(mouse_pos)
@@ -59,27 +71,27 @@ func _process(delta : float) -> void:
 	if hit: Global.mouse_world_position = hit.position
 
 func handle_weapon_selection() -> void:
-	if Input.is_action_just_pressed("1") && weapon_ui_slot[1]:
+	if Input.is_action_just_pressed("1") && weapon_ui_slot[1] != "":
 		selected_weapon = weapon_slots[weapon_ui_slot[1]].get_children()[0]
-	if Input.is_action_just_pressed("2") && weapon_ui_slot[2]:
+	if Input.is_action_just_pressed("2") && weapon_ui_slot[2] != "":
 		selected_weapon = weapon_slots[weapon_ui_slot[2]].get_children()[0]
-	if Input.is_action_just_pressed("3") && weapon_ui_slot[3]:
+	if Input.is_action_just_pressed("3") && weapon_ui_slot[3] != "":
 		selected_weapon = weapon_slots[weapon_ui_slot[3]].get_children()[0]
-	if Input.is_action_just_pressed("4") && weapon_ui_slot[4]:
+	if Input.is_action_just_pressed("4") && weapon_ui_slot[4] != "":
 		selected_weapon = weapon_slots[weapon_ui_slot[4]].get_children()[0]
-	if Input.is_action_just_pressed("5") && weapon_ui_slot[5]:
+	if Input.is_action_just_pressed("5") && weapon_ui_slot[5] != "":
 		selected_weapon = weapon_slots[weapon_ui_slot[5]].get_children()[0]
 
 func _physics_process(delta: float) -> void:
 	steering = move_toward(steering, Input.get_axis("turn_right", "turn_left") * steer, delta * steering_speed)
 	engine_force = Input.get_axis("move_back", "move_forward") * power
-	if Input.is_action_just_pressed("shoot"):
-		var new_bullet:Bullet = bullet.instantiate()
-		place_ctx.bullets.add_child(new_bullet)
-		new_bullet.global_position = weapon_barrel.global_position
-		new_bullet.rotation = rotation
-		var dir:Vector3 = (weapon_direction.global_position - weapon_barrel.global_position).normalized()
-		new_bullet.fire(dir)
+	#if Input.is_action_just_pressed("shoot"):
+		#var new_bullet:Bullet = bullet.instantiate()
+		#place_ctx.bullets.add_child(new_bullet)
+		#new_bullet.global_position = weapon_barrel.global_position
+		#new_bullet.rotation = rotation
+		#var dir:Vector3 = (weapon_direction.global_position - weapon_barrel.global_position).normalized()
+		#new_bullet.fire(dir)
 	#print(linear_velocity)
 
 func update_values() -> void:
@@ -98,8 +110,14 @@ func install_weapon(weapon_id: String) -> void:
 	var weapon: Node3D = weapon_scene.instantiate()
 	
 	weapon_slot.add_child(weapon)
+	weapon.bullets = bullet_node
+	weapon.set_process(false)
 	
 	installed_weapons[weapon_id] = weapon
+	for key in weapon_ui_slot.keys():
+		if weapon_ui_slot[key] == "":
+			weapon_ui_slot[key] = weapon_id
+			break
 
 func uninstall_weapon(weapon_id: String) -> void:
 	if GameState.get_weapon_ownership(weapon_id):

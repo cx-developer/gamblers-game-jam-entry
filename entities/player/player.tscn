@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://b4pmj8nclkb61"]
 
-[ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="1_merdl"]
+[ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player/player.gd" id="1_merdl"]
 [ext_resource type="PackedScene" uid="uid://h757jyx0qyy3" path="res://assets/weapons/test_weapons/test_weapon_1.tscn" id="2_tjdhl"]
 [ext_resource type="PackedScene" uid="uid://dt4kriwks4xog" path="res://assets/weapons/test_weapons/test_weapon_2.tscn" id="3_x08pd"]
 [ext_resource type="PackedScene" uid="uid://b5utew8eckvn0" path="res://assets/weapons/test_weapons/test_weapon_3.tscn" id="4_dchgp"]

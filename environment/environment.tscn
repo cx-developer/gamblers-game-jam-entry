@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpn0fdmml747l"]
 
 [ext_resource type="Shader" uid="uid://b1ayby22qlnyx" path="res://shaders/sand.gdshader" id="1_8i5xt"]
-[ext_resource type="PackedScene" uid="uid://cfcf4dmjirx3e" path="res://entities/player_new.tscn" id="3_7uceq"]
+[ext_resource type="PackedScene" uid="uid://cfcf4dmjirx3e" path="res://entities/player/player_new.tscn" id="3_7uceq"]
 [ext_resource type="PackedScene" uid="uid://dkx7b0q66m0qg" path="res://camera/framed_camera.tscn" id="3_wjl7u"]
 [ext_resource type="PackedScene" uid="uid://h757jyx0qyy3" path="res://assets/weapons/test_weapons/test_weapon_1.tscn" id="4_ehb6n"]
 [ext_resource type="PackedScene" uid="uid://dt4kriwks4xog" path="res://assets/weapons/test_weapons/test_weapon_2.tscn" id="5_vh8kr"]

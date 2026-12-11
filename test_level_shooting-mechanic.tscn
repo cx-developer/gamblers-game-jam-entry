@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c0bg3jwtldmhr" path="res://test_grid.tscn" id="2_h6lfh"]
 [ext_resource type="PackedScene" uid="uid://dkx7b0q66m0qg" path="res://camera/framed_camera.tscn" id="3_0c23c"]
 [ext_resource type="PackedScene" uid="uid://cqw4nhm17vj7" path="res://entities/enemy.tscn" id="4_3gods"]
-[ext_resource type="PackedScene" uid="uid://b4pmj8nclkb61" path="res://entities/player.tscn" id="5_gqmih"]
+[ext_resource type="PackedScene" uid="uid://b4pmj8nclkb61" path="res://entities/player/player.tscn" id="5_gqmih"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_73fth"]
 

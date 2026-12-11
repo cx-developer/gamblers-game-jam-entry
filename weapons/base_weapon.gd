@@ -12,6 +12,8 @@ extends Node3D
 ## How many seconds the weapon takes to break from overheating.
 @export_range(0, 20, 1) var max_heat : float
 
+var bullets : Node3D
+
 var shooting : bool = false
 
 var heat : int:
@@ -24,16 +26,17 @@ func _ready() -> void:
 	cooldown_timer.connect("timeout", _on_cooldown_timeout)
 	firerate_timer.connect("timeout", _on_firerate_timeout)
 
-
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
+	shooting = Input.is_action_pressed("shoot")
 	var look_at_pos : Vector3 = Global.mouse_world_position
 	look_at_pos.y = head.global_position.y
 	head.look_at(look_at_pos, Vector3.UP)
-	if shooting:
-		heat += delta
-		if firerate_timer.is_stopped():
-			shoot()
+	if !shooting:
+		return
+	heat += delta
+	if firerate_timer.is_stopped():
+		shoot()
 	#if shooting:
 		#return
 	#_initiate_fire(delta)
@@ -44,9 +47,12 @@ func _process(delta: float) -> void:
 	#_initiate_fire(delta)
 
 func _initiate_fire() -> void:
-	var bullet_node : Bullet = bullet.instantiate()
-	bullet_container.add_child(bullet_node)
+	var bullet_node : Bullet = bullet.instantiate() as Bullet
+	bullets.add_child(bullet_node)
 	bullet_node.global_position = bullet_container.global_position
+	#head.add_child(bullet_node)
+	#bullet_node.global_position = head.global_position
+	await get_tree().physics_frame
 	_fire(bullet_node)
 
 @warning_ignore("unused_parameter")
@@ -58,6 +64,8 @@ func shoot() -> void:
 	firerate_timer.start()
 
 func _on_firerate_timeout() -> void:
+	if !shooting:
+		return
 	_initiate_fire()
 	firerate_timer.start()
 

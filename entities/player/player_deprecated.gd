@@ -7,16 +7,13 @@ extends VehicleBody3D
 
 var forward_speed := 0.0
 
-# Shared by both rear wheels, so their bursts build and settle together.
 var drift_intensity := 0.0
 var dust_plume_strength := 0.0
 
 func _physics_process(delta: float) -> void:
 	steering = move_toward(steering, Input.get_axis("turn_right", "turn_left") * steer, delta * 10)
 	engine_force = Input.get_axis("move_back", "move_forward") * power
-	# The pickup's nose points along its local +Z axis.
 	forward_speed = linear_velocity.dot(global_basis.z.normalized())
-
 	var lateral_speed := absf(linear_velocity.dot(global_basis.x))
 	var yaw_rate := absf(angular_velocity.dot(global_basis.y))
 	var ground_speed := linear_velocity.slide(global_basis.y).length()

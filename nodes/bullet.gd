@@ -14,3 +14,6 @@ func fire(dir:Vector3) -> void:
 	dir = dir.normalized()
 	dir.y = 0
 	apply_impulse(speed * dir)
+
+func _process(delta: float) -> void:
+	print(global_position)

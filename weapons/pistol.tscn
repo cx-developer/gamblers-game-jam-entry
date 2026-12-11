@@ -110,4 +110,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.117133975, -0.54828054)
 [node name="Cooldown" type="Timer" parent="." unique_id=2010555230]
 
 [node name="Firerate" type="Timer" parent="." unique_id=102762736]
-wait_time = 2.0
+wait_time = 0.5

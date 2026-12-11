@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://cfcf4dmjirx3e"]
 
-[ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="1_hqm4q"]
+[ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player/player.gd" id="1_hqm4q"]
 [ext_resource type="Texture2D" uid="uid://ggs3r0y1oxao" path="res://assets/cars/player-car/SM_Car_Overdriver_Car_texturing_BODY_Emissive.png" id="3_0c4rm"]
 [ext_resource type="PackedScene" uid="uid://cmx8w5cdptoat" path="res://weapons/grenade_launcher.tscn" id="3_s4pgu"]
 [ext_resource type="PackedScene" uid="uid://c2jkoxnhvnfj5" path="res://weapons/energy_weapon.tscn" id="4_0c4rm"]
-[ext_resource type="Texture2D" uid="uid://b22eg2u3gh613" path="res://assets/cars/player-car/SM_Wheel_Overdriver_Car_texturing_BODY_BaseColor.png" id="4_lfke3"]
+[ext_resource type="Texture2D" uid="uid://dvoojqv5rfqmv" path="res://assets/cars/player-car/Overdriver_Car_texturing_BODY_BaseColor.png" id="4_lfke3"]
 [ext_resource type="PackedScene" uid="uid://dpormoksostsx" path="res://weapons/heavy_machine_gun.tscn" id="4_ttbd2"]
 [ext_resource type="PackedScene" uid="uid://8ygo5qi738eb" path="res://weapons/incendiary.tscn" id="4_vpiuv"]
 [ext_resource type="Texture2D" uid="uid://cdoaq88wrgj5g" path="res://assets/cars/player-car/SM_Wheel_Overdriver_Car_texturing_BODY_Emissive.png" id="5_vpiuv"]
@@ -236,7 +236,6 @@ monitorable = false
 shape = SubResource("BoxShape3D_vpiuv")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2111731478]
-visible = false
 
 [node name="DebugUI" type="Control" parent="CanvasLayer" unique_id=452755335]
 layout_mode = 3

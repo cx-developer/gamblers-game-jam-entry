@@ -79,7 +79,7 @@ shadow_mesh = SubResource("ArrayMesh_a7dnd")
 
 [node name="Shotgun" type="Node3D" unique_id=1356364966 node_paths=PackedStringArray("bullet_container", "head", "cooldown_timer", "firerate_timer")]
 script = ExtResource("1_byptj")
-bullet_container = NodePath("Mesh/Head/Cube_018/Bullets")
+bullet_container = NodePath("Bullets")
 head = NodePath("Mesh/Head")
 bullet = ExtResource("2_ajl80")
 cooldown_timer = NodePath("Cooldown")
@@ -101,10 +101,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.63022, 282.61136, -30.423
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("ArrayMesh_fyfo2")
 
-[node name="Bullets" type="Node3D" parent="Mesh/Head/Cube_018" unique_id=1965424244]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -81.467186, 27.25774, 0.59651405)
+[node name="Bullets" type="Node3D" parent="." unique_id=1965424244]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -9.421416, 36.59389, -81.418945)
 
 [node name="Cooldown" type="Timer" parent="." unique_id=2010555230]
 
 [node name="Firerate" type="Timer" parent="." unique_id=102762736]
-wait_time = 2.0
+wait_time = 0.5

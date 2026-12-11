@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0bg3jwtldmhr"]
 
-[ext_resource type="Shader" path="res://desert_ground.gdshader" id="1_sand"]
+[ext_resource type="Shader" uid="uid://1n508lfyrmns" path="res://shaders/desert_ground.gdshader" id="1_sand"]
 
 [sub_resource type="ShaderMaterial" id="Material_sand"]
 shader = ExtResource("1_sand")

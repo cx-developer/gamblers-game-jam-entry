@@ -84,6 +84,8 @@ script = ExtResource("1_1cx1c")
 bullet_container = NodePath("Bullets")
 head = NodePath("Mesh/Head")
 bullet = ExtResource("2_1155n")
+limit_rotation = true
+rotation_limit = Vector2i(0, 180)
 cooldown_timer = NodePath("Cooldown")
 firerate_timer = NodePath("Firerate")
 max_heat = 5.0
@@ -98,12 +100,17 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 0, 0, 0)
 mesh = SubResource("ArrayMesh_1155n")
 
+[node name="RayCast3D" type="RayCast3D" parent="Mesh/Head" unique_id=2124578467]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(-150, -1, 0)
+collide_with_bodies = false
+
 [node name="Cylinder_002" type="MeshInstance3D" parent="Mesh" unique_id=1249419493]
 transform = Transform3D(-4.371139e-08, -0.99999994, 4.3711385e-08, 0, -4.3711385e-08, -0.99999994, 1, -4.3711385e-08, 1.9106853e-15, 0, 0, 0)
 mesh = SubResource("ArrayMesh_lrlfl")
 
 [node name="Bullets" type="Node3D" parent="." unique_id=1965424244]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.117133975, -0.54828054)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -103.57656, 0.117133975, -0.54828054)
 
 [node name="Cooldown" type="Timer" parent="." unique_id=2010555230]
 

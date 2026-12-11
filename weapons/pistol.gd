@@ -1,6 +1,6 @@
 extends BaseWeapon
 
-func _fire(bullet : Bullet) -> void:
+func _fire(bullet_node : Bullet, dir : Vector3) -> void:
 	var fire_pos : Vector3 = Global.mouse_world_position
 	fire_pos.y = 0
-	bullet.fire(fire_pos)
+	bullet_node.fire(dir)

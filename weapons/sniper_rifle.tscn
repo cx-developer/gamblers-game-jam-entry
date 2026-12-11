@@ -47,25 +47,26 @@ shadow_mesh = SubResource("ArrayMesh_25i4m")
 
 [node name="SniperRifle" type="Node3D" unique_id=1356364966 node_paths=PackedStringArray("bullet_container", "head", "cooldown_timer", "firerate_timer")]
 script = ExtResource("1_wj866")
-bullet_container = NodePath("Bullets")
+bullet_container = NodePath("Mesh/Head/Cube_004/Bullets")
 head = NodePath("Mesh/Head")
 bullet = ExtResource("2_tg5fr")
+limit_rotation = true
+rotation_limit = Vector2i(0, 180)
 cooldown_timer = NodePath("Cooldown")
 firerate_timer = NodePath("Firerate")
 max_heat = 5.0
 metadata/_custom_type_script = "uid://cxb8h6dnf35hc"
 
 [node name="Mesh" type="Node3D" parent="." unique_id=1938827777]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
 [node name="Head" type="Node3D" parent="Mesh" unique_id=558267562]
 
 [node name="Cube_004" type="MeshInstance3D" parent="Mesh/Head" unique_id=1054249013]
-transform = Transform3D(-1, -3.0042574e-07, -4.290524e-07, 3.0042574e-07, 0.3420201, -0.9396926, 4.290524e-07, -0.9396926, -0.34202003, 0, 0, 0)
+transform = Transform3D(-4.371139e-08, -0.93969256, -0.34202012, 0, 0.34202012, -0.93969256, 1, -4.1075264e-08, -1.4950174e-08, 0, 0, 0)
 mesh = SubResource("ArrayMesh_tg5fr")
 
-[node name="Bullets" type="Node3D" parent="." unique_id=1965424244]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.117133975, -0.54828054)
+[node name="Bullets" type="Node3D" parent="Mesh/Head/Cube_004" unique_id=1965424244]
+transform = Transform3D(-1, 3.0042577e-07, 4.2905242e-07, -3.0042577e-07, 0.34202006, -0.93969274, -4.2905242e-07, -0.93969274, -0.34202012, -2.0005102e-07, 0.5552774, 0.07745303)
 
 [node name="Cooldown" type="Timer" parent="." unique_id=2010555230]
 

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bnmrpi8kr45nc"]
+
+[ext_resource type="Script" uid="uid://djddj3iuj0gv" path="res://weapons/bullets/energy_bullet.gd" id="1_ots4t"]
+[ext_resource type="Script" uid="uid://ccxbinm78d4vf" path="res://nodes/hitbox.gd" id="2_fqcea"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n87sp"]
+radius = 0.5864258
+height = 2.7675781
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ebj0e"]
+height = 2.5166016
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ots4t"]
+albedo_color = Color(0.32156864, 0.6392157, 1, 1)
+
+[node name="Bullet" type="RigidBody3D" unique_id=1897327017 node_paths=PackedStringArray("hitbox", "self_destruction")]
+mass = 0.05
+script = ExtResource("1_ots4t")
+speed = 5.0
+hitbox = NodePath("Hitbox")
+self_destruction = NodePath("SelfDestruction")
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=17939764]
+script = ExtResource("2_fqcea")
+damage = 10.0
+metadata/_custom_type_script = "uid://ccxbinm78d4vf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=487492109]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_n87sp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1155076735]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_ebj0e")
+disabled = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=530655148]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 8.121183e-09, -0.18579102)
+material_override = SubResource("StandardMaterial3D_ots4t")
+radius = 0.2685547
+height = 1.628418
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=51502814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8173525)
+
+[node name="SelfDestruction" type="Timer" parent="." unique_id=1089013059]
+wait_time = 10.0
+autostart = true

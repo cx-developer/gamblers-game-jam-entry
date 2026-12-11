@@ -50,6 +50,7 @@ script = ExtResource("1_o2bvm")
 bullet_container = NodePath("Head/Cube_015/Bullets")
 head = NodePath("Head")
 bullet = ExtResource("2_t5wuh")
+rotation_limit = Vector2i(-60, 60)
 cooldown_timer = NodePath("Cooldown")
 firerate_timer = NodePath("Firerate")
 max_heat = 5.0

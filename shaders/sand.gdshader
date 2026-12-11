@@ -32,7 +32,7 @@ void vertex() {
 }
 
 void fragment() {
-	float noise_value = value_noise(world_pos.xz * 0.06);
+	float noise_value = value_noise(world_pos.xz * noise_scale);
 	noise_value = pow(noise_value, 0.65);
 	float band = floor(noise_value * 4.) / 3.;
 	float brightness = mix(0.9, 1., band);

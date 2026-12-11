@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c2jkoxnhvnfj5"]
 
 [ext_resource type="Script" uid="uid://dfewlt5ayroso" path="res://weapons/pistol.gd" id="1_krl8d"]
-[ext_resource type="PackedScene" uid="uid://b4pc4osdcr72h" path="res://weapons/bullets/pistol_bullet.tscn" id="2_ejiv5"]
+[ext_resource type="PackedScene" uid="uid://bnmrpi8kr45nc" path="res://weapons/bullets/energy_bullet.tscn" id="2_krl8d"]
 [ext_resource type="Texture2D" uid="uid://8uqvxcs0qlv3" path="res://assets/cars/player-car/weapons/SM_Energyweapon_Overdriver_Car_texturing_WEAPONS_BaseColor.png" id="3_krl8d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dss3m"]
@@ -49,7 +49,8 @@ shadow_mesh = SubResource("ArrayMesh_u3soj")
 script = ExtResource("1_krl8d")
 bullet_container = NodePath("Head/Torus/Bullets")
 head = NodePath("Head")
-bullet = ExtResource("2_ejiv5")
+bullet = ExtResource("2_krl8d")
+rotation_limit = Vector2i(-60, 60)
 cooldown_timer = NodePath("Cooldown")
 firerate_timer = NodePath("Firerate")
 max_heat = 5.0

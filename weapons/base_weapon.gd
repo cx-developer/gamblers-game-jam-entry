@@ -5,6 +5,7 @@ extends Node3D
 @export var bullet_container : Node3D
 @export var head : Node3D
 @export var bullet : PackedScene
+@export var rotation_limit : Vector2i
 ## Cooldown after overheating
 @export var cooldown_timer : Timer
 ## Firerate in seconds
@@ -13,6 +14,7 @@ extends Node3D
 @export_range(0, 20, 1) var max_heat : float
 
 var bullets : Node3D
+var player : Player
 
 var shooting : bool = false
 
@@ -25,13 +27,14 @@ var heat : int:
 func _ready() -> void:
 	cooldown_timer.connect("timeout", _on_cooldown_timeout)
 	firerate_timer.connect("timeout", _on_firerate_timeout)
-
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	shooting = Input.is_action_pressed("shoot")
 	var look_at_pos : Vector3 = Global.mouse_world_position
 	look_at_pos.y = head.global_position.y
 	head.look_at(look_at_pos, Vector3.UP)
+	if rotation_limit:
+		head.rotation.y = clampf(wrapf(head.rotation.y, -PI, PI), deg_to_rad(rotation_limit.x), deg_to_rad(rotation_limit.y))
 	if !shooting:
 		return
 	heat += delta
@@ -53,10 +56,10 @@ func _initiate_fire() -> void:
 	#head.add_child(bullet_node)
 	#bullet_node.global_position = head.global_position
 	await get_tree().physics_frame
-	_fire(bullet_node)
+	_fire(bullet_node, head.global_basis.z.normalized()*-1)
 
 @warning_ignore("unused_parameter")
-func _fire(bullet : Bullet) -> void:
+func _fire(bullet_node : Bullet, dir : Vector3) -> void:
 	pass
 
 func shoot() -> void:

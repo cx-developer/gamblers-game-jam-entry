@@ -111,6 +111,7 @@ func install_weapon(weapon_id: String) -> void:
 	
 	weapon_slot.add_child(weapon)
 	weapon.bullets = bullet_node
+	weapon.player = self
 	weapon.set_process(false)
 	
 	installed_weapons[weapon_id] = weapon

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c83gvi7v51k6n" path="res://entities/enemy.gd" id="1_aj6kp"]
 [ext_resource type="Texture2D" uid="uid://t04jtjktigw" path="res://icon.svg" id="2_pp0rx"]
 [ext_resource type="Script" uid="uid://vjahw4gxlxoa" path="res://nodes/hurtbox.gd" id="3_pp0rx"]
+[ext_resource type="Texture2D" uid="uid://bm3a0adpvxkdg" path="res://assets/lightning.png" id="4_p2jes"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7g5j"]
 albedo_color = Color(1, 0, 0, 1)
@@ -10,11 +11,73 @@ albedo_texture = ExtResource("2_pp0rx")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n87sp"]
 
-[node name="Enemy" type="CharacterBody3D" unique_id=1540411463 node_paths=PackedStringArray("ground_ray_cast", "nav_agent", "nav_agent_update_timer")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_hunv0"]
+radius = 6.6194677
+
+[sub_resource type="Animation" id="Animation_p2jes"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GPUParticles3D:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_it2fp"]
+resource_name = "hurt_electric"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GPUParticles3D:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bwlwq"]
+_data = {
+&"RESET": SubResource("Animation_p2jes"),
+&"hurt_electric": SubResource("Animation_it2fp")
+}
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hunv0"]
+angle_min = -254.09999
+angle_max = 411.40002
+direction = Vector3(-5, 0, 5)
+spread = 122.324
+initial_velocity_max = 20.0
+gravity = Vector3(0, 10, 0)
+linear_accel_min = -17.650002
+linear_accel_max = 8.409998
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nc66c"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.6901961, 0.72156864, 1, 1)
+albedo_texture = ExtResource("4_p2jes")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_7b218"]
+material = SubResource("StandardMaterial3D_nc66c")
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1540411463 node_paths=PackedStringArray("ground_ray_cast", "nav_agent", "anim_player", "nav_agent_update_timer", "hurtbox")]
 script = ExtResource("1_aj6kp")
 ground_ray_cast = NodePath("GroundRaycast")
 nav_agent = NodePath("NavigationAgent3D")
+anim_player = NodePath("AnimationPlayer")
 nav_agent_update_timer = NodePath("NavigationAgent3D/Timer")
+hurtbox = NodePath("Hurtbox")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=506031385]
 material = SubResource("StandardMaterial3D_p7g5j")
@@ -37,3 +100,21 @@ metadata/_custom_type_script = "uid://vjahw4gxlxoa"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=269128735]
 shape = SubResource("BoxShape3D_n87sp")
+
+[node name="NearEnemy" type="Area3D" parent="." unique_id=1073802656]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NearEnemy" unique_id=1151306842]
+shape = SubResource("SphereShape3D_hunv0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1980040348]
+libraries/ = SubResource("AnimationLibrary_bwlwq")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=191095411]
+emitting = false
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_hunv0")
+draw_pass_1 = SubResource("QuadMesh_7b218")
+
+[connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_area_entered"]
+[connection signal="area_entered" from="NearEnemy" to="." method="_on_near_enemy_area_entered"]
+[connection signal="area_exited" from="NearEnemy" to="." method="_on_near_enemy_area_exited"]

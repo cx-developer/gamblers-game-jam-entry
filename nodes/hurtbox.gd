@@ -12,9 +12,10 @@ func add_health_and_keep_in_range(addition:float) -> void:
 	health = clampf(health + addition,0.0,100.0)
 
 func _ready() -> void:
-	area_entered.connect(on_area_entered)
+	#area_entered.connect(on_area_entered)
+	pass
 
-func on_area_entered(area:Area3D) -> void:
+func _on_area_entered(area: Area3D) -> void:
 	if area is Hitbox:
 		area.process_hit(self)
 		hit.emit()

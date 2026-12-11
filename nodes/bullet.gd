@@ -7,13 +7,13 @@ extends RigidBody3D
 @export var self_destruction:Timer
 
 func _ready() -> void:
-	hitbox.hit.connect(queue_free)
+	hitbox.hit.connect(_on_hit)
 	self_destruction.timeout.connect(queue_free)
+
+func _on_hit(hurtbox : Hurtbox) -> void:
+	queue_free()
 
 func fire(dir:Vector3) -> void:
 	dir = dir.normalized()
 	dir.y = 0
 	apply_impulse(speed * dir)
-
-func _process(delta: float) -> void:
-	print(global_position)

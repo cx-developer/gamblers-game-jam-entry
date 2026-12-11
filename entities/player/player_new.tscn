@@ -64,7 +64,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_e56hu")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gxoi5"]
-size = Vector3(3.6103516, 2.1470947, 7.739624)
+size = Vector3(3.0265503, 2.1470947, 7.739624)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_khpln"]
 resource_name = "BODY"
@@ -154,7 +154,7 @@ shape = SubResource("BoxShape3D_gxoi5")
 [node name="PlayerArea" type="Area3D" parent="." unique_id=557321531]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerArea" unique_id=622911889]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11736965, 1.7694764, 0.3242073)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05526638, 1.7694764, 0.3242073)
 shape = SubResource("BoxShape3D_gxoi5")
 
 [node name="TurretPositions" type="Node3D" parent="." unique_id=1971106258]

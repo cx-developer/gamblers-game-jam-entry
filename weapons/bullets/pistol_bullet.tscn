@@ -13,7 +13,6 @@ height = 2.5166016
 [node name="Bullet" type="RigidBody3D" unique_id=1897327017 node_paths=PackedStringArray("hitbox", "self_destruction")]
 mass = 0.05
 script = ExtResource("1_2xeu4")
-speed = 10.0
 hitbox = NodePath("Hitbox")
 self_destruction = NodePath("SelfDestruction")
 

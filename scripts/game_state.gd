@@ -26,7 +26,7 @@ var owned_weapons: Dictionary[String, bool] = {
 	"weapon3": false,
 	"weapon4": false,
 	"weapon5": false,
-	"weapon6": true,
+	"weapon6": false,
 	"weapon7": false,
 	"weapon8": false,
 	"weapon9": false,

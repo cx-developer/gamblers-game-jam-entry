@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://dvdaoo1xhpxdd"]
+[gd_scene format=4 uid="uid://d08j5xvvb26is"]
 
 [ext_resource type="Texture2D" uid="uid://b88a8iykbaey4" path="res://assets/sand_details.png" id="1_x4b8f"]
 [ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player.gd" id="2_tmr53"]
@@ -328,10 +328,14 @@ shadow_enabled = true
 shadow_blur = 0.8
 directional_shadow_max_distance = 55.0
 
-[node name="Car" type="VehicleBody3D" parent="SubViewport/TestLevel" unique_id=1592271742]
+[node name="Car" type="VehicleBody3D" parent="SubViewport/TestLevel" unique_id=1592271742 node_paths=PackedStringArray("left_dust", "right_dust", "left_track", "right_track")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 mass = 60.0
 script = ExtResource("2_tmr53")
+left_dust = NodePath("LeftDust")
+right_dust = NodePath("RightDust")
+left_track = NodePath("LeftTrack")
+right_track = NodePath("RightTrack")
 
 [node name="Pickup2" type="MeshInstance3D" parent="SubViewport/TestLevel/Car" unique_id=273127831]
 transform = Transform3D(100.00001, 0, 0, 0, -4.3711393e-06, 100, 0, -100.00001, -4.371139e-06, 0, 0.6, 0)

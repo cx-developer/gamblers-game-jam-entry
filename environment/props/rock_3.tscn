@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://blga7e4cc8y75"]
+
+[ext_resource type="ArrayMesh" uid="uid://bu1c0snrq5bqt" path="res://assets/environment/SM_Rock_03.fbx" id="1_laytb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hunv0"]
+radius = 6.164551
+height = 12.329102
+
+[node name="Rock3" type="StaticBody3D" unique_id=328878703]
+
+[node name="Rock_03" type="MeshInstance3D" parent="." unique_id=2100124334]
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0.5239816, 0)
+mesh = ExtResource("1_laytb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=203726633]
+transform = Transform3D(0.24297006, -0.723947, -0.6456518, 0, 0.66559726, -0.7463111, 0.97003376, 0.18133126, 0.16172022, -2.9329448, 1.5599954, 0.7715583)
+shape = SubResource("CapsuleShape3D_hunv0")

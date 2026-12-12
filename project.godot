@@ -33,6 +33,10 @@ project/assembly_name="Gamblers Game Jam Entry"
 
 enabled=PackedStringArray()
 
+[global_group]
+
+Player=""
+
 [input]
 
 move_forward={

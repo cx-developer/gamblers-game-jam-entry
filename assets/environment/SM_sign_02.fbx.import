@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="ArrayMesh"
 importer_version=1
-type="PackedScene"
+type="ArrayMesh"
 uid="uid://4g5usp4ebq77"
-path="res://.godot/imported/SM_sign_02.fbx-90f6230cd1d25601c3a260623e0dbed3.scn"
+path="res://.godot/imported/SM_sign_02.fbx-90f6230cd1d25601c3a260623e0dbed3.res"
 
 [deps]
 
 source_file="res://assets/environment/SM_sign_02.fbx"
-dest_files=["res://.godot/imported/SM_sign_02.fbx-90f6230cd1d25601c3a260623e0dbed3.scn"]
+dest_files=["res://.godot/imported/SM_sign_02.fbx-90f6230cd1d25601c3a260623e0dbed3.res"]
 
 [params]
 

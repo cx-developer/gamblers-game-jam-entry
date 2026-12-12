@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bg7xcahqaepkg"]
+
+[ext_resource type="ArrayMesh" uid="uid://c2hm7ojxe5s7i" path="res://assets/environment/SM_carwreck_02.fbx" id="1_4b7mp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sx68u"]
+radius = 1.4853516
+height = 4.1713867
+
+[node name="Carwreck2" type="StaticBody3D" unique_id=328878703]
+
+[node name="Carwreck2" type="MeshInstance3D" parent="." unique_id=2100124334]
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0.5239816, 0)
+mesh = ExtResource("1_4b7mp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=203726633]
+transform = Transform3D(0.004781741, 0.8256639, -0.5641419, -0.9999832, 0.0057912916, 2.1181071e-10, 0.0032671103, 0.56413245, 0.82567775, 0.11092025, 0.82339704, 0.46563393)
+shape = SubResource("CapsuleShape3D_sx68u")

@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="ArrayMesh"
 importer_version=1
-type="PackedScene"
+type="ArrayMesh"
 uid="uid://4v7gpriwuwco"
-path="res://.godot/imported/SM_Rock_04.fbx-8941dd6950ce3d2c08aab4a34aaeffb2.scn"
+path="res://.godot/imported/SM_Rock_04.fbx-8941dd6950ce3d2c08aab4a34aaeffb2.res"
 
 [deps]
 
 source_file="res://assets/environment/SM_Rock_04.fbx"
-dest_files=["res://.godot/imported/SM_Rock_04.fbx-8941dd6950ce3d2c08aab4a34aaeffb2.scn"]
+dest_files=["res://.godot/imported/SM_Rock_04.fbx-8941dd6950ce3d2c08aab4a34aaeffb2.res"]
 
 [params]
 

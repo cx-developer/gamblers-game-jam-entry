@@ -112,7 +112,7 @@ shadow_mesh = SubResource("ArrayMesh_gfy1x")
 [sub_resource type="BoxShape3D" id="BoxShape3D_vpiuv"]
 size = Vector3(2.386559, 1.545105, 5.0970325)
 
-[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots")]
+[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots") groups=["Player"]]
 mass = 1500.0
 center_of_mass_mode = 1
 script = ExtResource("1_hqm4q")
@@ -195,6 +195,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2069331, 1.5263758, 3.5990
 [node name="FrontRight" type="VehicleWheel3D" parent="." unique_id=1580116041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7272846, 0.27523822, 2.8250449)
 use_as_steering = true
+wheel_friction_slip = 100.0
 suspension_travel = 0.1
 
 [node name="Wheel" type="MeshInstance3D" parent="FrontRight" unique_id=646367280]
@@ -204,6 +205,7 @@ mesh = SubResource("ArrayMesh_ef06p")
 [node name="FrontLeft" type="VehicleWheel3D" parent="." unique_id=668561518]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7272843, 0.2752384, 2.8250449)
 use_as_steering = true
+wheel_friction_slip = 100.0
 suspension_travel = 0.1
 
 [node name="Wheel" type="MeshInstance3D" parent="FrontLeft" unique_id=377705518]
@@ -213,6 +215,7 @@ mesh = SubResource("ArrayMesh_ef06p")
 [node name="RearRight" type="VehicleWheel3D" parent="." unique_id=517091864]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7272843, 0.27523822, -1.8809365)
 use_as_traction = true
+wheel_friction_slip = 100.0
 suspension_travel = 0.1
 
 [node name="Wheel" type="MeshInstance3D" parent="RearRight" unique_id=1279864005]
@@ -222,6 +225,7 @@ mesh = SubResource("ArrayMesh_ef06p")
 [node name="RearLeft" type="VehicleWheel3D" parent="." unique_id=277301029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7272846, 0.2752384, -1.8809363)
 use_as_traction = true
+wheel_friction_slip = 100.0
 suspension_travel = 0.1
 
 [node name="Wheel" type="MeshInstance3D" parent="RearLeft" unique_id=305580984]

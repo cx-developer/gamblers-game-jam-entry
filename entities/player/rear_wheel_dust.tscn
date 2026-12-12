@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b6ulg2ro7vpwv"]
 
-[ext_resource type="Script" uid="uid://bnbf02xlh26c1" path="res://entities/rear_wheel_dust.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://kghvcomokjf6" path="res://entities/sand_puff.svg" id="2_puff"]
+[ext_resource type="Script" uid="uid://bnbf02xlh26c1" path="res://entities/player/rear_wheel_dust.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://kghvcomokjf6" path="res://assets/sand_puff.svg" id="2_puff"]
 [ext_resource type="Shader" uid="uid://13jm4ihruk41" path="res://shaders/dust_puff.gdshader" id="3_shading"]
 
 [sub_resource type="Gradient" id="Gradient_lifetime"]

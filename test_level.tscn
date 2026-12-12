@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c0bg3jwtldmhr" path="res://test_grid.tscn" id="1_1c2mv"]
 [ext_resource type="Script" uid="uid://r41ol8oeimib" path="res://nodes/place_ctx.gd" id="1_y646j"]
 [ext_resource type="PackedScene" uid="uid://b4pmj8nclkb61" path="res://entities/player/player.tscn" id="2_f7g2b"]
-[ext_resource type="PackedScene" uid="uid://cqw4nhm17vj7" path="res://entities/enemy.tscn" id="3_f7g2b"]
+[ext_resource type="PackedScene" uid="uid://cqw4nhm17vj7" path="res://entities/enemy/enemy.tscn" id="3_f7g2b"]
 [ext_resource type="PackedScene" uid="uid://cv8mo0lkml1wk" path="res://scenes/shop_area.tscn" id="4_4ptq8"]
 [ext_resource type="PackedScene" uid="uid://cfcf4dmjirx3e" path="res://entities/player/player_new.tscn" id="5_lnbra"]
 [ext_resource type="PackedScene" uid="uid://dkx7b0q66m0qg" path="res://camera/framed_camera.tscn" id="9_6emce"]

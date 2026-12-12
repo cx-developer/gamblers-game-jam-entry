@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cfxtqiqtqwdok"]
 
-[ext_resource type="Script" uid="uid://c83gvi7v51k6n" path="res://entities/enemy.gd" id="1_aj6kp"]
+[ext_resource type="Script" uid="uid://c83gvi7v51k6n" path="res://entities/enemy/enemy.gd" id="1_aj6kp"]
 [ext_resource type="Texture2D" uid="uid://t04jtjktigw" path="res://icon.svg" id="2_pp0rx"]
 [ext_resource type="Script" uid="uid://vjahw4gxlxoa" path="res://nodes/hurtbox.gd" id="3_pp0rx"]
 [ext_resource type="Texture2D" uid="uid://bm3a0adpvxkdg" path="res://assets/lightning.png" id="4_p2jes"]

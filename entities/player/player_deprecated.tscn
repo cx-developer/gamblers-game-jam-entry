@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b4tgtsw8t2f2k" path="res://entities/player/player.gd" id="1_2gox2"]
 [ext_resource type="Shader" uid="uid://bvu0jr8oa4jrx" path="res://shaders/pickup_outline.gdshader" id="2_sesgj"]
-[ext_resource type="PackedScene" path="res://entities/rear_wheel_dust.tscn" id="3_hmcvg"]
+[ext_resource type="PackedScene" uid="uid://b6ulg2ro7vpwv" path="res://entities/player/rear_wheel_dust.tscn" id="3_hmcvg"]
 [ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_35yhb"]
 [ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="5_poagf"]
 [ext_resource type="Script" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="6_vt2au"]

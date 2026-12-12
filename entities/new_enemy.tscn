@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bil0t3erk7ihu"]
+
+[ext_resource type="Script" uid="uid://b3opd0h70xeer" path="res://entities/new_enemy.gd" id="1_vnarc"]
+[ext_resource type="Texture2D" uid="uid://t04jtjktigw" path="res://icon.svg" id="2_m6fks"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hunv0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f8hnh"]
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("2_m6fks")
+
+[node name="NewEnemy" type="CharacterBody3D" unique_id=1969030859 node_paths=PackedStringArray("forward_ray", "nav_agent")]
+script = ExtResource("1_vnarc")
+forward_ray = NodePath("RayCastFront")
+nav_agent = NodePath("NavigationAgent3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=940466790]
+shape = SubResource("BoxShape3D_hunv0")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=508265775]
+material = SubResource("StandardMaterial3D_f8hnh")
+
+[node name="RayCastFront" type="RayCast3D" parent="." unique_id=11570848]
+target_position = Vector3(0, 0, -5)
+
+[node name="RayCastLeft" type="RayCast3D" parent="." unique_id=1286402456]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0, 0)
+visible = false
+target_position = Vector3(0, 0, -5)
+
+[node name="RayCastRight" type="RayCast3D" parent="." unique_id=939827342]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0, 0)
+visible = false
+target_position = Vector3(0, 0, -5)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=752836612]

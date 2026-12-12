@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch0kr6r3mgqvm"
-path="res://.godot/imported/rusty_metal.png-89d79ed66a535cf780803dbb15720daa.ctex"
+uid="uid://chf17nydgfm45"
+path="res://.godot/imported/Overdriver_Enviro_texturing_ENV_OcclusionRoughnessMetallic.png-1675bf0a70704f89f1aac190da1c351f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/props/rusty_metal.png"
-dest_files=["res://.godot/imported/rusty_metal.png-89d79ed66a535cf780803dbb15720daa.ctex"]
+source_file="res://assets/environment/Overdriver_Enviro_texturing_ENV_OcclusionRoughnessMetallic.png"
+dest_files=["res://.godot/imported/Overdriver_Enviro_texturing_ENV_OcclusionRoughnessMetallic.png-1675bf0a70704f89f1aac190da1c351f.ctex"]
 
 [params]
 

@@ -2,33 +2,29 @@
 
 [ext_resource type="Shader" uid="uid://b1ayby22qlnyx" path="res://shaders/sand.gdshader" id="1_a7742"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_gxoi5"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_73fth"]
-width = 64
-noise = SubResource("FastNoiseLite_gxoi5")
-seamless = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bunqd"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_73fth"]
 render_priority = 0
 shader = ExtResource("1_a7742")
-shader_parameter/noise = SubResource("NoiseTexture2D_73fth")
-shader_parameter/basic_color = Color(0.67058825, 0.38431373, 0.25490198, 1)
+shader_parameter/basic_color = Color(0.5294118, 0.36862746, 0.19607843, 1)
 shader_parameter/noise_scale = 0.0999999977648
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_7b218"]
-material = SubResource("ShaderMaterial_bunqd")
-orientation = 2
+[sub_resource type="BoxMesh" id="BoxMesh_7b218"]
+material = SubResource("ShaderMaterial_73fth")
+size = Vector3(1, 0, 1)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_gxoi5"]
 
 [sub_resource type="MeshLibrary" id="MeshLibrary_hunv0"]
 item/0/name = ""
-item/0/mesh = SubResource("PlaneMesh_7b218")
+item/0/mesh = SubResource("BoxMesh_7b218")
 item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/0/mesh_cast_shadow = 1
 item/0/shapes = []
+item/0/navigation_mesh = SubResource("NavigationMesh_gxoi5")
 item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/0/navigation_layers = 1
 
-[node name="GridMap" type="GridMap" unique_id=353636544]
+[node name="GridMap" type="GridMap" unique_id=1302477953]
 mesh_library = SubResource("MeshLibrary_hunv0")
+cell_size = Vector3(1, 1, 1)
 bake_navigation = true

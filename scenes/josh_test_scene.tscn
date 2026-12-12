@@ -112,7 +112,7 @@ player = NodePath("../Player")
 camera_accel = 1.0
 
 [node name="Camera3D" parent="SubViewportContainer/SubViewport/FramedCamera" index="1" unique_id=1249504341]
-transform = Transform3D(-0.839515, 0.44518423, -0.3114894, -1.8758358e-08, 0.57329, 0.81935257, 0.5433365, 0.68785876, -0.4812855, -16.987423, 36.032185, -16.95361)
+transform = Transform3D(-0.70710677, 0.579228, -0.4055798, 0, 0.57357645, 0.81915206, 0.70710677, 0.579228, -0.4055798, -16.987423, 36.032185, -16.95361)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="SubViewportContainer/SubViewport" unique_id=1053704933]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.33666658, 0)
@@ -129,10 +129,9 @@ shadow_enabled = true
 
 [node name="Node3D" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=236723984]
 
-[node name="Player" parent="SubViewportContainer/SubViewport" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots", "place_ctx", "bullet_node") instance=ExtResource("3_u2dfc")]
+[node name="Player" parent="SubViewportContainer/SubViewport" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots", "bullet_node", "place_ctx") instance=ExtResource("3_u2dfc")]
 collision_layer = 3
 collision_mask = 3
-mass = 300.0
 weapon_slots = {
 "weapon1": NodePath("TurretPositions/pistol"),
 "weapon10": NodePath("TurretPositions/tow harpoon"),
@@ -146,8 +145,8 @@ weapon_slots = {
 "weapon8": NodePath("TurretPositions/submachine gun"),
 "weapon9": NodePath("TurretPositions/tar gun")
 }
-place_ctx = NodePath("../../..")
 bullet_node = NodePath("../Node3D")
+place_ctx = NodePath("../../..")
 
 [node name="Energy weapon" parent="SubViewportContainer/SubViewport/Player/TurretPositions" parent_id_path=PackedInt32Array(1592271742, 1971106258) index="0" unique_id=568929407]
 transform = Transform3D(-0.011, 0, 9.616505e-10, 0, 0.011, 0, -9.616505e-10, 0, -0.011, -0.3641877, 0.9489981, 4.218222)

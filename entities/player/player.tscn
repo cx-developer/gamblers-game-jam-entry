@@ -202,7 +202,7 @@ top_radius = 0.36865234
 bottom_radius = 0.36865234
 height = 0.41448975
 
-[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots")]
+[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots", "prompt_ui", "prompt_label", "shop_ui")]
 mass = 1500.0
 center_of_mass_mode = 1
 script = ExtResource("1_merdl")
@@ -222,6 +222,9 @@ weapon_slots = {
 "weapon5": NodePath("WeaponAttachPoints/AttachPoint5"),
 "weapon6": NodePath("WeaponAttachPoints/AttachPoint6")
 }
+prompt_ui = NodePath("CanvasLayer/PromptUI")
+prompt_label = NodePath("CanvasLayer/PromptUI/PanelContainer/VBoxContainer/PromptLabel")
+shop_ui = NodePath("CanvasLayer/ShopUI")
 
 [node name="Pickup2" type="MeshInstance3D" parent="." unique_id=273127831]
 transform = Transform3D(100.00001, 0, 0, 0, -4.3711393e-06, 100, 0, -100.00001, -4.371139e-06, 0, 0.6, 0)

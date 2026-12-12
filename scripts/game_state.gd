@@ -4,18 +4,23 @@ signal values_changed
 signal weapon_added(weapon_id: String)
 signal weapon_removed(weapon_id: String)
 
-
 # These are the default values used when the game starts
 
 var scrap: int = 500 # Scrap is the currency used to buy upgrades
 
-var min_engine_power: int = 4000
-var max_engine_power: int = 6000
-var engine_power: int = 4000
+const min_engine_power: int = 6000
+const max_engine_power: int = 8000
+var engine_power: int = min_engine_power
+
+const ovedrive_engine_power_addition:int = 6000 * 2
 
 var min_player_health: int = 100
 var max_player_health: int = 500
 var player_health: int = 100
+
+const enemy_kill_count_to_overdrive:int = 20
+var enemy_kill_count:int = 0
+var ovedrive:bool = false
 
 var min_weapon_count: int = 1
 var max_weapon_count: int = 5
@@ -88,7 +93,7 @@ func set_engine_power(value: int) -> void:
 
 
 func get_engine_power() -> int:
-	return engine_power
+	return engine_power if not ovedrive else engine_power + ovedrive_engine_power_addition
 
 
 # Player health functions
@@ -138,3 +143,14 @@ func remove_weapon(weapon_id: String) -> void:
 	owned_weapons.set(weapon_id, false)
 	owned_weapons_count -= 1
 	emit_signal("weapon_removed", weapon_id)
+
+
+# Enemy Functions
+
+func enemy_killed() -> void:
+	enemy_kill_count += 1
+	if enemy_kill_count >= enemy_kill_count_to_overdrive:
+		ovedrive = true
+		# TODO - how long overdrive should last
+	
+	values_changed.emit()

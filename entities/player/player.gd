@@ -1,17 +1,26 @@
 class_name Player
 extends VehicleBody3D
 
-@export var steer : float = 0.7
-@export var steering_speed:float = 1.5
+@export var default_steer : float = 0.7
+@export var overdrive_steer : float = 0.2
+@export var default_steering_speed:float = 1.5
+@export var overdrive_steering_speed:float = 7
+@export var overdrive_friction_slip:float = 21
+@export var overdrive_mass_addition:float = -150
 @export var weapon_scenes: Dictionary[String, PackedScene]
 @export var weapon_slots: Dictionary[String, Marker3D]
 
 var power : int
+var steering_speed:float
+var steer:float
+var default_friction_slip:float
 var max_health: int
 var current_health: int
 var can_interact: bool = false
 var current_interactable: Interactable
 var installed_weapons: Dictionary[String, Node3D] = {}
+var enemy_kill_count:int = 0
+var default_mass:float
 var weapon_ui_slot : Dictionary[int, String] = {
 	1:"",
 	2:"",
@@ -26,23 +35,32 @@ var selected_weapon : BaseWeapon:
 		selected_weapon = value
 		selected_weapon.set_process(true)
 
-@onready var prompt_ui: Control = $CanvasLayer/PromptUI
-@onready var prompt_label: Label = $CanvasLayer/PromptUI/PanelContainer/VBoxContainer/PromptLabel
-@onready var shop_ui: Control = $CanvasLayer/ShopUI
-@export var bullet:PackedScene
+@export_category("Nodes - UI")
+@export var prompt_ui: Control
+@export var prompt_label: Label
+@export var shop_ui: Control
+@export var overdrive_progress:ProgressBar
+@export var overdrive_lbl:Label
 
 @export_category("Nodes")
-@export var place_ctx:PlaceContext
+@export var wheels:Array[VehicleWheel3D]
+@export var bullet:PackedScene
 @export var weapon_barrel:Node3D
 @export var weapon_direction:Node3D
 @export var bullet_node : Node3D
+@export var place_ctx:PlaceContext
 
 func _ready() -> void:
+	default_mass = mass
+	default_friction_slip = wheels[0].wheel_friction_slip
+	steering_speed = default_steering_speed
+	steer = default_steer
 	update_values()
 	current_health = max_health
 	GameState.values_changed.connect(update_values)
 	GameState.weapon_added.connect(install_weapon)
 	GameState.weapon_removed.connect(uninstall_weapon)
+	overdrive_progress.max_value = GameState.enemy_kill_count_to_overdrive
 	
 	for weapon_id in GameState.owned_weapons:
 		if GameState.get_weapon_ownership(weapon_id):
@@ -85,6 +103,7 @@ func handle_weapon_selection() -> void:
 func _physics_process(delta: float) -> void:
 	steering = move_toward(steering, Input.get_axis("turn_right", "turn_left") * steer, delta * steering_speed)
 	engine_force = Input.get_axis("move_back", "move_forward") * power
+	print(engine_force)
 	#if Input.is_action_just_pressed("shoot"):
 		#var new_bullet:Bullet = bullet.instantiate()
 		#place_ctx.bullets.add_child(new_bullet)
@@ -94,9 +113,19 @@ func _physics_process(delta: float) -> void:
 		#new_bullet.fire(dir)
 	#print(linear_velocity)
 
+var last_overdrive = false
 func update_values() -> void:
 	power = GameState.get_engine_power()
 	max_health = GameState.get_health()
+	update_ovedrive_ui()
+	if last_overdrive == GameState.ovedrive: return
+	mass = default_mass + overdrive_mass_addition if GameState.ovedrive else default_mass
+	for wheel:VehicleWheel3D in wheels:
+		wheel.wheel_friction_slip = overdrive_friction_slip if GameState.ovedrive else default_friction_slip
+	# maybe change wheels suspension travel (from 0.1 to 1.0)?
+	steering_speed = overdrive_steering_speed if GameState.ovedrive else default_steering_speed
+	steer = overdrive_steer if GameState.ovedrive else default_steer
+
 
 func install_weapon(weapon_id: String) -> void:
 	if !GameState.get_weapon_ownership(weapon_id):
@@ -133,7 +162,7 @@ func uninstall_weapon(weapon_id: String) -> void:
 	installed_weapons.erase(weapon_id)
 
 
-func _on_interact_area_3d_area_entered(area: Interactable) -> void:
+func _on_interact_area_3d_area_entered(area: Area3D) -> void:
 	if area is Interactable:
 		current_interactable = area
 		
@@ -142,10 +171,18 @@ func _on_interact_area_3d_area_entered(area: Interactable) -> void:
 		can_interact = true
 
 
-func _on_interact_area_3d_area_exited(area: Interactable) -> void:
+func _on_interact_area_3d_area_exited(area: Area3D) -> void:
 	if area is Interactable:
 		prompt_ui.visible = false
 		shop_ui.visible = false
 		can_interact = false
 		
 		current_interactable = null
+
+func update_ovedrive_ui() -> void:
+	overdrive_progress.value = GameState.enemy_kill_count
+	overdrive_lbl.text = str(GameState.enemy_kill_count) if not GameState.ovedrive else "OVEDRIVE!"
+	if overdrive_lbl.has_theme_color_override("font_color"): overdrive_lbl.remove_theme_color_override("font_color")
+	overdrive_lbl.label_settings.font_color = Color.from_rgba8(186,186,186) if GameState.enemy_kill_count < GameState.enemy_kill_count_to_overdrive else (Color.from_rgba8(255, 255, 255) if not GameState.ovedrive else Color.from_rgba8(255, 0, 0))
+	overdrive_lbl.label_settings.outline_size = 0 if not GameState.ovedrive else 3
+	overdrive_progress.get_theme_stylebox("fill").set("bg_color",Color.from_rgba8(255,0,0) if GameState.ovedrive else Color.from_rgba8(255,255,255))

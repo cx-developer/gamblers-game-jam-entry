@@ -112,10 +112,24 @@ shadow_mesh = SubResource("ArrayMesh_gfy1x")
 [sub_resource type="BoxShape3D" id="BoxShape3D_vpiuv"]
 size = Vector3(2.386559, 1.545105, 5.0970325)
 
-[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots")]
+[sub_resource type="LabelSettings" id="LabelSettings_uq21c"]
+font_color = Color(1, 0, 0, 1)
+outline_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uq21c"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots", "prompt_ui", "prompt_label", "shop_ui", "overdrive_progress", "overdrive_lbl", "wheels")]
 mass = 1500.0
 center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.51, 0)
 script = ExtResource("1_hqm4q")
+overdrive_steering_speed = 0.7
 weapon_scenes = Dictionary[String, PackedScene]({
 "weapon1": ExtResource("12_ttbd2"),
 "weapon10": ExtResource("11_sy3ls"),
@@ -142,6 +156,12 @@ weapon_slots = {
 "weapon8": NodePath("TurretPositions/submachine gun"),
 "weapon9": NodePath("TurretPositions/tar gun")
 }
+prompt_ui = NodePath("CanvasLayer/HUD/PromptUI")
+prompt_label = NodePath("CanvasLayer/HUD/PromptUI/PanelContainer/VBoxContainer/PromptLabel")
+shop_ui = NodePath("CanvasLayer/ShopUI")
+overdrive_progress = NodePath("CanvasLayer/HUD/Margin/Inside/OverdrivePart/Overdrive")
+overdrive_lbl = NodePath("CanvasLayer/HUD/Margin/Inside/OverdrivePart/OverdriveLabel")
+wheels = [NodePath("FrontRight"), NodePath("FrontLeft"), NodePath("RearRight"), NodePath("RearLeft")]
 
 [node name="BODY" type="MeshInstance3D" parent="." unique_id=548858248]
 transform = Transform3D(0, -8.9938265e-11, -0.0020575477, -0.0020575477, 0, 0, 0, 0.0020575477, -8.9938265e-11, -2.1756965e-07, 1.502681, 3.0574713)
@@ -195,7 +215,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2069331, 1.5263758, 3.5990
 [node name="FrontRight" type="VehicleWheel3D" parent="." unique_id=1580116041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7272846, 0.27523822, 2.8250449)
 use_as_steering = true
-suspension_travel = 0.1
+suspension_stiffness = 5.0
 
 [node name="Wheel" type="MeshInstance3D" parent="FrontRight" unique_id=646367280]
 transform = Transform3D(3.8213726e-18, -8.742279e-11, 0.0020000003, -0.0020000003, -8.742278e-11, 0, 8.742278e-11, -0.0020000003, -8.742279e-11, 0, 0, 0)
@@ -204,7 +224,7 @@ mesh = SubResource("ArrayMesh_ef06p")
 [node name="FrontLeft" type="VehicleWheel3D" parent="." unique_id=668561518]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7272843, 0.2752384, 2.8250449)
 use_as_steering = true
-suspension_travel = 0.1
+suspension_stiffness = 5.0
 
 [node name="Wheel" type="MeshInstance3D" parent="FrontLeft" unique_id=377705518]
 transform = Transform3D(3.8213726e-18, -8.742279e-11, 0.0020000003, -0.0020000003, -8.742278e-11, 0, 8.742278e-11, -0.0020000003, -8.742279e-11, 0, 0, 0)
@@ -213,7 +233,7 @@ mesh = SubResource("ArrayMesh_ef06p")
 [node name="RearRight" type="VehicleWheel3D" parent="." unique_id=517091864]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7272843, 0.27523822, -1.8809365)
 use_as_traction = true
-suspension_travel = 0.1
+suspension_stiffness = 10.0
 
 [node name="Wheel" type="MeshInstance3D" parent="RearRight" unique_id=1279864005]
 transform = Transform3D(3.8213726e-18, -8.742279e-11, 0.0020000003, -0.0020000003, -8.742278e-11, 0, 8.742278e-11, -0.0020000003, -8.742279e-11, 0, 0, 0)
@@ -222,7 +242,7 @@ mesh = SubResource("ArrayMesh_ef06p")
 [node name="RearLeft" type="VehicleWheel3D" parent="." unique_id=277301029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7272846, 0.2752384, -1.8809363)
 use_as_traction = true
-suspension_travel = 0.1
+suspension_stiffness = 10.0
 
 [node name="Wheel" type="MeshInstance3D" parent="RearLeft" unique_id=305580984]
 transform = Transform3D(3.8213726e-18, -8.742279e-11, 0.0020000003, -0.0020000003, -8.742278e-11, 0, 8.742278e-11, -0.0020000003, -8.742279e-11, 0, 0, 0)
@@ -271,8 +291,7 @@ layout_mode = 2
 text = "Current Weapons:
 - null"
 
-[node name="PromptUI" type="Control" parent="CanvasLayer" unique_id=1877116496]
-visible = false
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=1326060645]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -280,7 +299,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PromptUI" unique_id=1359200279]
+[node name="PromptUI" type="Control" parent="CanvasLayer/HUD" unique_id=1877116496]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/HUD/PromptUI" unique_id=1359200279]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -290,15 +318,59 @@ offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PromptUI/PanelContainer" unique_id=1623858846]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/HUD/PromptUI/PanelContainer" unique_id=1623858846]
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0.9, 0.9)
 alignment = 1
 
-[node name="PromptLabel" type="Label" parent="CanvasLayer/PromptUI/PanelContainer/VBoxContainer" unique_id=519958700]
+[node name="PromptLabel" type="Label" parent="CanvasLayer/HUD/PromptUI/PanelContainer/VBoxContainer" unique_id=519958700]
 layout_mode = 2
 text = "Press E to interact"
+
+[node name="Margin" type="MarginContainer" parent="CanvasLayer/HUD" unique_id=1031276034]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Inside" type="Control" parent="CanvasLayer/HUD/Margin" unique_id=1305814923]
+layout_mode = 2
+
+[node name="OverdrivePart" type="VBoxContainer" parent="CanvasLayer/HUD/Margin/Inside" unique_id=463613610]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -101.0
+offset_top = -302.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="OverdriveLabel" type="Label" parent="CanvasLayer/HUD/Margin/Inside/OverdrivePart" unique_id=485156970]
+layout_mode = 2
+text = "OVERDRIVE!"
+label_settings = SubResource("LabelSettings_uq21c")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Overdrive" type="ProgressBar" parent="CanvasLayer/HUD/Margin/Inside/OverdrivePart" unique_id=1996012531]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/fill = SubResource("StyleBoxFlat_uq21c")
+step = 1.0
+value = 11.0
+fill_mode = 3
+show_percentage = false
 
 [node name="ShopUI" parent="CanvasLayer" unique_id=398490992 instance=ExtResource("6_1i3cp")]
 visible = false

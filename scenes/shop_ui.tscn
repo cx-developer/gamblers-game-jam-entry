@@ -62,7 +62,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 button_mask = 3
-text = "Buy power"
+text = "Buy speed
+"
 
 [node name="HealthButton" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1259561243]
 layout_mode = 2
@@ -71,40 +72,12 @@ size_flags_vertical = 3
 button_mask = 3
 text = "Buy health"
 
-[node name="WeaponButton1" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=189826186]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-button_mask = 3
-text = "Grenade launcher"
-
 [node name="WeaponButton2" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=653284702]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 button_mask = 3
 text = "Heavy machine gun"
-
-[node name="WeaponButton3" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1008404220]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-button_mask = 3
-text = "Incendiary weapon"
-
-[node name="WeaponButton4" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1813998633]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-button_mask = 3
-text = "Rocket launcher"
-
-[node name="WeaponButton5" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=424465941]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-button_mask = 3
-text = "Shotgun"
 
 [node name="WeaponButton6" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1164202000]
 layout_mode = 2
@@ -120,36 +93,8 @@ size_flags_vertical = 3
 button_mask = 3
 text = "Submachine Gun"
 
-[node name="WeaponButton8" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=450945227]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-button_mask = 3
-text = "Tar Gun"
-
-[node name="WeaponButton9" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=280507371]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-button_mask = 3
-text = "Tow harpoon"
-
-[node name="WeaponButton10" type="Button" parent="PanelContainer/VBoxContainer/GridContainer" unique_id=1474098771]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-button_mask = 3
-text = "Tow harpoon"
-
 [connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/PowerButton" to="." method="_on_power_button_gui_input"]
 [connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/HealthButton" to="." method="_on_health_button_gui_input"]
-[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton1" to="." method="_on_weapon_button_1_gui_input"]
 [connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton2" to="." method="_on_weapon_button_2_gui_input"]
-[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton3" to="." method="_on_weapon_button_3_gui_input"]
-[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton4" to="." method="_on_weapon_button_4_gui_input"]
-[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton5" to="." method="_on_weapon_button_5_gui_input"]
 [connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton6" to="." method="_on_weapon_button_6_gui_input"]
 [connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton7" to="." method="_on_weapon_button_7_gui_input"]
-[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton8" to="." method="_on_weapon_button_8_gui_input"]
-[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton9" to="." method="_on_weapon_button_9_gui_input"]
-[connection signal="gui_input" from="PanelContainer/VBoxContainer/GridContainer/WeaponButton10" to="." method="_on_weapon_button_10_gui_input"]

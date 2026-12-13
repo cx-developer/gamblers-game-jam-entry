@@ -3,7 +3,9 @@ extends VehicleBody3D
 
 @export var steer : float = 0.7
 @export var max_power : float = 100
-@export var max_rpm : int
+@export var max_rpm : int:
+	set(value):
+		max_rpm = clamp(value, 1000, 2000)
 @export var max_torque : int
 @export var steering_speed:float = 1.5
 @export var wheel_left : VehicleWheel3D
@@ -77,6 +79,10 @@ func _process(delta : float) -> void:
 	
 	if hit: Global.mouse_world_position = hit.position
 
+func hurt(hurtbox : Hurtbox) -> void:
+	if hurtbox.health <= 0:
+		get_tree().change_scene_to_file("res://scenes/died.tscn")
+
 func handle_weapon_selection() -> void:
 	if Input.is_action_just_pressed("1") && weapon_ui_slot[1] != "":
 		selected_weapon = weapon_slots[weapon_ui_slot[1]].get_children()[0]
@@ -113,7 +119,7 @@ func _physics_process(delta: float) -> void:
 	#state.linear_velocity = state.linear_velocity.limit_length(max_speed)
 
 func update_values() -> void:
-	power = GameState.get_engine_power()
+	max_rpm = GameState.get_engine_power()
 	max_health = GameState.get_health()
 
 func install_weapon(weapon_id: String) -> void:

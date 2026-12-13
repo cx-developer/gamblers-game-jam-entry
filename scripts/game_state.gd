@@ -6,11 +6,11 @@ signal weapon_removed(weapon_id: String)
 
 # These are the default values used when the game starts
 
-var scrap: int = 500 # Scrap is the currency used to buy upgrades
+var scrap: int = 50 # Scrap is the currency used to buy upgrades
 
 var min_engine_power: int = 4000
 var max_engine_power: int = 6000
-var engine_power: int = 4000
+var engine_power: int = 1000
 
 var min_player_health: int = 100
 var max_player_health: int = 500
@@ -46,7 +46,6 @@ var weapon_names: Dictionary[String, String] = {
 	"weapon10": "Tow harpoon",
 	"weapon11": "Energy Weapon" #TODO Replace with weapon name when it gets added
 }
-
 
 # Scrap functions
 

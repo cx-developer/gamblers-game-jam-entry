@@ -54,7 +54,7 @@ func _on_power_button_gui_input(event: InputEvent) -> void:
 		
 		if GameState.get_scrap_amount() >= shop_prices.get("power"):
 			GameState.subtract_scrap(shop_prices.get("power"))
-			GameState.add_engine_power(500)
+			GameState.add_engine_power(100)
 		else:
 			print("Not enough scrap") #TODO Add message on screen
 	elif event.button_index == MOUSE_BUTTON_RIGHT:
@@ -62,8 +62,9 @@ func _on_power_button_gui_input(event: InputEvent) -> void:
 			print("Not able to sell more engine power") #TODO Add message on screen
 			return
 		
-		GameState.subtract_engine_power(500)
-		GameState.add_scrap(shop_prices.get("power") / 2)
+		if !GameState.engine_power <= 1000:
+			GameState.subtract_engine_power(100)
+			GameState.add_scrap(shop_prices.get("power") / 2)
 
 
 func _on_health_button_gui_input(event: InputEvent) -> void:

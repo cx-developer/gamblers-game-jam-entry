@@ -20,6 +20,12 @@ func hurt(hurtbox : Hurtbox) -> void:
 		set_physics_process(false)
 		anim_player.play("death")
 		await anim_player.animation_finished
+		if has_node("Charger"):
+			GameState.add_scrap(5)
+		elif has_node("Swarmer"):
+			GameState.add_scrap(1)
+		elif has_node("Mother"):
+			GameState.add_scrap(10)
 		queue_free()
 
 func _physics_process(delta: float) -> void:

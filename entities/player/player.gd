@@ -57,6 +57,8 @@ func _ready() -> void:
 
 func _unhandled_key_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact"):
+		global_position.x = 1000
+		print(global_position)
 		if !can_interact:
 			return
 		
@@ -93,7 +95,6 @@ func _physics_process(delta: float) -> void:
 	var rpm : float = (abs(wheel_right.get_rpm()) + abs(wheel_left.get_rpm())) / 2.
 	var torque : float = force * max_torque * (1.0 - rpm / max_rpm)
 	engine_force = torque
-	print(global_position)
 	#if engine_force < 0:
 		#engine_force = Input.get_axis("move_back", "move_forward") * power/3
 	#if engine_force > max_power: engine_force = max_power

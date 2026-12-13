@@ -2,6 +2,7 @@ extends Node3D
 
 @export var floor_gridmap : GridMap
 @export var nav_region : NavigationRegion3D
+@export var prop_node : Node3D
 @export var min_props_per_cell : int
 ## Warning: Don't do too many ( > 5) or else the props are likely to be placed inside each other
 @export var max_props_per_cell : int
@@ -11,6 +12,7 @@ var occupied_cells : Array[Vector3i]
 var placed_cells : Array[Vector3i]
 
 func _ready() -> void:
+	floor_gridmap.clear()
 	player = get_tree().get_first_node_in_group("Player")
 	_update_cells()
 
@@ -47,7 +49,6 @@ func _reload_cells() -> void:
 			#return
 		floor_gridmap.set_cell_item(cell, 0)
 		_place_props(cell)
-		_update_navigation()
 
 func _place_props(cell : Vector3i) -> void:
 	if placed_cells.has(cell): return
@@ -59,13 +60,14 @@ func _place_props(cell : Vector3i) -> void:
 		#print("test")
 		var prop : Node3D = Global.get_random_prop().instantiate()
 		nav_region.add_child(prop)
+		#await prop.tree_entered
 		prop.global_position = prop_pos
 		prop.global_rotation.y = randf_range(-PI, PI)
 		if prop.name == "billboard":
 			global_rotation_degrees.y = randf_range(-90, -20)
 	
 	placed_cells.append(cell)
+	_update_navigation()
 
 func _update_navigation() -> void:
-	#nav_region.bake_navigation_mesh(true)
-	pass
+	nav_region.bake_navigation_mesh(true)

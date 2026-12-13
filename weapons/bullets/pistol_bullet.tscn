@@ -20,7 +20,7 @@ self_destruction = NodePath("SelfDestruction")
 
 [node name="Hitbox" type="Area3D" parent="." unique_id=17939764]
 script = ExtResource("2_35ftl")
-damage = 10.0
+damage = 11.0
 metadata/_custom_type_script = "uid://ccxbinm78d4vf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=487492109]

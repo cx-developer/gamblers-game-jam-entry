@@ -4,7 +4,6 @@ signal values_changed
 signal weapon_added(weapon_id: String)
 signal weapon_removed(weapon_id: String)
 
-
 # These are the default values used when the game starts
 
 var scrap: int = 500 # Scrap is the currency used to buy upgrades

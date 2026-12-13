@@ -202,7 +202,7 @@ top_radius = 0.36865234
 bottom_radius = 0.36865234
 height = 0.41448975
 
-[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots", "prompt_ui", "prompt_label", "shop_ui")]
+[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("prompt_ui", "prompt_label", "shop_ui")]
 mass = 1500.0
 center_of_mass_mode = 1
 script = ExtResource("1_67upt")
@@ -214,14 +214,6 @@ weapon_scenes = Dictionary[String, PackedScene]({
 "weapon5": ExtResource("6_85fsu"),
 "weapon6": ExtResource("7_cascw")
 })
-weapon_slots = {
-"weapon1": NodePath("WeaponAttachPoints/AttachPoint1"),
-"weapon2": NodePath("WeaponAttachPoints/AttachPoint2"),
-"weapon3": NodePath("WeaponAttachPoints/AttachPoint3"),
-"weapon4": NodePath("WeaponAttachPoints/AttachPoint4"),
-"weapon5": NodePath("WeaponAttachPoints/AttachPoint5"),
-"weapon6": NodePath("WeaponAttachPoints/AttachPoint6")
-}
 prompt_ui = NodePath("CanvasLayer/PromptUI")
 prompt_label = NodePath("CanvasLayer/PromptUI/PanelContainer/VBoxContainer/PromptLabel")
 shop_ui = NodePath("CanvasLayer/ShopUI")

@@ -124,7 +124,7 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 6
 
-[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots", "prompt_ui", "prompt_label", "shop_ui", "overdrive_progress", "overdrive_lbl", "wheels")]
+[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("prompt_ui", "prompt_label", "shop_ui", "overdrive_progress", "overdrive_lbl")]
 mass = 1500.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(0, -0.51, 0)
@@ -143,25 +143,11 @@ weapon_scenes = Dictionary[String, PackedScene]({
 "weapon8": ExtResource("9_cf4he"),
 "weapon9": ExtResource("10_pduck")
 })
-weapon_slots = {
-"weapon1": NodePath("TurretPositions/pistol"),
-"weapon10": NodePath("TurretPositions/tow harpoon"),
-"weapon11": NodePath("TurretPositions/Energy weapon"),
-"weapon2": NodePath("TurretPositions/Grenade launcher"),
-"weapon3": NodePath("TurretPositions/Heavy machine gun"),
-"weapon4": NodePath("TurretPositions/Incendiary weapon"),
-"weapon5": NodePath("TurretPositions/Rocket launcher"),
-"weapon6": NodePath("TurretPositions/Shotgun"),
-"weapon7": NodePath("TurretPositions/Sniper rifle "),
-"weapon8": NodePath("TurretPositions/submachine gun"),
-"weapon9": NodePath("TurretPositions/tar gun")
-}
 prompt_ui = NodePath("CanvasLayer/HUD/PromptUI")
 prompt_label = NodePath("CanvasLayer/HUD/PromptUI/PanelContainer/VBoxContainer/PromptLabel")
 shop_ui = NodePath("CanvasLayer/ShopUI")
 overdrive_progress = NodePath("CanvasLayer/HUD/Margin/Inside/OverdrivePart/Overdrive")
 overdrive_lbl = NodePath("CanvasLayer/HUD/Margin/Inside/OverdrivePart/OverdriveLabel")
-wheels = [NodePath("FrontRight"), NodePath("FrontLeft"), NodePath("RearRight"), NodePath("RearLeft")]
 
 [node name="BODY" type="MeshInstance3D" parent="." unique_id=548858248]
 transform = Transform3D(0, -8.9938265e-11, -0.0020575477, -0.0020575477, 0, 0, 0, 0.0020575477, -8.9938265e-11, -2.1756965e-07, 1.502681, 3.0574713)

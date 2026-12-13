@@ -1,4 +1,4 @@
-class_name Player
+class_name PlayerDeprecated
 extends VehicleBody3D
 
 @export var default_steer : float = 0.7

@@ -3,6 +3,7 @@ extends Node
 signal values_changed
 signal weapon_added(weapon_id: String)
 signal weapon_removed(weapon_id: String)
+signal ovedrive_about_to_end
 
 # These are the default values used when the game starts
 
@@ -19,8 +20,12 @@ var max_player_health: int = 500
 var player_health: int = 100
 
 const enemy_kill_count_to_overdrive:int = 20
-var enemy_kill_count:int = 0
-var ovedrive:bool = false
+var current_enemy_kill_count_to_overdrive:int = 0
+var overdrive:bool = false
+## (with overdrive_about_to_end_duration)
+const overdrive_duration:float = 11
+## (part of overdrive_duration)
+const overdrive_about_to_end_duration:float = 2
 
 var min_weapon_count: int = 1
 var max_weapon_count: int = 5
@@ -93,7 +98,7 @@ func set_engine_power(value: int) -> void:
 
 
 func get_engine_power() -> int:
-	return engine_power if not ovedrive else engine_power + ovedrive_engine_power_addition
+	return engine_power if not overdrive else engine_power + ovedrive_engine_power_addition
 
 
 # Player health functions
@@ -148,9 +153,16 @@ func remove_weapon(weapon_id: String) -> void:
 # Enemy Functions
 
 func enemy_killed() -> void:
-	enemy_kill_count += 1
-	if enemy_kill_count >= enemy_kill_count_to_overdrive:
-		ovedrive = true
-		# TODO - how long overdrive should last
+	current_enemy_kill_count_to_overdrive += 1
+	if current_enemy_kill_count_to_overdrive >= enemy_kill_count_to_overdrive:
+		overdrive = true
+		get_tree().create_timer(overdrive_duration - overdrive_about_to_end_duration).timeout.connect(func():
+			ovedrive_about_to_end.emit()
+			await get_tree().create_timer(overdrive_about_to_end_duration).timeout
+			overdrive = false
+			current_enemy_kill_count_to_overdrive = 0
+			values_changed.emit()
+			return
+		)
 	
 	values_changed.emit()

@@ -7,6 +7,7 @@ extends VehicleBody3D
 @export var overdrive_steering_speed:float = 7
 @export var overdrive_friction_slip:float = 21
 @export var overdrive_mass_addition:float = -150
+@export var overdrive_about_to_end_flashes = 2 * 4
 @export var weapon_scenes: Dictionary[String, PackedScene]
 @export var weapon_slots: Dictionary[String, Marker3D]
 
@@ -19,7 +20,6 @@ var current_health: int
 var can_interact: bool = false
 var current_interactable: Interactable
 var installed_weapons: Dictionary[String, Node3D] = {}
-var enemy_kill_count:int = 0
 var default_mass:float
 var weapon_ui_slot : Dictionary[int, String] = {
 	1:"",
@@ -61,6 +61,10 @@ func _ready() -> void:
 	GameState.weapon_added.connect(install_weapon)
 	GameState.weapon_removed.connect(uninstall_weapon)
 	overdrive_progress.max_value = GameState.enemy_kill_count_to_overdrive
+	GameState.ovedrive_about_to_end.connect(overdrive_about_to_end)
+	
+	GameState.current_enemy_kill_count_to_overdrive = 19
+	GameState.enemy_killed()
 	
 	for weapon_id in GameState.owned_weapons:
 		if GameState.get_weapon_ownership(weapon_id):
@@ -75,7 +79,7 @@ func _unhandled_key_input(_event: InputEvent) -> void:
 		
 		current_interactable.interact(shop_ui)
 
-func _process(delta : float) -> void:
+func _process(_delta : float) -> void:
 	handle_weapon_selection()
 	var camera : Camera3D = place_ctx.camera
 	var mouse_pos := get_viewport().get_mouse_position()
@@ -117,14 +121,14 @@ var last_overdrive = false
 func update_values() -> void:
 	power = GameState.get_engine_power()
 	max_health = GameState.get_health()
-	update_ovedrive_ui()
-	if last_overdrive == GameState.ovedrive: return
-	mass = default_mass + overdrive_mass_addition if GameState.ovedrive else default_mass
+	update_ovedrive_ui(GameState.overdrive)
+	if last_overdrive == GameState.overdrive: return
+	mass = default_mass + overdrive_mass_addition if GameState.overdrive else default_mass
 	for wheel:VehicleWheel3D in wheels:
-		wheel.wheel_friction_slip = overdrive_friction_slip if GameState.ovedrive else default_friction_slip
+		wheel.wheel_friction_slip = overdrive_friction_slip if GameState.overdrive else default_friction_slip
 	# maybe change wheels suspension travel (from 0.1 to 1.0)?
-	steering_speed = overdrive_steering_speed if GameState.ovedrive else default_steering_speed
-	steer = overdrive_steer if GameState.ovedrive else default_steer
+	steering_speed = overdrive_steering_speed if GameState.overdrive else default_steering_speed
+	steer = overdrive_steer if GameState.overdrive else default_steer
 
 
 func install_weapon(weapon_id: String) -> void:
@@ -179,10 +183,17 @@ func _on_interact_area_3d_area_exited(area: Area3D) -> void:
 		
 		current_interactable = null
 
-func update_ovedrive_ui() -> void:
-	overdrive_progress.value = GameState.enemy_kill_count
-	overdrive_lbl.text = str(GameState.enemy_kill_count) if not GameState.ovedrive else "OVEDRIVE!"
+func update_ovedrive_ui(overdrive:bool) -> void:
+	overdrive_progress.value = GameState.current_enemy_kill_count_to_overdrive
+	overdrive_lbl.text = str(GameState.current_enemy_kill_count_to_overdrive) if not overdrive else "OVEDRIVE!"
 	if overdrive_lbl.has_theme_color_override("font_color"): overdrive_lbl.remove_theme_color_override("font_color")
-	overdrive_lbl.label_settings.font_color = Color.from_rgba8(186,186,186) if GameState.enemy_kill_count < GameState.enemy_kill_count_to_overdrive else (Color.from_rgba8(255, 255, 255) if not GameState.ovedrive else Color.from_rgba8(255, 0, 0))
-	overdrive_lbl.label_settings.outline_size = 0 if not GameState.ovedrive else 3
-	overdrive_progress.get_theme_stylebox("fill").set("bg_color",Color.from_rgba8(255,0,0) if GameState.ovedrive else Color.from_rgba8(255,255,255))
+	overdrive_lbl.label_settings.font_color = Color.from_rgba8(186,186,186) if GameState.current_enemy_kill_count_to_overdrive < GameState.enemy_kill_count_to_overdrive else (Color.from_rgba8(255, 255, 255) if not overdrive else Color.from_rgba8(255, 0, 0))
+	overdrive_lbl.label_settings.outline_size = 0 if not overdrive else 3
+	overdrive_progress.get_theme_stylebox("fill").set("bg_color",Color.from_rgba8(255,0,0) if overdrive else Color.from_rgba8(255,255,255))
+
+func overdrive_about_to_end() -> void:
+	var overdrive = GameState.overdrive
+	for x in range(overdrive_about_to_end_flashes+1):
+		overdrive = not overdrive
+		overdrive_progress.get_theme_stylebox("fill").set("bg_color",Color.from_rgba8(255, 0, 0, 129) if not overdrive else Color.from_rgba8(255, 0, 0, 255))
+		await get_tree().create_timer(GameState.overdrive_about_to_end_duration/overdrive_about_to_end_flashes).timeout

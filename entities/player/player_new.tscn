@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://cpl4exy8vut4a" path="res://weapons/tar_gun.tscn" id="10_pduck"]
 [ext_resource type="PackedScene" uid="uid://cx1rcnvn3bvtf" path="res://weapons/tow_harpoon.tscn" id="11_sy3ls"]
 [ext_resource type="PackedScene" uid="uid://2g4ewo78gfsa" path="res://weapons/pistol.tscn" id="12_ttbd2"]
+[ext_resource type="Script" uid="uid://vjahw4gxlxoa" path="res://nodes/hurtbox.gd" id="18_ai6fw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accj7"]
 resource_name = "BODY"
@@ -111,6 +112,10 @@ shadow_mesh = SubResource("ArrayMesh_gfy1x")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vpiuv"]
 size = Vector3(2.386559, 1.545105, 5.0970325)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hunv0"]
+radius = 1.9936523
+height = 8.688065
 
 [node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("wheel_left", "wheel_right", "weapon_slots") groups=["Player"]]
 mass = 1500.0
@@ -308,6 +313,15 @@ text = "Press E to interact"
 
 [node name="ShopUI" parent="CanvasLayer" unique_id=398490992 instance=ExtResource("6_1i3cp")]
 visible = false
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1919193954]
+collision_mask = 2
+script = ExtResource("18_ai6fw")
+metadata/_custom_type_script = "uid://vjahw4gxlxoa"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1624467850]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 1.1979132, 0.33301538)
+shape = SubResource("CapsuleShape3D_hunv0")
 
 [connection signal="area_entered" from="InteractArea3D" to="." method="_on_interact_area_3d_area_entered"]
 [connection signal="area_exited" from="InteractArea3D" to="." method="_on_interact_area_3d_area_exited"]

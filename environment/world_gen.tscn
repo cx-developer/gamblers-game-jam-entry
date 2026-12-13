@@ -1,17 +1,12 @@
 [gd_scene format=3 uid="uid://dmasx6441b8ml"]
 
 [ext_resource type="Script" uid="uid://c5m81he3vvuj4" path="res://environment/world_gen.gd" id="1_xp75a"]
-[ext_resource type="PackedScene" uid="uid://dvbjvyiha881s" path="res://scenes/grid_map.tscn" id="2_idxdh"]
 
 [node name="WorldGen" type="Node3D" unique_id=1593600973 node_paths=PackedStringArray("floor_gridmap")]
 script = ExtResource("1_xp75a")
-floor_gridmap = NodePath("GridMap")
+floor_gridmap = NodePath("")
 min_props_per_cell = 2
 max_props_per_cell = 4
-
-[node name="GridMap" parent="." unique_id=1755793157 instance=ExtResource("2_idxdh")]
-cell_octant_size = 64
-metadata/_editor_floor_ = Vector3(0, -3, 0)
 
 [node name="Update" type="Timer" parent="." unique_id=171965632]
 wait_time = 0.1

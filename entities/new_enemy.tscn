@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://bil0t3erk7ihu"]
 
 [ext_resource type="Script" uid="uid://b3opd0h70xeer" path="res://entities/new_enemy.gd" id="1_vnarc"]
-[ext_resource type="Texture2D" uid="uid://t04jtjktigw" path="res://icon.svg" id="2_m6fks"]
+[ext_resource type="Script" uid="uid://vjahw4gxlxoa" path="res://nodes/hurtbox.gd" id="3_m6fks"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hunv0"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f8hnh"]
-albedo_color = Color(1, 0, 0, 1)
-albedo_texture = ExtResource("2_m6fks")
+[sub_resource type="SphereShape3D" id="SphereShape3D_hunv0"]
+radius = 1.1143035
 
 [node name="NewEnemy" type="CharacterBody3D" unique_id=1969030859 node_paths=PackedStringArray("nav_agent")]
 script = ExtResource("1_vnarc")
@@ -16,7 +15,11 @@ nav_agent = NodePath("NavigationAgent3D")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=940466790]
 shape = SubResource("BoxShape3D_hunv0")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=508265775]
-material = SubResource("StandardMaterial3D_f8hnh")
-
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=752836612]
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=2013703813]
+script = ExtResource("3_m6fks")
+metadata/_custom_type_script = "uid://vjahw4gxlxoa"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1737346833]
+shape = SubResource("SphereShape3D_hunv0")

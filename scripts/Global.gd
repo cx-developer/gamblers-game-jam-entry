@@ -9,7 +9,8 @@ var props : Array[PackedScene] = [
 	preload("res://environment/props/rock_1.tscn"),
 	preload("res://environment/props/rock_2.tscn"),
 	preload("res://environment/props/rock_3.tscn"),
-	preload("res://environment/props/rock_4.tscn")
+	preload("res://environment/props/rock_4.tscn"),
+	preload("res://scenes/shop_area.tscn")
 	]
 
 var props_weight : Array[float] = [
@@ -20,7 +21,8 @@ var props_weight : Array[float] = [
 	0.15,
 	0.15,
 	0.15,
-	0.15
+	0.1,
+	0.05
 ]
 
 func is_in_range(value: float, min_value: float, max_value: float) -> bool:

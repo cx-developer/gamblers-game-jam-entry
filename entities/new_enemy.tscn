@@ -9,9 +9,8 @@
 albedo_color = Color(1, 0, 0, 1)
 albedo_texture = ExtResource("2_m6fks")
 
-[node name="NewEnemy" type="CharacterBody3D" unique_id=1969030859 node_paths=PackedStringArray("forward_ray", "nav_agent")]
+[node name="NewEnemy" type="CharacterBody3D" unique_id=1969030859 node_paths=PackedStringArray("nav_agent")]
 script = ExtResource("1_vnarc")
-forward_ray = NodePath("RayCastFront")
 nav_agent = NodePath("NavigationAgent3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=940466790]
@@ -19,18 +18,5 @@ shape = SubResource("BoxShape3D_hunv0")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=508265775]
 material = SubResource("StandardMaterial3D_f8hnh")
-
-[node name="RayCastFront" type="RayCast3D" parent="." unique_id=11570848]
-target_position = Vector3(0, 0, -5)
-
-[node name="RayCastLeft" type="RayCast3D" parent="." unique_id=1286402456]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0, 0)
-visible = false
-target_position = Vector3(0, 0, -5)
-
-[node name="RayCastRight" type="RayCast3D" parent="." unique_id=939827342]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0, 0)
-visible = false
-target_position = Vector3(0, 0, -5)
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=752836612]

@@ -11,7 +11,7 @@ max_props_per_cell = 4
 
 [node name="GridMap" parent="." unique_id=1755793157 instance=ExtResource("2_idxdh")]
 cell_octant_size = 64
-metadata/_editor_floor_ = Vector3(0, -1, 0)
+metadata/_editor_floor_ = Vector3(0, -3, 0)
 
 [node name="Update" type="Timer" parent="." unique_id=171965632]
 wait_time = 0.1

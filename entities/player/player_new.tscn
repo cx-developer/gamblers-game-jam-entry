@@ -112,10 +112,12 @@ shadow_mesh = SubResource("ArrayMesh_gfy1x")
 [sub_resource type="BoxShape3D" id="BoxShape3D_vpiuv"]
 size = Vector3(2.386559, 1.545105, 5.0970325)
 
-[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("weapon_slots") groups=["Player"]]
+[node name="Player" type="VehicleBody3D" unique_id=1592271742 node_paths=PackedStringArray("wheel_left", "wheel_right", "weapon_slots") groups=["Player"]]
 mass = 1500.0
 center_of_mass_mode = 1
 script = ExtResource("1_hqm4q")
+wheel_left = NodePath("RearLeft")
+wheel_right = NodePath("RearRight")
 weapon_scenes = Dictionary[String, PackedScene]({
 "weapon1": ExtResource("12_ttbd2"),
 "weapon10": ExtResource("11_sy3ls"),

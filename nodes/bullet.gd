@@ -16,8 +16,7 @@ func _ready() -> void:
 func _on_hit(hurtbox : Hurtbox) -> void:
 	queue_free()
 
-func fire(dir:Vector3) -> void:
+func fire(dir : Vector3) -> void:
 	dir = dir.normalized()
-	dir += player.linear_velocity
 	dir.y = 0
-	apply_impulse(speed * dir)
+	apply_impulse(dir * speed)

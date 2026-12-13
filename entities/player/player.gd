@@ -3,7 +3,11 @@ extends VehicleBody3D
 
 @export var steer : float = 0.7
 @export var max_power : float = 100
+@export var max_rpm : int
+@export var max_torque : int
 @export var steering_speed:float = 1.5
+@export var wheel_left : VehicleWheel3D
+@export var wheel_right : VehicleWheel3D
 @export var weapon_scenes: Dictionary[String, PackedScene]
 @export var weapon_slots: Dictionary[String, Marker3D]
 
@@ -85,8 +89,15 @@ func handle_weapon_selection() -> void:
 
 func _physics_process(delta: float) -> void:
 	steering = move_toward(steering, Input.get_axis("turn_right", "turn_left") * steer, delta * steering_speed)
-	engine_force = Input.get_axis("move_back", "move_forward") * power
-	engine_force = clamp(engine_force, 0, max_power)
+	var force : float = Input.get_action_strength("move_forward") - Input.get_action_strength("move_back")
+	var rpm : float = (abs(wheel_right.get_rpm()) + abs(wheel_left.get_rpm())) / 2.
+	var torque : float = force * max_torque * (1.0 - rpm / max_rpm)
+	engine_force = torque
+	print(global_position)
+	#if engine_force < 0:
+		#engine_force = Input.get_axis("move_back", "move_forward") * power/3
+	#if engine_force > max_power: engine_force = max_power
+	
 	#if Input.is_action_just_pressed("shoot"):
 		#var new_bullet:Bullet = bullet.instantiate()
 		#place_ctx.bullets.add_child(new_bullet)
@@ -95,6 +106,10 @@ func _physics_process(delta: float) -> void:
 		#var dir:Vector3 = (weapon_direction.global_position - weapon_barrel.global_position).normalized()
 		#new_bullet.fire(dir)
 	#print(linear_velocity)
+#
+#func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+	#print(linear_velocity.length())
+	#state.linear_velocity = state.linear_velocity.limit_length(max_speed)
 
 func update_values() -> void:
 	power = GameState.get_engine_power()

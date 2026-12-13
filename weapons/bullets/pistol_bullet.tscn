@@ -4,15 +4,17 @@
 [ext_resource type="Script" uid="uid://ccxbinm78d4vf" path="res://nodes/hitbox.gd" id="2_35ftl"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n87sp"]
-radius = 0.5864258
-height = 2.7675781
+radius = 0.4111328
+height = 0.8222656
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ebj0e"]
-height = 2.5166016
+radius = 0.42138672
+height = 0.84277344
 
 [node name="Bullet" type="RigidBody3D" unique_id=1897327017 node_paths=PackedStringArray("hitbox", "self_destruction")]
 mass = 0.05
 script = ExtResource("1_2xeu4")
+speed = 8.0
 hitbox = NodePath("Hitbox")
 self_destruction = NodePath("SelfDestruction")
 
@@ -22,16 +24,13 @@ damage = 10.0
 metadata/_custom_type_script = "uid://ccxbinm78d4vf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=487492109]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -8.64409e-10, 0.01977539)
 shape = SubResource("CapsuleShape3D_n87sp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1155076735]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -4.522144e-10, 0.010345459)
 shape = SubResource("CapsuleShape3D_ebj0e")
 disabled = true
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=530655148]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=51502814]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8173525)
@@ -39,3 +38,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8173525)
 [node name="SelfDestruction" type="Timer" parent="." unique_id=1089013059]
 wait_time = 10.0
 autostart = true
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1358514903]
+radius = 0.24527097
+radial_segments = 6

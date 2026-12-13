@@ -40,21 +40,11 @@ func _process(delta: float) -> void:
 	heat += delta
 	if firerate_timer.is_stopped():
 		shoot()
-	#if shooting:
-		#return
-	#_initiate_fire(delta)
-	#firerate_timer.start()
-	#await firerate_timer.timeout
-	#if !shooting:
-		#return
-	#_initiate_fire(delta)
 
 func _initiate_fire() -> void:
 	var bullet_node : Bullet = bullet.instantiate() as Bullet
 	bullets.add_child(bullet_node)
 	bullet_node.global_position = bullet_container.global_position
-	#head.add_child(bullet_node)
-	#bullet_node.global_position = head.global_position
 	await get_tree().physics_frame
 	_fire(bullet_node, head.global_basis.z.normalized()*-1)
 
@@ -63,8 +53,8 @@ func _fire(bullet_node : Bullet, dir : Vector3) -> void:
 	pass
 
 func shoot() -> void:
-	_initiate_fire()
 	firerate_timer.start()
+	_initiate_fire()
 
 func _on_firerate_timeout() -> void:
 	if !shooting:

@@ -50,16 +50,19 @@ func _reload_cells() -> void:
 		_update_navigation()
 
 func _place_props(cell : Vector3i) -> void:
-	return
 	if placed_cells.has(cell): return
 	
 	var local_cell_coord : Vector3 = floor_gridmap.map_to_local(cell)
 	for i in range(min_props_per_cell, randi_range(max_props_per_cell - 2, max_props_per_cell)):
-		var prop_pos : Vector3 = Vector3(randi_range(-230, 230), 0, randi_range(-230, 230))
-		print("test")
-		var prop : StaticBody3D = Global.get_random_prop().instantiate()
+		var prop_pos : Vector3 = Vector3(randi_range(-110, 110), 0, randi_range(-110, 110))
+		prop_pos += floor_gridmap.map_to_local(cell)
+		#print("test")
+		var prop : Node3D = Global.get_random_prop().instantiate()
 		nav_region.add_child(prop)
 		prop.global_position = prop_pos
+		prop.global_rotation.y = randf_range(-PI, PI)
+		if prop.name == "billboard":
+			global_rotation_degrees.y = randf_range(-90, -20)
 	
 	placed_cells.append(cell)
 

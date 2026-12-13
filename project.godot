@@ -17,13 +17,19 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+PhantomCameraManager="*uid://duq6jhf6unyis"
 GameState="*uid://xj81i5eh3iye"
 Global="*uid://c10so30ambdm3"
 
 [display]
 
+window/size/viewport_width=1440
+window/size/viewport_height=810
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/stretch/scale_mode="integer"
 
 [dotnet]
 
@@ -106,6 +112,7 @@ shoot={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

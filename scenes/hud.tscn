@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dv3qvobuge8lm"]
+
+[ext_resource type="Script" uid="uid://o1drpql7lv3k" path="res://scripts/hud.gd" id="1_5ysmq"]
+[ext_resource type="Texture2D" uid="uid://dk6rjn0m4j25s" path="res://assets/ui/OverdriveGauge.png" id="1_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://btkcldbtoqabe" path="res://assets/ui/OverdriveGaugeNeedle.png" id="2_5ysmq"]
+
+[node name="HUD" type="CanvasLayer" unique_id=929034267 node_paths=PackedStringArray("needle")]
+script = ExtResource("1_5ysmq")
+needle = NodePath("Needle")
+
+[node name="Gauge" type="TextureRect" parent="." unique_id=358590094]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_oo0fn")
+
+[node name="Needle" type="TextureRect" parent="." unique_id=1730177083]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+pivot_offset = Vector2(63.5, 83.5)
+texture = ExtResource("2_5ysmq")

@@ -2,8 +2,8 @@ extends Node3D
 
 @export var player : VehicleBody3D
 @export var camera_accel:float = 4
-@export var camera_speed:float = 0.1
-@export var max_length:float = 10
+#@export var camera_speed:float = 0.1
+@export var max_length:float = 5
 @export var frame:bool = false
 
 var velocity:Vector2 = Vector2.ZERO

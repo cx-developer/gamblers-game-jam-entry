@@ -1,4 +1,4 @@
-extends CollisionObject3D
+extends Area3D
 class_name Interactable
 
 @export var prompt_message: String = ""

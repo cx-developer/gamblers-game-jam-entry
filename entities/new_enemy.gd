@@ -1,4 +1,4 @@
-extends CharacterBody3D
+class_name NewEnemy extends CharacterBody3D
 
 @export var speed : float = 20
 @export var turn_speed : float = 10
@@ -11,7 +11,7 @@ extends CharacterBody3D
 var target_dir : Vector3
 
 func _ready() -> void:
-	pass
+	player = get_tree().get_first_node_in_group("Player")
 
 func hurt(hurtbox : Hurtbox) -> void:
 	#print("health: ", hurtbox.health)

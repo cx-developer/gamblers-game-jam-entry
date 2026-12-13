@@ -8,6 +8,8 @@ extends Area3D
 		if value < health && value != 0:
 			_hurt()
 		health = clampf(value, -1., max_health)
+		if get_parent() && get_parent().name == "Player":
+			GameState.set_health(health)
 		if health == 0:
 			_die()
 

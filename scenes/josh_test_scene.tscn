@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://bcru8pxc5a1dw" path="res://environment/props/rock_4.tscn" id="11_jqcmp"]
 [ext_resource type="PackedScene" uid="uid://cfyu016q3lej2" path="res://environment/props/pylon.tscn" id="12_ufkdq"]
 [ext_resource type="PackedScene" uid="uid://b1og2003undti" path="res://environment/props/rock_2.tscn" id="13_vu6at"]
-[ext_resource type="PackedScene" uid="uid://bhhjl37h6iqtt" path="res://entities/swarmer.tscn" id="15_55u15"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_uq21c"]
 
@@ -34,11 +33,12 @@ size = Vector3(1, 20, 2000)
 [sub_resource type="BoxShape3D" id="BoxShape3D_w7f2t"]
 size = Vector3(2000, 20, 1)
 
-[node name="JoshTestScene" type="Node3D" unique_id=1875401842 node_paths=PackedStringArray("bullets", "player", "camera")]
+[node name="JoshTestScene" type="Node3D" unique_id=1875401842 node_paths=PackedStringArray("bullets", "player", "camera", "enemy_container")]
 script = ExtResource("1_dkcjq")
 bullets = NodePath("SubViewportContainer/SubViewport/Node3D")
 player = NodePath("SubViewportContainer/SubViewport/Player")
 camera = NodePath("SubViewportContainer/SubViewport/FramedCamera/Camera3D")
+enemy_container = NodePath("SubViewportContainer/SubViewport/Enemies")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=583256304]
 texture_filter = 1
@@ -1462,8 +1462,12 @@ shape = SubResource("BoxShape3D_4brl7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -1000)
 shape = SubResource("BoxShape3D_w7f2t")
 
-[node name="Swarmer" parent="SubViewportContainer/SubViewport" unique_id=1969030859 node_paths=PackedStringArray("player") instance=ExtResource("15_55u15")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.850582, 0, 0)
-player = NodePath("../Player")
+[node name="Enemies" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=339264683]
+
+[node name="EnemySpawn" type="Timer" parent="." unique_id=1586519281]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="EnemySpawn" to="." method="_on_enemy_spawn_timeout"]
 
 [editable path="SubViewportContainer/SubViewport/FramedCamera"]
